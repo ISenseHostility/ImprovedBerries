@@ -116,3 +116,9 @@ run/
 
 # Avoid ignoring Gradle wrapper jar file (.jar files are usually ignored)
 !gradle-wrapper.jar
+
+# Dev run directories (Loom, ModDevGradle, ForgeGradle)
+runs/
+
+# Python bytecode from the branding script
+__pycache__/

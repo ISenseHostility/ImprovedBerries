@@ -1,0 +1,45 @@
+plugins {
+    id 'multiloader-loader'
+    id 'net.minecraftforge.gradle' version '7.0.42'
+}
+
+repositories {
+    minecraft.mavenizer(it)
+    maven fg.forgeMaven
+    maven fg.minecraftLibsMaven
+}
+
+// The dev runtime treats each output folder as a separate module, so classes and resources must share
+// one folder or Forge can't find the mod class (same fix as Forge's own MDK).
+sourceSets.each {
+    def dir = layout.buildDirectory.dir("sourcesSets/$it.name")
+    it.output.resourcesDir = dir
+    it.java.destinationDirectory = dir
+}
+
+// Forge 1.20.6+ runs on Mojang's names in production, so the plain jar is the release jar (no reobfuscation).
+minecraft {
+    mappings channel: 'official', version: minecraft_version
+
+    runs {
+        configureEach {
+            workingDir.set(layout.projectDirectory.dir("runs/${name}"))
+            systemProperties.put('forge.logging.console.level', 'info')
+        }
+        register('client')
+        register('server') {
+            args.add('--nogui')
+        }
+    }
+}
+
+dependencies {
+    implementation(minecraft.dependency("net.minecraftforge:forge:${minecraft_version}-${forge_version}"))
+    // Balm bundles its own dependencies (Kuma) inside its jar; its POM also lists unrelated
+    // runtime extras (JEI, a Forge build, unpublished artifacts), so take the jar alone.
+    // On Forge 1.21.1 the plain Maven jar declares the bundled Kuma jar but doesn't contain it, which
+    // crashes Forge on startup. The "all" jar is the complete one (the same file players download).
+    implementation("net.blay09.mods:balm-forge:${balm_version}:all") {
+        transitive = false
+    }
+}
