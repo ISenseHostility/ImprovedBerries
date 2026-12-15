@@ -1,0 +1,31 @@
+name: Sync Modrinth description
+
+# Copies docs/modrinth.md to the Modrinth project page whenever it changes on master.
+# CurseForge has no API for project descriptions, so paste docs/curseforge.html there by hand.
+on:
+  push:
+    branches: [master]
+    paths: [docs/modrinth.md]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  sync:
+    if: vars.MODRINTH_PROJECT_ID != ''
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - name: Update the project description
+        env:
+          MODRINTH_TOKEN: ${{ secrets.MODRINTH_TOKEN }}
+          PROJECT: ${{ vars.MODRINTH_PROJECT_ID }}
+        run: |
+          jq -n --rawfile body docs/modrinth.md '{body: $body}' > body.json
+          curl --fail-with-body -sS -X PATCH "https://api.modrinth.com/v2/project/$PROJECT" \
+            -H "Authorization: $MODRINTH_TOKEN" \
+            -H "Content-Type: application/json" \
+            -H "User-Agent: $GITHUB_REPOSITORY (GitHub Actions)" \
+            --data @body.json
+          echo "Modrinth description updated."

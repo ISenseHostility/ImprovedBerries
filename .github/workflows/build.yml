@@ -1,0 +1,57 @@
+name: Build
+
+on:
+  push:
+    paths-ignore:
+      - '**.md'
+      - 'docs/**'
+  pull_request:
+  workflow_dispatch:
+  workflow_call:
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    name: Minecraft ${{ matrix.minecraft }}
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        minecraft: ['1.20.1', '1.21.1']
+    defaults:
+      run:
+        working-directory: ${{ matrix.minecraft }}
+    steps:
+      - uses: actions/checkout@v7
+
+      # Gradle itself runs on Java 21. 1.20.1 compiles with a Java 17 toolchain, and ForgeGradle 7's
+      # setup tools need Java 25. Installing all three here saves Gradle from downloading them.
+      - uses: actions/setup-java@v6
+        with:
+          distribution: temurin
+          java-version: |
+            17
+            25
+            21
+          cache: gradle
+          cache-dependency-path: |
+            ${{ matrix.minecraft }}/**/*.gradle
+            ${{ matrix.minecraft }}/gradle.properties
+            ${{ matrix.minecraft }}/gradle/wrapper/gradle-wrapper.properties
+
+      - name: Build
+        run: >-
+          ./gradlew build --stacktrace
+          -Porg.gradle.java.installations.fromEnv=JAVA_HOME_17_X64,JAVA_HOME_21_X64,JAVA_HOME_25_X64
+
+      - uses: actions/upload-artifact@v7
+        with:
+          name: jars-${{ matrix.minecraft }}
+          path: |
+            ${{ matrix.minecraft }}/fabric/build/libs/*.jar
+            ${{ matrix.minecraft }}/forge/build/libs/*.jar
+            ${{ matrix.minecraft }}/neoforge/build/libs/*.jar
+          if-no-files-found: error
+          retention-days: 14

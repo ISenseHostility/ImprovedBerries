@@ -1,0 +1,34 @@
+plugins {
+    id 'multiloader-common'
+    id 'net.neoforged.moddev' version '2.0.150'
+}
+
+// Compiles against plain (vanilla) Minecraft with Mojang mappings: no loader classes allowed here.
+neoForge {
+    neoFormVersion = neo_form_version
+}
+
+dependencies {
+    // Balm bundles its own dependencies (Kuma) inside its jar; its POM also lists unrelated
+    // runtime extras (JEI, a Forge build, unpublished artifacts), so take the jar alone.
+    compileOnly("net.blay09.mods:balm-common:${balm_version}") {
+        transitive = false
+    }
+}
+
+// Expose the raw sources and resources so each loader project can compile them into its own jar.
+configurations {
+    commonJava {
+        canBeResolved = false
+        canBeConsumed = true
+    }
+    commonResources {
+        canBeResolved = false
+        canBeConsumed = true
+    }
+}
+
+artifacts {
+    commonJava sourceSets.main.java.sourceDirectories.singleFile
+    commonResources sourceSets.main.resources.sourceDirectories.singleFile
+}

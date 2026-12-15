@@ -1,0 +1,41 @@
+# Changelog
+
+All notable changes to Improved Berries are listed here. The publish workflow copies the section that matches
+`mod_version` into the release notes on Modrinth and CurseForge, so keep the `## [x.y.z]` headings intact.
+
+## [1.5.0] - 2026-12-15
+
+A full rewrite for Minecraft 1.20.1 and 1.21.1, now on every major loader.
+
+### Added
+- Support for Minecraft **1.20.1** and **1.21.1** on **Fabric**, **Forge** and **NeoForge**. On NeoForge 1.20.1,
+  use the Forge file. The mod now needs [Balm](https://modrinth.com/mod/balm), and
+  [Fabric API](https://modrinth.com/mod/fabric-api) on Fabric.
+- Recipes unlock in the recipe book as soon as you pick up sweet berries or glow berries.
+- The items now appear in the vanilla Food & Drinks creative tab.
+- On 1.21.1, the pies are tagged `c:foods/pie`, and the wines are tagged `c:drinks` and `c:drink_containing/bottle`.
+- A new pixel-art icon, shown in the mod list.
+
+### Fixed
+- Drinking a wine with a full inventory no longer destroys the glass bottle. It now drops at your feet.
+- Drinking your last wine now leaves the empty bottle in your hand, as with vanilla potions, instead of in
+  another slot.
+- Finishing a wine now plays the drinking sound instead of the eating crunch.
+- The 1.19.2 file also claimed to support every later Minecraft version, and it crashed on them. Each file now
+  only accepts the version it was built for.
+- The mod logo was missing from the mod list.
+- The issue tracker link pointed at an old repository, and the website link used the wrong CurseForge address.
+- The mod description now mentions the glow berry items.
+- The license in the mod metadata now matches the repository license (GPL-3.0-or-later).
+- The jar's version info and resource pack format were wrong.
+- The sweet berry to red dye recipe now appears with vanilla's other red dye recipes in the recipe book.
+
+### Changed
+- Item textures moved from `textures/items/` to the standard `textures/item/` folder. Resource packs that
+  retexture these items need to move their files to match.
+- Item IDs are unchanged, so existing worlds keep their pies and wines.
+
+## Older versions
+
+Releases up to 1.4.0 (Forge only, up to Minecraft 1.19.2) were made before this changelog existed. See the
+[CurseForge files page](https://www.curseforge.com/minecraft/mc-mods/improved-berries/files) for those releases.

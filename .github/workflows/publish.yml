@@ -1,0 +1,184 @@
+name: Publish
+
+# Publishing a GitHub release tagged vX.Y.Z (matching mod_version) uploads every jar to Modrinth and CurseForge
+# and attaches the jars to the release. You can also start a run from the Actions tab. See docs/PUBLISHING.md.
+on:
+  release:
+    types: [published]
+  workflow_dispatch:
+    inputs:
+      version-type:
+        description: Release channel
+        type: choice
+        options: [release, beta, alpha]
+        default: release
+      dry-run:
+        description: Build and show what would be uploaded, without uploading
+        type: boolean
+        default: false
+
+concurrency:
+  group: publish
+  cancel-in-progress: false
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    uses: ./.github/workflows/build.yml
+
+  publish:
+    name: ${{ matrix.loader-name }} ${{ matrix.minecraft }}
+    needs: build
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - minecraft: '1.21.1'
+            loader: fabric
+            loader-name: Fabric
+            loaders: fabric
+            java: 21
+            dependencies: |
+              balm(required){modrinth:MBAkmtvl}{curseforge:531761}
+              fabric-api(required){modrinth:P7dR8mSH}{curseforge:306612}
+          - minecraft: '1.21.1'
+            loader: forge
+            loader-name: Forge
+            loaders: forge
+            java: 21
+            dependencies: |
+              balm(required){modrinth:MBAkmtvl}{curseforge:531761}
+          - minecraft: '1.21.1'
+            loader: neoforge
+            loader-name: NeoForge
+            loaders: neoforge
+            java: 21
+            dependencies: |
+              balm(required){modrinth:MBAkmtvl}{curseforge:531761}
+          - minecraft: '1.20.1'
+            loader: fabric
+            loader-name: Fabric
+            loaders: fabric
+            java: 17
+            dependencies: |
+              balm(required){modrinth:MBAkmtvl}{curseforge:531761}
+              fabric-api(required){modrinth:P7dR8mSH}{curseforge:306612}
+          # NeoForge 1.20.1 loads Forge mods, so the Forge jar is listed for both loaders.
+          - minecraft: '1.20.1'
+            loader: forge
+            loader-name: Forge
+            loaders: |
+              forge
+              neoforge
+            java: 17
+            dependencies: |
+              balm(required){modrinth:MBAkmtvl}{curseforge:531761}
+    steps:
+      - uses: actions/checkout@v7
+
+      - name: Read version, channel and release notes
+        id: meta
+        env:
+          EVENT: ${{ github.event_name }}
+          TAG: ${{ github.event.release.tag_name }}
+          PRERELEASE: ${{ github.event.release.prerelease }}
+          INPUT_TYPE: ${{ inputs.version-type }}
+          MC: ${{ matrix.minecraft }}
+        run: |
+          version=$(sed -n 's/^mod_version=//p' "$MC/gradle.properties" | tr -d '\r')
+          if [ -z "$version" ]; then echo "::error::mod_version is missing from $MC/gradle.properties"; exit 1; fi
+          if [ "$EVENT" = release ]; then
+            if [ "${TAG#v}" != "$version" ]; then
+              echo "::error::Release tag $TAG does not match mod_version $version in $MC/gradle.properties"; exit 1
+            fi
+            if [ "$PRERELEASE" = true ]; then type=beta; else type=release; fi
+          else
+            type="$INPUT_TYPE"
+          fi
+          awk -v v="$version" '
+            /^## / { if (found) exit; if (index($0, "## [" v "]") == 1) { found = 1; next } }
+            found { print }
+          ' CHANGELOG.md | sed '/[^[:space:]]/,$!d' > release-notes.md
+          if ! grep -q '[^[:space:]]' release-notes.md; then
+            echo "::error::CHANGELOG.md has no '## [$version]' section"; exit 1
+          fi
+          echo "version=$version" >> "$GITHUB_OUTPUT"
+          echo "type=$type" >> "$GITHUB_OUTPUT"
+
+      - uses: actions/download-artifact@v8
+        with:
+          name: jars-${{ matrix.minecraft }}
+          path: dist
+
+      - name: Show what will be uploaded
+        env:
+          JAR: dist/${{ matrix.loader }}/build/libs/improved_berries-${{ matrix.loader }}-${{ matrix.minecraft }}-${{ steps.meta.outputs.version }}.jar
+          VERSION: ${{ steps.meta.outputs.version }}+${{ matrix.minecraft }}-${{ matrix.loader }}
+          TYPE: ${{ steps.meta.outputs.type }}
+          LOADERS: ${{ matrix.loaders }}
+          DEPS: ${{ matrix.dependencies }}
+        run: |
+          ls -l "$JAR"
+          echo "Version:  $VERSION ($TYPE)"
+          echo "Loaders:  $(echo $LOADERS)"
+          echo "Requires:"; printf '%s\n' "$DEPS" | sed '/^$/d; s/^/  /'
+          echo "Release notes:"; cat release-notes.md
+
+      - name: Check publishing credentials
+        if: ${{ !inputs.dry-run }}
+        env:
+          HAS_CF_TOKEN: ${{ secrets.CURSEFORGE_TOKEN != '' }}
+          HAS_MR_TOKEN: ${{ secrets.MODRINTH_TOKEN != '' }}
+          MR_PROJECT: ${{ vars.MODRINTH_PROJECT_ID }}
+        run: |
+          ok=true
+          if [ "$HAS_CF_TOKEN" != true ]; then echo "::error::The CURSEFORGE_TOKEN secret is not set"; ok=false; fi
+          if [ -n "$MR_PROJECT" ] && [ "$HAS_MR_TOKEN" != true ]; then echo "::error::MODRINTH_PROJECT_ID is set but the MODRINTH_TOKEN secret is not"; ok=false; fi
+          if [ -z "$MR_PROJECT" ]; then echo "::warning::MODRINTH_PROJECT_ID is not set, so Modrinth is skipped"; fi
+          $ok
+
+      - name: Upload to Modrinth and CurseForge
+        if: ${{ !inputs.dry-run }}
+        uses: Kira-NT/mc-publish@v3
+        with:
+          # Modrinth is skipped until the MODRINTH_PROJECT_ID repository variable is set.
+          modrinth-id: ${{ vars.MODRINTH_PROJECT_ID }}
+          modrinth-token: ${{ vars.MODRINTH_PROJECT_ID != '' && secrets.MODRINTH_TOKEN || '' }}
+          curseforge-id: ${{ vars.CURSEFORGE_PROJECT_ID || '521877' }}
+          curseforge-token: ${{ secrets.CURSEFORGE_TOKEN }}
+          # The github-release job attaches the jars to the GitHub release.
+          github-token: ''
+          files: dist/${{ matrix.loader }}/build/libs/improved_berries-${{ matrix.loader }}-${{ matrix.minecraft }}-${{ steps.meta.outputs.version }}.jar
+          name: Improved Berries ${{ steps.meta.outputs.version }} (${{ matrix.loader-name }} ${{ matrix.minecraft }})
+          version: ${{ steps.meta.outputs.version }}+${{ matrix.minecraft }}-${{ matrix.loader }}
+          version-type: ${{ steps.meta.outputs.type }}
+          changelog-file: release-notes.md
+          loaders: ${{ matrix.loaders }}
+          game-versions: ${{ matrix.minecraft }}
+          java: ${{ matrix.java }}
+          dependencies: ${{ matrix.dependencies }}
+          retry-attempts: 3
+          retry-delay: 15000
+
+  github-release:
+    name: Attach jars to the GitHub release
+    if: github.event_name == 'release'
+    needs: build
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/download-artifact@v8
+        with:
+          pattern: jars-*
+          path: dist
+      - name: Upload jars
+        env:
+          GH_TOKEN: ${{ github.token }}
+          TAG: ${{ github.event.release.tag_name }}
+        run: |
+          find dist -name '*.jar' ! -name '*-sources.jar' -print0 \
+            | xargs -0 gh release upload "$TAG" --repo "$GITHUB_REPOSITORY" --clobber
