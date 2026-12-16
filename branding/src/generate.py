@@ -190,7 +190,8 @@ def banner():
         plain_text(cv, text, tx0 + (tx1 - tx0 - lw) // 2, ly, color, shadow=SHADOW)
         ly += 11
 
-    pills = ["FABRIC", "FORGE", "NEOFORGE", "1.20.1•1.21.1"]
+    # Minecraft versions are on the badge under the banner, so the banner needn't change with every port.
+    pills = ["FABRIC", "FORGE", "NEOFORGE"]
     widths = [BIG.width(p) + 7 for p in pills]
     gap = 2
     total = sum(widths) + gap * (len(pills) - 1)
@@ -693,7 +694,7 @@ def main():
     written.append(save(banner(), "banner.png"))
     ic = icon()
     written.append(save(ic, "icon.png", 16))  # 512x512 for Modrinth / CurseForge
-    for ver in ("1.20.1", "1.21.1"):
+    for ver in ("1.20.1", "1.21.1", "26.x"):
         p = os.path.join(REPO, ver, "common", "src", "main", "resources", "improved_berries.png")
         ic.save(p, 4)  # 128x128 in-game logo (Mod Menu / Forge mod list)
         written.append(p)
@@ -715,7 +716,7 @@ def main():
         written.append(save(header(title, ic_, seed=50 + i * 7), f"headers/{key}.png"))
 
     badges = {
-        "minecraft": label_badge("MINECRAFT", "1.20.1 · 1.21.1", C("7fd35a")),
+        "minecraft": label_badge("MINECRAFT", "1.20.1 · 1.21.1 · 26.1-26.4", C("7fd35a")),
         "loaders": label_badge("LOADERS", "FABRIC · FORGE · NEOFORGE", GOLD),
         "license": label_badge("LICENSE", "GPL-3.0", C("c9a2ff")),
         "requires-balm": button_badge("REQUIRES", "Balm", icon_jar(), C("6a3a64")),

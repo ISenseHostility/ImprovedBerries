@@ -19,15 +19,23 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        minecraft: ['1.20.1', '1.21.1']
+        include:
+          # dir: the Gradle build. args: extra Gradle arguments. gradle-java: the Java version Gradle runs on.
+          - { minecraft: '1.20.1', dir: '1.20.1', args: '', gradle-java: 21 }
+          - { minecraft: '1.21.1', dir: '1.21.1', args: '', gradle-java: 21 }
+          # One build covers all of 26.x; -Pmc picks the Minecraft version. Fabric Loom needs Gradle on Java 25.
+          - { minecraft: '26.1', dir: '26.x', args: '-Pmc=26.1', gradle-java: 25 }
+          - { minecraft: '26.2', dir: '26.x', args: '-Pmc=26.2', gradle-java: 25 }
+          - { minecraft: '26.3', dir: '26.x', args: '-Pmc=26.3', gradle-java: 25 }
+          - { minecraft: '26.4', dir: '26.x', args: '-Pmc=26.4', gradle-java: 25 }
     defaults:
       run:
-        working-directory: ${{ matrix.minecraft }}
+        working-directory: ${{ matrix.dir }}
     steps:
       - uses: actions/checkout@v7
 
-      # Gradle itself runs on Java 21. 1.20.1 compiles with a Java 17 toolchain, and ForgeGradle 7's
-      # setup tools need Java 25. Installing all three here saves Gradle from downloading them.
+      # 1.20.1 compiles with a Java 17 toolchain, 1.21.1 with Java 21 and 26.x with Java 25. ForgeGradle 7's
+      # setup tools also need Java 25. Installing all three here saves Gradle from downloading them.
       - uses: actions/setup-java@v6
         with:
           distribution: temurin
@@ -37,21 +45,24 @@ jobs:
             21
           cache: gradle
           cache-dependency-path: |
-            ${{ matrix.minecraft }}/**/*.gradle
-            ${{ matrix.minecraft }}/gradle.properties
-            ${{ matrix.minecraft }}/gradle/wrapper/gradle-wrapper.properties
+            ${{ matrix.dir }}/**/*.gradle
+            ${{ matrix.dir }}/gradle.properties
+            ${{ matrix.dir }}/versions/*.properties
+            ${{ matrix.dir }}/gradle/wrapper/gradle-wrapper.properties
 
       - name: Build
+        env:
+          JAVA_HOME: ${{ matrix.gradle-java == 25 && env.JAVA_HOME_25_X64 || env.JAVA_HOME_21_X64 }}
         run: >-
-          ./gradlew build --stacktrace
+          ./gradlew build --stacktrace ${{ matrix.args }}
           -Porg.gradle.java.installations.fromEnv=JAVA_HOME_17_X64,JAVA_HOME_21_X64,JAVA_HOME_25_X64
 
       - uses: actions/upload-artifact@v7
         with:
           name: jars-${{ matrix.minecraft }}
           path: |
-            ${{ matrix.minecraft }}/fabric/build/libs/*.jar
-            ${{ matrix.minecraft }}/forge/build/libs/*.jar
-            ${{ matrix.minecraft }}/neoforge/build/libs/*.jar
+            ${{ matrix.dir }}/fabric/build/libs/*.jar
+            ${{ matrix.dir }}/forge/build/libs/*.jar
+            ${{ matrix.dir }}/neoforge/build/libs/*.jar
           if-no-files-found: error
           retention-days: 14

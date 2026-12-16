@@ -1,12 +1,18 @@
 name: Publish
 
-# Publishing a GitHub release tagged vX.Y.Z (matching mod_version) uploads every jar to Modrinth and CurseForge
-# and attaches the jars to the release. You can also start a run from the Actions tab. See docs/PUBLISHING.md.
+# Publishing a GitHub release tagged vX.Y.Z uploads every jar whose mod_version is X.Y.Z to Modrinth and CurseForge
+# and attaches those jars to the release. Builds still on an older mod_version are skipped, so a release can cover
+# some Minecraft versions without re-uploading the others. You can also start a run from the Actions tab.
+# See docs/PUBLISHING.md.
 on:
   release:
     types: [published]
   workflow_dispatch:
     inputs:
+      mod-version:
+        description: Mod version to publish (the mod_version of the builds to upload, for example 1.6.0)
+        type: string
+        required: true
       version-type:
         description: Release channel
         type: choice
@@ -25,7 +31,30 @@ permissions:
   contents: read
 
 jobs:
+  check:
+    name: Check the version
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - name: Find the builds for this version
+        env:
+          EVENT: ${{ github.event_name }}
+          TAG: ${{ github.event.release.tag_name }}
+          INPUT_VERSION: ${{ inputs.mod-version }}
+        run: |
+          if [ "$EVENT" = release ]; then target="${TAG#v}"; else target="$INPUT_VERSION"; fi
+          found=""
+          for f in */gradle.properties; do
+            v=$(sed -n 's/^mod_version=//p' "$f" | tr -d '\r')
+            if [ "$v" = "$target" ]; then found="$found $f"; fi
+          done
+          if [ -z "$found" ]; then
+            echo "::error::No gradle.properties has mod_version=$target, so there is nothing to publish"; exit 1
+          fi
+          echo "Publishing $target from: $(dirname $found | tr '\n' ' ')"
+
   build:
+    needs: check
     uses: ./.github/workflows/build.yml
 
   publish:
@@ -35,44 +64,169 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
+        # minecraft: the build (and its jar name). game-versions: what the file is listed for.
         include:
-          - minecraft: '1.21.1'
+          - minecraft: '26.4'
+            dir: 26.x
             loader: fabric
             loader-name: Fabric
             loaders: fabric
+            game-versions: '26.4'
+            java: 25
+            dependencies: |
+              balm(required){modrinth:MBAkmtvl}{curseforge:531761}
+              fabric-api(required){modrinth:P7dR8mSH}{curseforge:306612}
+          - minecraft: '26.4'
+            dir: 26.x
+            loader: forge
+            loader-name: Forge
+            loaders: forge
+            game-versions: '26.4'
+            java: 25
+            dependencies: |
+              balm(required){modrinth:MBAkmtvl}{curseforge:531761}
+          - minecraft: '26.4'
+            dir: 26.x
+            loader: neoforge
+            loader-name: NeoForge
+            loaders: neoforge
+            game-versions: '26.4'
+            java: 25
+            dependencies: |
+              balm(required){modrinth:MBAkmtvl}{curseforge:531761}
+          - minecraft: '26.3'
+            dir: 26.x
+            loader: fabric
+            loader-name: Fabric
+            loaders: fabric
+            game-versions: '26.3'
+            java: 25
+            dependencies: |
+              balm(required){modrinth:MBAkmtvl}{curseforge:531761}
+              fabric-api(required){modrinth:P7dR8mSH}{curseforge:306612}
+          - minecraft: '26.3'
+            dir: 26.x
+            loader: forge
+            loader-name: Forge
+            loaders: forge
+            game-versions: '26.3'
+            java: 25
+            dependencies: |
+              balm(required){modrinth:MBAkmtvl}{curseforge:531761}
+          - minecraft: '26.3'
+            dir: 26.x
+            loader: neoforge
+            loader-name: NeoForge
+            loaders: neoforge
+            game-versions: '26.3'
+            java: 25
+            dependencies: |
+              balm(required){modrinth:MBAkmtvl}{curseforge:531761}
+          # Balm has no Forge build for 26.2, so there is no Forge file for it either.
+          - minecraft: '26.2'
+            dir: 26.x
+            loader: fabric
+            loader-name: Fabric
+            loaders: fabric
+            game-versions: '26.2'
+            java: 25
+            dependencies: |
+              balm(required){modrinth:MBAkmtvl}{curseforge:531761}
+              fabric-api(required){modrinth:P7dR8mSH}{curseforge:306612}
+          - minecraft: '26.2'
+            dir: 26.x
+            loader: neoforge
+            loader-name: NeoForge
+            loaders: neoforge
+            game-versions: '26.2'
+            java: 25
+            dependencies: |
+              balm(required){modrinth:MBAkmtvl}{curseforge:531761}
+          # The 26.1 jars also run on the 26.1.1 and 26.1.2 hotfixes.
+          - minecraft: '26.1'
+            dir: 26.x
+            loader: fabric
+            loader-name: Fabric
+            loaders: fabric
+            game-versions: |
+              26.1
+              26.1.1
+              26.1.2
+            java: 25
+            dependencies: |
+              balm(required){modrinth:MBAkmtvl}{curseforge:531761}
+              fabric-api(required){modrinth:P7dR8mSH}{curseforge:306612}
+          # Balm doesn't run on Forge for 26.1 itself (Forge 62), so the Forge file is only listed for the hotfixes.
+          - minecraft: '26.1'
+            dir: 26.x
+            loader: forge
+            loader-name: Forge
+            loaders: forge
+            game-versions: |
+              26.1.1
+              26.1.2
+            java: 25
+            dependencies: |
+              balm(required){modrinth:MBAkmtvl}{curseforge:531761}
+          - minecraft: '26.1'
+            dir: 26.x
+            loader: neoforge
+            loader-name: NeoForge
+            loaders: neoforge
+            game-versions: |
+              26.1
+              26.1.1
+              26.1.2
+            java: 25
+            dependencies: |
+              balm(required){modrinth:MBAkmtvl}{curseforge:531761}
+          - minecraft: '1.21.1'
+            dir: 1.21.1
+            loader: fabric
+            loader-name: Fabric
+            loaders: fabric
+            game-versions: '1.21.1'
             java: 21
             dependencies: |
               balm(required){modrinth:MBAkmtvl}{curseforge:531761}
               fabric-api(required){modrinth:P7dR8mSH}{curseforge:306612}
           - minecraft: '1.21.1'
+            dir: 1.21.1
             loader: forge
             loader-name: Forge
             loaders: forge
+            game-versions: '1.21.1'
             java: 21
             dependencies: |
               balm(required){modrinth:MBAkmtvl}{curseforge:531761}
           - minecraft: '1.21.1'
+            dir: 1.21.1
             loader: neoforge
             loader-name: NeoForge
             loaders: neoforge
+            game-versions: '1.21.1'
             java: 21
             dependencies: |
               balm(required){modrinth:MBAkmtvl}{curseforge:531761}
           - minecraft: '1.20.1'
+            dir: 1.20.1
             loader: fabric
             loader-name: Fabric
             loaders: fabric
+            game-versions: '1.20.1'
             java: 17
             dependencies: |
               balm(required){modrinth:MBAkmtvl}{curseforge:531761}
               fabric-api(required){modrinth:P7dR8mSH}{curseforge:306612}
           # NeoForge 1.20.1 loads Forge mods, so the Forge jar is listed for both loaders.
           - minecraft: '1.20.1'
+            dir: 1.20.1
             loader: forge
             loader-name: Forge
             loaders: |
               forge
               neoforge
+            game-versions: '1.20.1'
             java: 17
             dependencies: |
               balm(required){modrinth:MBAkmtvl}{curseforge:531761}
@@ -85,18 +239,23 @@ jobs:
           EVENT: ${{ github.event_name }}
           TAG: ${{ github.event.release.tag_name }}
           PRERELEASE: ${{ github.event.release.prerelease }}
+          INPUT_VERSION: ${{ inputs.mod-version }}
           INPUT_TYPE: ${{ inputs.version-type }}
-          MC: ${{ matrix.minecraft }}
+          DIR: ${{ matrix.dir }}
         run: |
-          version=$(sed -n 's/^mod_version=//p' "$MC/gradle.properties" | tr -d '\r')
-          if [ -z "$version" ]; then echo "::error::mod_version is missing from $MC/gradle.properties"; exit 1; fi
+          version=$(sed -n 's/^mod_version=//p' "$DIR/gradle.properties" | tr -d '\r')
+          if [ -z "$version" ]; then echo "::error::mod_version is missing from $DIR/gradle.properties"; exit 1; fi
           if [ "$EVENT" = release ]; then
-            if [ "${TAG#v}" != "$version" ]; then
-              echo "::error::Release tag $TAG does not match mod_version $version in $MC/gradle.properties"; exit 1
-            fi
+            target="${TAG#v}"
             if [ "$PRERELEASE" = true ]; then type=beta; else type=release; fi
           else
+            target="$INPUT_VERSION"
             type="$INPUT_TYPE"
+          fi
+          if [ "$version" != "$target" ]; then
+            echo "::notice::Skipped: $DIR is still on mod_version $version, this run publishes $target"
+            echo "skip=true" >> "$GITHUB_OUTPUT"
+            exit 0
           fi
           awk -v v="$version" '
             /^## / { if (found) exit; if (index($0, "## [" v "]") == 1) { found = 1; next } }
@@ -109,26 +268,30 @@ jobs:
           echo "type=$type" >> "$GITHUB_OUTPUT"
 
       - uses: actions/download-artifact@v8
+        if: steps.meta.outputs.skip != 'true'
         with:
           name: jars-${{ matrix.minecraft }}
           path: dist
 
       - name: Show what will be uploaded
+        if: steps.meta.outputs.skip != 'true'
         env:
           JAR: dist/${{ matrix.loader }}/build/libs/improved_berries-${{ matrix.loader }}-${{ matrix.minecraft }}-${{ steps.meta.outputs.version }}.jar
           VERSION: ${{ steps.meta.outputs.version }}+${{ matrix.minecraft }}-${{ matrix.loader }}
           TYPE: ${{ steps.meta.outputs.type }}
           LOADERS: ${{ matrix.loaders }}
+          GAME_VERSIONS: ${{ matrix.game-versions }}
           DEPS: ${{ matrix.dependencies }}
         run: |
           ls -l "$JAR"
-          echo "Version:  $VERSION ($TYPE)"
-          echo "Loaders:  $(echo $LOADERS)"
+          echo "Version:    $VERSION ($TYPE)"
+          echo "Minecraft:  $(echo $GAME_VERSIONS)"
+          echo "Loaders:    $(echo $LOADERS)"
           echo "Requires:"; printf '%s\n' "$DEPS" | sed '/^$/d; s/^/  /'
           echo "Release notes:"; cat release-notes.md
 
       - name: Check publishing credentials
-        if: ${{ !inputs.dry-run }}
+        if: ${{ steps.meta.outputs.skip != 'true' && !inputs.dry-run }}
         env:
           HAS_CF_TOKEN: ${{ secrets.CURSEFORGE_TOKEN != '' }}
           HAS_MR_TOKEN: ${{ secrets.MODRINTH_TOKEN != '' }}
@@ -141,7 +304,7 @@ jobs:
           $ok
 
       - name: Upload to Modrinth and CurseForge
-        if: ${{ !inputs.dry-run }}
+        if: ${{ steps.meta.outputs.skip != 'true' && !inputs.dry-run }}
         uses: Kira-NT/mc-publish@v3
         with:
           # Modrinth is skipped until the MODRINTH_PROJECT_ID repository variable is set.
@@ -157,7 +320,7 @@ jobs:
           version-type: ${{ steps.meta.outputs.type }}
           changelog-file: release-notes.md
           loaders: ${{ matrix.loaders }}
-          game-versions: ${{ matrix.minecraft }}
+          game-versions: ${{ matrix.game-versions }}
           java: ${{ matrix.java }}
           dependencies: ${{ matrix.dependencies }}
           retry-attempts: 3
@@ -180,5 +343,6 @@ jobs:
           GH_TOKEN: ${{ github.token }}
           TAG: ${{ github.event.release.tag_name }}
         run: |
-          find dist -name '*.jar' ! -name '*-sources.jar' -print0 \
+          # Only the jars of this version: builds still on an older mod_version aren't part of the release.
+          find dist -name "*-${TAG#v}.jar" -print0 \
             | xargs -0 gh release upload "$TAG" --repo "$GITHUB_REPOSITORY" --clobber

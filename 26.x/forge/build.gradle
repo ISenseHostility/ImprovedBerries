@@ -1,0 +1,41 @@
+plugins {
+    id 'multiloader-loader'
+    id 'net.minecraftforge.gradle' version '7.0.42'
+}
+
+repositories {
+    minecraft.mavenizer(it)
+    maven fg.forgeMaven
+    maven fg.minecraftLibsMaven
+}
+
+// The dev runtime treats each output folder as a separate module, so classes and resources must share
+// one folder or Forge can't find the mod class (same fix as Forge's own MDK).
+sourceSets.each {
+    def dir = layout.buildDirectory.dir("sourcesSets/$it.name")
+    it.output.resourcesDir = dir
+    it.java.destinationDirectory = dir
+}
+
+// Minecraft 26.x isn't obfuscated, so there are no mappings to pick and the plain jar is the release jar.
+minecraft {
+    runs {
+        configureEach {
+            workingDir.set(layout.projectDirectory.dir("runs/${name}"))
+            systemProperties.put('forge.logging.console.level', 'info')
+        }
+        register('client')
+        register('server') {
+            args.add('--nogui')
+        }
+    }
+}
+
+dependencies {
+    implementation(minecraft.dependency("net.minecraftforge:forge:${minecraft_version}-${forge_version}"))
+    // Balm bundles its own dependencies (Kuma) inside its jar; its POM also lists unrelated
+    // runtime extras, so take the jar alone.
+    implementation("net.blay09.mods:balm-forge:${balm_version}") {
+        transitive = false
+    }
+}

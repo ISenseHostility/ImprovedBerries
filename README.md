@@ -3,7 +3,7 @@
 </p>
 
 <p align="center">
-  <img src="branding/badges/minecraft.png" alt="Minecraft 1.20.1 and 1.21.1" height="26">
+  <img src="branding/badges/minecraft.png" alt="Minecraft 1.20.1, 1.21.1 and 26.1 to 26.4" height="26">
   <img src="branding/badges/loaders.png" alt="Loaders: Fabric, Forge, NeoForge" height="26">
   <a href="LICENSE"><img src="branding/badges/license.png" alt="License: GPL-3.0" height="26"></a>
 </p>
@@ -60,13 +60,14 @@ safe to add to an existing world.
   </tr>
   <tr>
     <td align="center"><img src="branding/features/loaders.png" alt="" width="64"></td>
-    <td><b>Every major loader</b><br>One mod for Fabric, Forge and NeoForge on Minecraft 1.20.1 and 1.21.1.</td>
+    <td><b>Every major loader</b><br>One mod for Fabric, Forge and NeoForge on Minecraft 1.20.1, 1.21.1 and 26.1 to 26.4.</td>
   </tr>
 </table>
 
 <img src="branding/headers/recipes.png" alt="Recipes" width="100%">
 
-All recipes are shapeless, so the ingredients can go anywhere in the crafting grid.
+All recipes are shapeless, so the ingredients can go anywhere in the crafting grid. On 26.x, the pies also take
+brown and blue eggs.
 
 <p align="center">
   <img src="branding/recipes.png" alt="Sweet Berry Pie: sweet berries, egg, sugar. Glow Berry Pie: glow berries, egg, sugar. Sweet Berry Wine: glass bottle, sugar, sweet berries. Glow Berry Wine: glass bottle, sugar, two glow berries. Red Dye: sweet berries." width="544">
@@ -81,8 +82,8 @@ All recipes are shapeless, so the ingredients can go anywhere in the crafting gr
 | Sweet Berry Wine | 3 (1.5 shanks) | 2.0 | Nausea II (0:10), Absorption II (0:30) | 16 |
 | Glow Berry Wine | 3 (1.5 shanks) | 2.0 | Nausea II (0:10), Glowing (0:40). Drinkable when full. | 16 |
 
-You'll find all four items in the **Food & Drinks** creative tab. On 1.21.1 they're also tagged `c:foods/pie`,
-`c:drinks` and `c:drink_containing/bottle`, so other mods can recognise them.
+You'll find all four items in the **Food & Drinks** creative tab. On 1.21.1 and 26.x they're also tagged
+`c:foods/pie`, `c:drinks` and `c:drink_containing/bottle`, so other mods can recognise them.
 
 <img src="branding/headers/installation.png" alt="Installation" width="100%">
 
@@ -98,10 +99,16 @@ Install the mod on both the client and the server.
 
 | Minecraft | Fabric | Forge | NeoForge | Requires |
 | --- | :---: | :---: | :---: | --- |
+| 26.4 | ✅ | ✅ | ✅ | Balm 26.4+, plus Fabric API on Fabric |
+| 26.3 | ✅ | ✅ | ✅ | Balm 26.3+, plus Fabric API on Fabric |
+| 26.2 | ✅ | ❌ | ✅ | Balm 26.2+, plus Fabric API on Fabric |
+| 26.1.1, 26.1.2 | ✅ | ✅ | ✅ | Balm 26.1+, plus Fabric API on Fabric |
+| 26.1 | ✅ | ❌ | ✅ | Balm 26.1+, plus Fabric API on Fabric |
 | 1.21.1 | ✅ | ✅ | ✅ | Balm 21.0+, plus Fabric API on Fabric |
 | 1.20.1 | ✅ | ✅ | ✅ (uses the Forge file) | Balm 7.1+, plus Fabric API on Fabric |
 
-Older Forge-only releases, up to 1.19.2, stay available on CurseForge, but they no longer get updates.
+The 26.1 files also cover 26.1.1 and 26.1.2. Minecraft 26.x needs Java 25, which the Minecraft launcher installs for
+you. Older Forge-only releases, up to 1.19.2, stay available on CurseForge, but they no longer get updates.
 
 <img src="branding/headers/faq.png" alt="FAQ" width="100%">
 
@@ -133,6 +140,14 @@ there is a dedicated NeoForge file.
 </details>
 
 <details>
+<summary><b>Why can't I use Forge on 26.1 or 26.2?</b></summary>
+
+Improved Berries needs [Balm](https://modrinth.com/mod/balm), and Balm doesn't run on Forge for those versions. There
+is no Balm for Forge on 26.2, and Balm for Forge on 26.1 needs Forge 63, which is for Minecraft 26.1.1. Use Fabric or
+NeoForge, or Forge on 26.1.1, 26.1.2, 26.3 or 26.4.
+</details>
+
+<details>
 <summary><b>Can I use this in a modpack?</b></summary>
 
 Yes, go ahead!
@@ -145,20 +160,24 @@ Please include your Minecraft version, your loader and its version, and the `lat
 
 <img src="branding/headers/changelog.png" alt="Changelog" width="100%">
 
-See [CHANGELOG.md](CHANGELOG.md) for all changes. Version 1.5.0 is a full rewrite with several bug fixes.
+See [CHANGELOG.md](CHANGELOG.md) for all changes. Version 1.6.0 adds Minecraft 26.1 to 26.4. Version 1.5.0 was a full
+rewrite with several bug fixes.
 
 ## Building from source
 
-The repository has one Gradle build for each Minecraft version. Each build has a shared `common` project and one project per loader:
+The repository has three Gradle builds. Each has a shared `common` project and one project per loader:
 
 ```text
 1.20.1/      common, fabric, forge          (the Forge jar also runs on NeoForge 1.20.1)
 1.21.1/      common, fabric, forge, neoforge
+26.x/        common, fabric, forge, neoforge, for every Minecraft 26.x version
 branding/    Pixel-art banner, icon, headers and badges, plus the script that draws them
 docs/        Store page sources (CurseForge HTML, Modrinth Markdown) and the publishing guide
 ```
 
-You need JDK 21 to run Gradle. Gradle downloads any other JDKs it needs on its own: Java 17 for 1.20.1, and Java 25 for ForgeGradle's setup tools.
+You need JDK 21 to run Gradle. Gradle downloads any other JDKs it needs on its own: Java 17 for 1.20.1, and Java 25
+for 26.x and ForgeGradle's setup tools. The 26.x build runs Gradle itself on Java 25, which Gradle also finds or
+downloads by itself.
 
 ```bash
 cd 1.21.1
@@ -166,6 +185,16 @@ cd 1.21.1
 ```
 
 The release jars end up in `<loader>/build/libs/`. Use `./gradlew :fabric:runClient` (or `:forge:`, `:neoforge:`) to start a development client.
+
+The 26.x build makes one Minecraft version at a time. Pick it with `-Pmc`; without it, you get 26.4:
+
+```bash
+cd 26.x
+./gradlew build -Pmc=26.2
+```
+
+Everything that differs between Minecraft versions (Minecraft, loader and Balm versions, pack formats) is in
+`26.x/versions/<version>.properties`. To port to a new 26.x version, copy the newest file and update it.
 
 To redraw the artwork, install [Pillow](https://pypi.org/project/pillow/) and run `python3 branding/src/generate.py`.
 

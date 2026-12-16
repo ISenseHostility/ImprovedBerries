@@ -1,0 +1,37 @@
+plugins {
+    id 'multiloader-loader'
+    id 'net.neoforged.moddev' version '2.0.150'
+}
+
+neoForge {
+    version = neoforge_version
+
+    runs {
+        configureEach {
+            systemProperty('forge.logging.console.level', 'info')
+        }
+        client {
+            client()
+            gameDirectory = file('runs/client')
+        }
+        server {
+            server()
+            gameDirectory = file('runs/server')
+            programArgument('--nogui')
+        }
+    }
+
+    mods {
+        "${mod_id}" {
+            sourceSet(sourceSets.main)
+        }
+    }
+}
+
+dependencies {
+    // Balm bundles its own dependencies (Kuma) inside its jar; its POM also lists unrelated
+    // runtime extras, so take the jar alone.
+    implementation("net.blay09.mods:balm-neoforge:${balm_version}") {
+        transitive = false
+    }
+}

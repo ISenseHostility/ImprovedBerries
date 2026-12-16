@@ -3,6 +3,21 @@
 All notable changes to Improved Berries are listed here. The publish workflow copies the section that matches
 `mod_version` into the release notes on Modrinth and CurseForge, so keep the `## [x.y.z]` headings intact.
 
+## [1.6.0] - 2026-12-16
+
+Improved Berries comes to Minecraft 26.1, 26.2, 26.3 and 26.4.
+
+### Added
+- Support for Minecraft **26.1** (the same file runs on 26.1.1 and 26.1.2), **26.2**, **26.3** and **26.4** on
+  **Fabric**, **Forge** and **NeoForge**. You need [Balm](https://modrinth.com/mod/balm) for your Minecraft version,
+  and [Fabric API](https://modrinth.com/mod/fabric-api) on Fabric.
+- On 26.x, the pies also take brown and blue eggs, like vanilla's pumpkin pie and cake.
+
+### Notes
+- Forge isn't supported on 26.1 itself or on 26.2, because Balm doesn't run on Forge there. On Forge, use 26.1.1,
+  26.1.2, 26.3 or 26.4.
+- Nothing changes on 1.20.1 and 1.21.1, so those files stay on 1.5.0.
+
 ## [1.5.0] - 2026-12-15
 
 A full rewrite for Minecraft 1.20.1 and 1.21.1, now on every major loader.

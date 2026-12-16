@@ -1,20 +1,38 @@
 # Publishing
 
-Releases are built and uploaded by GitHub Actions. One release produces five files:
+Releases are built and uploaded by GitHub Actions. The builds make sixteen files:
 
-| File | Minecraft | Listed for | Requires |
+| File | Listed for Minecraft | Listed for | Requires |
 | --- | --- | --- | --- |
+| `improved_berries-fabric-26.4-<version>.jar` | 26.4 | Fabric | Balm, Fabric API |
+| `improved_berries-forge-26.4-<version>.jar` | 26.4 | Forge | Balm |
+| `improved_berries-neoforge-26.4-<version>.jar` | 26.4 | NeoForge | Balm |
+| `improved_berries-fabric-26.3-<version>.jar` | 26.3 | Fabric | Balm, Fabric API |
+| `improved_berries-forge-26.3-<version>.jar` | 26.3 | Forge | Balm |
+| `improved_berries-neoforge-26.3-<version>.jar` | 26.3 | NeoForge | Balm |
+| `improved_berries-fabric-26.2-<version>.jar` | 26.2 | Fabric | Balm, Fabric API |
+| `improved_berries-neoforge-26.2-<version>.jar` | 26.2 | NeoForge | Balm |
+| `improved_berries-fabric-26.1-<version>.jar` | 26.1, 26.1.1, 26.1.2 | Fabric | Balm, Fabric API |
+| `improved_berries-forge-26.1-<version>.jar` | 26.1.1, 26.1.2 | Forge | Balm |
+| `improved_berries-neoforge-26.1-<version>.jar` | 26.1, 26.1.1, 26.1.2 | NeoForge | Balm |
 | `improved_berries-fabric-1.21.1-<version>.jar` | 1.21.1 | Fabric | Balm, Fabric API |
 | `improved_berries-forge-1.21.1-<version>.jar` | 1.21.1 | Forge | Balm |
 | `improved_berries-neoforge-1.21.1-<version>.jar` | 1.21.1 | NeoForge | Balm |
 | `improved_berries-fabric-1.20.1-<version>.jar` | 1.20.1 | Fabric | Balm, Fabric API |
 | `improved_berries-forge-1.20.1-<version>.jar` | 1.20.1 | Forge and NeoForge | Balm |
 
+There is no Forge file for 26.2, because Balm has no Forge build for it. The Forge 26.1 file is listed only for 26.1.1
+and 26.1.2, because Balm needs Forge 63 or later on 26.1.
+
+A release only uploads the files whose `mod_version` matches the release. Each Gradle build (`1.20.1/`, `1.21.1/` and
+`26.x/`) has its own `mod_version` in its `gradle.properties`, so you can release a new version for some Minecraft
+versions and leave the others alone. For example, 1.6.0 added 26.x while 1.20.1 and 1.21.1 stayed on 1.5.0.
+
 The workflows are:
 
-- **`build.yml`** builds both Minecraft versions on every push and pull request, and keeps the jars as run artifacts.
-- **`publish.yml`** builds and uploads the jars to Modrinth and CurseForge. It runs when you publish a GitHub
-  release, or when you start it by hand from the Actions tab.
+- **`build.yml`** builds every Minecraft version on every push and pull request, and keeps the jars as run artifacts.
+- **`publish.yml`** builds everything, then uploads the jars of one mod version to Modrinth and CurseForge. It runs
+  when you publish a GitHub release, or when you start it by hand from the Actions tab.
 - **`sync-modrinth-description.yml`** copies `docs/modrinth.md` to the Modrinth project page when that file
   changes on `master`.
 
@@ -46,18 +64,20 @@ The store pages load their images from the `master` branch, so merge any artwork
 
 ## Releasing a new version
 
-1. Bump `mod_version` in both `1.20.1/gradle.properties` and `1.21.1/gradle.properties`.
+1. Bump `mod_version` in the `gradle.properties` of each build you want to release: `1.20.1/`, `1.21.1/` and `26.x/`.
 2. Add a `## [x.y.z] - date` section at the top of [`CHANGELOG.md`](../CHANGELOG.md). That section becomes the
    release notes on both sites.
 3. Commit and push to `master`, then wait for the **Build** workflow to pass.
 4. Create a GitHub release with the tag `vx.y.z`. Mark it as a pre-release to publish it as a **beta**.
 
-The workflow refuses to publish if the tag doesn't match `mod_version`, or if the changelog has no section for that
-version. Once the uploads finish, the jars are also attached to the GitHub release.
+The workflow refuses to publish if no build has the tag's version as its `mod_version`, or if the changelog has no
+section for that version. Builds on another `mod_version` are skipped. Once the uploads finish, the released jars are
+also attached to the GitHub release.
 
 ### Manual runs
 
-*Actions → Publish → Run workflow* lets you choose the release channel (release, beta or alpha). Use **dry run** to
+*Actions → Publish → Run workflow* asks for the mod version to publish (for example `1.6.0`) and lets you choose the
+release channel (release, beta or alpha). Use **dry run** to
 build everything and print what would be uploaded, without uploading anything. A manual run publishes whatever is
 on the branch you pick, so run it from `master`.
 
