@@ -1,7 +1,7 @@
 <center>
 <img src="https://raw.githubusercontent.com/ISenseHostility/ImprovedBerries/master/branding/banner.png" alt="Improved Berries" width="100%" style="image-rendering: pixelated">
 
-<img src="https://raw.githubusercontent.com/ISenseHostility/ImprovedBerries/master/branding/badges/minecraft.png" alt="Minecraft 1.20.1 and 1.21.1" height="26" style="image-rendering: pixelated"> <img src="https://raw.githubusercontent.com/ISenseHostility/ImprovedBerries/master/branding/badges/loaders.png" alt="Loaders: Fabric, Forge, NeoForge" height="26" style="image-rendering: pixelated"> <img src="https://raw.githubusercontent.com/ISenseHostility/ImprovedBerries/master/branding/badges/license.png" alt="License: GPL-3.0" height="26" style="image-rendering: pixelated">
+<img src="https://raw.githubusercontent.com/ISenseHostility/ImprovedBerries/master/branding/badges/minecraft.png" alt="Minecraft 1.20.1, 1.21.1 and 26.1 to 26.4" height="26" style="image-rendering: pixelated"> <img src="https://raw.githubusercontent.com/ISenseHostility/ImprovedBerries/master/branding/badges/loaders.png" alt="Loaders: Fabric, Forge, NeoForge" height="26" style="image-rendering: pixelated"> <img src="https://raw.githubusercontent.com/ISenseHostility/ImprovedBerries/master/branding/badges/license.png" alt="License: GPL-3.0" height="26" style="image-rendering: pixelated">
 
 <a href="https://modrinth.com/mod/fabric-api"><img src="https://raw.githubusercontent.com/ISenseHostility/ImprovedBerries/master/branding/badges/runs-on-fabric.png" alt="Runs on Fabric" height="56" style="image-rendering: pixelated"></a> <a href="https://files.minecraftforge.net/"><img src="https://raw.githubusercontent.com/ISenseHostility/ImprovedBerries/master/branding/badges/runs-on-forge.png" alt="Runs on Forge" height="56" style="image-rendering: pixelated"></a> <a href="https://neoforged.net/"><img src="https://raw.githubusercontent.com/ISenseHostility/ImprovedBerries/master/branding/badges/runs-on-neoforge.png" alt="Runs on NeoForge" height="56" style="image-rendering: pixelated"></a>
 
@@ -25,11 +25,11 @@ It is a small, vanilla-friendly food mod. It adds no new blocks, no new mobs and
 | <img src="https://raw.githubusercontent.com/ISenseHostility/ImprovedBerries/master/branding/features/glass-bottle.png" alt="" width="64" style="image-rendering: pixelated"> | **Bottles come back**<br>Wines stack to 16 and hand back their glass bottle. If your inventory is full, the bottle drops at your feet. |
 | <img src="https://raw.githubusercontent.com/ISenseHostility/ImprovedBerries/master/branding/features/red-dye.png" alt="" width="64" style="image-rendering: pixelated"> | **Berry dye**<br>Turn spare sweet berries into red dye. The recipe sits with vanilla's red dye recipes. |
 | <img src="https://raw.githubusercontent.com/ISenseHostility/ImprovedBerries/master/branding/features/recipe-book.png" alt="" width="64" style="image-rendering: pixelated"> | **Recipe book support**<br>Recipes unlock in your recipe book as soon as you pick up sweet berries or glow berries. |
-| <img src="https://raw.githubusercontent.com/ISenseHostility/ImprovedBerries/master/branding/features/loaders.png" alt="" width="64" style="image-rendering: pixelated"> | **Every major loader**<br>One mod for Fabric, Forge and NeoForge on Minecraft 1.20.1 and 1.21.1. |
+| <img src="https://raw.githubusercontent.com/ISenseHostility/ImprovedBerries/master/branding/features/loaders.png" alt="" width="64" style="image-rendering: pixelated"> | **Every major loader**<br>One mod for Fabric, Forge and NeoForge on Minecraft 1.20.1, 1.21.1 and 26.1 to 26.4. |
 
 <img src="https://raw.githubusercontent.com/ISenseHostility/ImprovedBerries/master/branding/headers/recipes.png" alt="Recipes" width="100%" style="image-rendering: pixelated">
 
-All recipes are shapeless, so the ingredients can go anywhere in the crafting grid.
+All recipes are shapeless, so the ingredients can go anywhere in the crafting grid. On 26.x, the pies also take brown and blue eggs.
 
 <center>
 <img src="https://raw.githubusercontent.com/ISenseHostility/ImprovedBerries/master/branding/recipes.png" alt="Sweet Berry Pie: sweet berries, egg, sugar. Glow Berry Pie: glow berries, egg, sugar. Sweet Berry Wine: glass bottle, sugar, sweet berries. Glow Berry Wine: glass bottle, sugar, two glow berries. Red Dye: sweet berries." width="544" style="image-rendering: pixelated">
@@ -44,7 +44,7 @@ All recipes are shapeless, so the ingredients can go anywhere in the crafting gr
 | Sweet Berry Wine | 3 (1.5 shanks) | 2.0 | Nausea II (0:10), Absorption II (0:30) | 16 |
 | Glow Berry Wine | 3 (1.5 shanks) | 2.0 | Nausea II (0:10), Glowing (0:40). Drinkable when full. | 16 |
 
-You'll find all four items in the **Food & Drinks** creative tab. On 1.21.1 they're also tagged `c:foods/pie`, `c:drinks` and `c:drink_containing/bottle`, so other mods can recognise them.
+You'll find all four items in the **Food & Drinks** creative tab. On 1.21.1 and 26.x they're also tagged `c:foods/pie`, `c:drinks` and `c:drink_containing/bottle`, so other mods can recognise them.
 
 <img src="https://raw.githubusercontent.com/ISenseHostility/ImprovedBerries/master/branding/headers/installation.png" alt="Installation" width="100%" style="image-rendering: pixelated">
 
@@ -59,8 +59,15 @@ Install the mod on both the client and the server.
 
 | Minecraft | Fabric | Forge | NeoForge | Requires |
 | --- | :---: | :---: | :---: | --- |
+| 26.4 | ✅ | ✅ | ✅ | Balm 26.4+, plus Fabric API on Fabric |
+| 26.3 | ✅ | ✅ | ✅ | Balm 26.3+, plus Fabric API on Fabric |
+| 26.2 | ✅ | ❌ | ✅ | Balm 26.2+, plus Fabric API on Fabric |
+| 26.1.1, 26.1.2 | ✅ | ✅ | ✅ | Balm 26.1+, plus Fabric API on Fabric |
+| 26.1 | ✅ | ❌ | ✅ | Balm 26.1+, plus Fabric API on Fabric |
 | 1.21.1 | ✅ | ✅ | ✅ | Balm 21.0+, plus Fabric API on Fabric |
 | 1.20.1 | ✅ | ✅ | ✅ (uses the Forge file) | Balm 7.1+, plus Fabric API on Fabric |
+
+The 26.1 files also cover 26.1.1 and 26.1.2. Minecraft 26.x needs Java 25, which the Minecraft launcher installs for you.
 
 <img src="https://raw.githubusercontent.com/ISenseHostility/ImprovedBerries/master/branding/headers/faq.png" alt="FAQ" width="100%" style="image-rendering: pixelated">
 
@@ -86,6 +93,12 @@ Yes. The item IDs haven't changed, so pies and wines in your chests carry over w
 <summary><b>Where is the NeoForge 1.20.1 download?</b></summary>
 
 NeoForge 1.20.1 still loads Forge mods, so the Forge file is also marked for NeoForge 1.20.1. Use it together with Balm's Forge file.
+</details>
+
+<details>
+<summary><b>Why can't I use Forge on 26.1 or 26.2?</b></summary>
+
+Improved Berries needs [Balm](https://modrinth.com/mod/balm), and Balm doesn't run on Forge for those versions. There is no Balm for Forge on 26.2, and Balm for Forge on 26.1 needs Forge 63, which is for Minecraft 26.1.1. Use Fabric or NeoForge, or Forge on 26.1.1, 26.1.2, 26.3 or 26.4.
 </details>
 
 <details>
