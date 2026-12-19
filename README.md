@@ -160,8 +160,8 @@ Please include your Minecraft version, your loader and its version, and the `lat
 
 <img src="branding/headers/changelog.png" alt="Changelog" width="100%">
 
-See [CHANGELOG.md](CHANGELOG.md) for all changes. Version 1.6.0 adds Minecraft 26.1 to 26.4. Version 1.5.0 was a full
-rewrite with several bug fixes.
+See [CHANGELOG.md](CHANGELOG.md) for all changes. Version 1.6.1 is a small fix release for every Minecraft version.
+Version 1.6.0 adds Minecraft 26.1 to 26.4. Version 1.5.0 was a full rewrite with several bug fixes.
 
 ## Building from source
 

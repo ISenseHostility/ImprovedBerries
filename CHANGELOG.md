@@ -3,13 +3,18 @@
 All notable changes to Improved Berries are listed here. The publish workflow copies the section that matches
 `mod_version` into the release notes on Modrinth and CurseForge, so keep the `## [x.y.z]` headings intact.
 
-## [Unreleased]
+## [1.6.1] - 2026-12-19
+
+A small fix release for every Minecraft version.
 
 ### Fixed
 - The wines now give Nausea instead of Nausea II. The game ignores Nausea's level, so the effect is exactly the same,
   but the effect list no longer shows a misleading "II".
 - On 1.20.1 and 1.21.1, the pie and wine recipes named a recipe book category that doesn't exist. The game already
   filed them under Miscellaneous, so nothing changes in game.
+
+### Notes
+- 1.20.1 and 1.21.1 go straight from 1.5.0 to 1.6.1, because 1.6.0 only added Minecraft 26.x.
 
 ## [1.6.0] - 2026-12-16
 
