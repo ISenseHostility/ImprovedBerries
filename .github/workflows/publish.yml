@@ -36,7 +36,7 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v7
-      - name: Find the builds for this version
+      - name: Find the builds and the changelog for this version
         env:
           EVENT: ${{ github.event_name }}
           TAG: ${{ github.event.release.tag_name }}
@@ -50,6 +50,15 @@ jobs:
           done
           if [ -z "$found" ]; then
             echo "::error::No gradle.properties has mod_version=$target, so there is nothing to publish"; exit 1
+          fi
+          # Checked here so a missing section fails in seconds, not after every build. The publish jobs read the
+          # same section as their release notes.
+          notes=$(awk -v v="$target" '
+            /^## / { if (found) exit; if (index($0, "## [" v "]") == 1) { found = 1; next } }
+            found { print }
+          ' CHANGELOG.md)
+          if ! printf '%s' "$notes" | grep -q '[^[:space:]]'; then
+            echo "::error::CHANGELOG.md has no '## [$target]' section, or it is empty"; exit 1
           fi
           echo "Publishing $target from: $(dirname $found | tr '\n' ' ')"
 

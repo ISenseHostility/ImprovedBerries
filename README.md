@@ -79,8 +79,8 @@ brown and blue eggs.
 | --- | :---: | :---: | --- | :---: |
 | Sweet Berry Pie | 6 (3 shanks) | 12.7 | None | 64 |
 | Glow Berry Pie | 7 (3.5 shanks) | 14.8 | Glowing (0:30) | 64 |
-| Sweet Berry Wine | 3 (1.5 shanks) | 2.0 | Nausea II (0:10), Absorption II (0:30) | 16 |
-| Glow Berry Wine | 3 (1.5 shanks) | 2.0 | Nausea II (0:10), Glowing (0:40). Drinkable when full. | 16 |
+| Sweet Berry Wine | 3 (1.5 shanks) | 2.0 | Nausea (0:10), Absorption II (0:30) | 16 |
+| Glow Berry Wine | 3 (1.5 shanks) | 2.0 | Nausea (0:10), Glowing (0:40). Drinkable when full. | 16 |
 
 You'll find all four items in the **Food & Drinks** creative tab. On 1.21.1 and 26.x they're also tagged
 `c:foods/pie`, `c:drinks` and `c:drink_containing/bottle`, so other mods can recognise them.
@@ -160,8 +160,8 @@ Please include your Minecraft version, your loader and its version, and the `lat
 
 <img src="branding/headers/changelog.png" alt="Changelog" width="100%">
 
-See [CHANGELOG.md](CHANGELOG.md) for all changes. Version 1.6.0 adds Minecraft 26.1 to 26.4. Version 1.5.0 was a full
-rewrite with several bug fixes.
+See [CHANGELOG.md](CHANGELOG.md) for all changes. Version 1.6.1 is a small fix release for every Minecraft version.
+Version 1.6.0 adds Minecraft 26.1 to 26.4. Version 1.5.0 was a full rewrite with several bug fixes.
 
 ## Building from source
 
