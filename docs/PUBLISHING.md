@@ -65,14 +65,14 @@ The store pages load their images from the `master` branch, so merge any artwork
 ## Releasing a new version
 
 1. Bump `mod_version` in the `gradle.properties` of each build you want to release: `1.20.1/`, `1.21.1/` and `26.x/`.
-2. Add a `## [x.y.z] - date` section at the top of [`CHANGELOG.md`](../CHANGELOG.md). That section becomes the
-   release notes on both sites.
+2. Add a `## [x.y.z] - date` section at the top of [`CHANGELOG.md`](../CHANGELOG.md), or rename the
+   `## [Unreleased]` section if there is one. That section becomes the release notes on both sites.
 3. Commit and push to `master`, then wait for the **Build** workflow to pass.
 4. Create a GitHub release with the tag `vx.y.z`. Mark it as a pre-release to publish it as a **beta**.
 
 The workflow refuses to publish if no build has the tag's version as its `mod_version`, or if the changelog has no
-section for that version. Builds on another `mod_version` are skipped. Once the uploads finish, the released jars are
-also attached to the GitHub release.
+section for that version. It checks both before building anything, so a mistake fails within seconds. Builds on
+another `mod_version` are skipped. Once the uploads finish, the released jars are also attached to the GitHub release.
 
 ### Manual runs
 

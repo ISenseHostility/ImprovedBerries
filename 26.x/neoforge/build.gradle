@@ -30,8 +30,9 @@ neoForge {
 
 dependencies {
     // Balm bundles its own dependencies (Kuma) inside its jar; its POM also lists unrelated
-    // runtime extras, so take the jar alone.
-    implementation("net.blay09.mods:balm-neoforge:${balm_version}") {
+    // runtime extras, so take the jar alone. A version file can set balm_neoforge_version when NeoForge
+    // needs a different Balm build than the other loaders (see versions/26.1.properties).
+    implementation("net.blay09.mods:balm-neoforge:${findProperty('balm_neoforge_version') ?: balm_version}") {
         transitive = false
     }
 }
