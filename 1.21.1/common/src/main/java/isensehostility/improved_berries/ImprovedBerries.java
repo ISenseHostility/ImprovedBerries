@@ -1,22 +1,25 @@
 package isensehostility.improved_berries;
 
-import isensehostility.improved_berries.item.ModItems;
-import net.blay09.mods.balm.api.Balm;
+import net.minecraft.core.registries.Registries;
+import net.minecraft.resources.ResourceKey;
 import net.minecraft.resources.ResourceLocation;
+import net.minecraft.world.item.CreativeModeTab;
 
 /**
- * Loader-independent entry point. Each loader calls {@link #initialize()} through Balm.
+ * Shared constants. Each loader registers the items with its own API, see {@link isensehostility.improved_berries.item.ModItems}.
  */
-public class ImprovedBerries {
+public final class ImprovedBerries {
 
     public static final String MOD_ID = "improved_berries";
 
-    @SuppressWarnings("deprecation") // Balm 21 keeps this API for its whole 1.21.1 line.
-    public static void initialize() {
-        ModItems.initialize(Balm.getItems());
-    }
+    /** Vanilla's "Food & Drinks" creative tab. */
+    public static final ResourceKey<CreativeModeTab> FOOD_AND_DRINKS =
+            ResourceKey.create(Registries.CREATIVE_MODE_TAB, ResourceLocation.withDefaultNamespace("food_and_drinks"));
 
     public static ResourceLocation id(String path) {
         return ResourceLocation.fromNamespaceAndPath(MOD_ID, path);
+    }
+
+    private ImprovedBerries() {
     }
 }

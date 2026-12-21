@@ -8,11 +8,6 @@ dependencies {
     mappings(loom.officialMojangMappings())
     modImplementation("net.fabricmc:fabric-loader:${fabric_loader_version}")
     modImplementation("net.fabricmc.fabric-api:fabric-api:${fabric_api_version}")
-    // Balm bundles its own dependencies (Kuma) inside its jar; its POM also lists unrelated
-    // runtime extras (JEI, a Forge build, unpublished artifacts), so take the jar alone.
-    modImplementation("net.blay09.mods:balm-fabric:${balm_version}") {
-        transitive = false
-    }
 }
 
 loom {

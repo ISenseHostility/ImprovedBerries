@@ -1,17 +1,15 @@
 package isensehostility.improved_berries.item;
 
 import isensehostility.improved_berries.ImprovedBerries;
-import net.blay09.mods.balm.core.BalmRegistrar;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.resources.ResourceKey;
 import net.minecraft.world.food.FoodProperties;
-import net.minecraft.world.item.CreativeModeTab;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.Items;
 import net.minecraft.world.item.component.Consumable;
 
-import java.util.List;
+import java.util.function.BiConsumer;
 import java.util.function.UnaryOperator;
 
 /**
@@ -25,30 +23,39 @@ public final class ModItems {
     public static final ResourceKey<Item> SWEET_BERRY_WINE = key("sweet_berry_wine");
     public static final ResourceKey<Item> GLOW_BERRY_WINE = key("glow_berry_wine");
 
-    /** In creative menu order. */
-    private static final List<ResourceKey<Item>> ALL = List.of(SWEET_BERRY_PIE, GLOW_BERRY_PIE, SWEET_BERRY_WINE, GLOW_BERRY_WINE);
-
     /**
-     * Registers the items through Balm's general registrar rather than its item registrar. On Forge 26.3 and 26.4,
-     * Balm's item registrar looks each item up before Forge has registered it, and the game crashes.
+     * Creates the items and hands each one to {@code registry}, which registers it with the loader's own API.
+     * Forge and NeoForge call this while they register items, Fabric when the mod starts.
      */
-    public static void register(BalmRegistrar registrar) {
-        register(registrar, SWEET_BERRY_PIE, properties -> pie(properties, ModFoods.SWEET_BERRY_PIE, ModFoods.SWEET_BERRY_PIE_CONSUMABLE));
-        register(registrar, GLOW_BERRY_PIE, properties -> pie(properties, ModFoods.GLOW_BERRY_PIE, ModFoods.GLOW_BERRY_PIE_CONSUMABLE));
-        register(registrar, SWEET_BERRY_WINE, properties -> wine(properties, ModFoods.SWEET_BERRY_WINE, ModFoods.SWEET_BERRY_WINE_CONSUMABLE));
-        register(registrar, GLOW_BERRY_WINE, properties -> wine(properties, ModFoods.GLOW_BERRY_WINE, ModFoods.GLOW_BERRY_WINE_CONSUMABLE));
+    public static void register(BiConsumer<ResourceKey<Item>, Item> registry) {
+        register(registry, SWEET_BERRY_PIE, properties -> pie(properties, ModFoods.SWEET_BERRY_PIE, ModFoods.SWEET_BERRY_PIE_CONSUMABLE));
+        register(registry, GLOW_BERRY_PIE, properties -> pie(properties, ModFoods.GLOW_BERRY_PIE, ModFoods.GLOW_BERRY_PIE_CONSUMABLE));
+        register(registry, SWEET_BERRY_WINE, properties -> wine(properties, ModFoods.SWEET_BERRY_WINE, ModFoods.SWEET_BERRY_WINE_CONSUMABLE));
+        register(registry, GLOW_BERRY_WINE, properties -> wine(properties, ModFoods.GLOW_BERRY_WINE, ModFoods.GLOW_BERRY_WINE_CONSUMABLE));
     }
 
-    /** Appends the items to the end of the Food & Drinks tab, in the same order as before. */
-    public static void addToCreativeTab(CreativeModeTab.Output output) {
-        for (ResourceKey<Item> item : ALL) {
-            output.accept(BuiltInRegistries.ITEM.getValueOrThrow(item));
+    /**
+     * Lists the items in the Food &amp; Drinks tab next to their vanilla counterparts: the pies after Pumpkin Pie and
+     * the wines after Honey Bottle. {@code insertAfter} receives an item already in the tab and the item to put right
+     * after it. Each item goes after the one before it, so the pies and the wines keep their order.
+     */
+    public static void addToFoodAndDrinks(BiConsumer<Item, Item> insertAfter) {
+        insertAfter(insertAfter, Items.PUMPKIN_PIE, SWEET_BERRY_PIE, GLOW_BERRY_PIE);
+        insertAfter(insertAfter, Items.HONEY_BOTTLE, SWEET_BERRY_WINE, GLOW_BERRY_WINE);
+    }
+
+    @SafeVarargs
+    private static void insertAfter(BiConsumer<Item, Item> insertAfter, Item anchor, ResourceKey<Item>... keys) {
+        Item previous = anchor;
+        for (ResourceKey<Item> key : keys) {
+            Item item = BuiltInRegistries.ITEM.getValueOrThrow(key);
+            insertAfter.accept(previous, item);
+            previous = item;
         }
     }
 
-    private static void register(BalmRegistrar registrar, ResourceKey<Item> key, UnaryOperator<Item.Properties> properties) {
-        // What register() returns differs between Balm versions, so it isn't kept: the items are looked up by key.
-        registrar.register(key, id -> new Item(properties.apply(new Item.Properties().setId(key))));
+    private static void register(BiConsumer<ResourceKey<Item>, Item> registry, ResourceKey<Item> key, UnaryOperator<Item.Properties> properties) {
+        registry.accept(key, new Item(properties.apply(new Item.Properties().setId(key))));
     }
 
     private static Item.Properties pie(Item.Properties properties, FoodProperties food, Consumable consumable) {

@@ -33,9 +33,4 @@ minecraft {
 
 dependencies {
     implementation(minecraft.dependency("net.minecraftforge:forge:${minecraft_version}-${forge_version}"))
-    // Balm bundles its own dependencies (Kuma) inside its jar; its POM also lists unrelated
-    // runtime extras, so take the jar alone.
-    implementation("net.blay09.mods:balm-forge:${balm_version}") {
-        transitive = false
-    }
 }

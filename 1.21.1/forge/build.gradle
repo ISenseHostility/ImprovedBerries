@@ -35,11 +35,4 @@ minecraft {
 
 dependencies {
     implementation(minecraft.dependency("net.minecraftforge:forge:${minecraft_version}-${forge_version}"))
-    // Balm bundles its own dependencies (Kuma) inside its jar; its POM also lists unrelated
-    // runtime extras (JEI, a Forge build, unpublished artifacts), so take the jar alone.
-    // On Forge 1.21.1 the plain Maven jar declares the bundled Kuma jar but doesn't contain it, which
-    // crashes Forge on startup. The "all" jar is the complete one (the same file players download).
-    implementation("net.blay09.mods:balm-forge:${balm_version}:all") {
-        transitive = false
-    }
 }

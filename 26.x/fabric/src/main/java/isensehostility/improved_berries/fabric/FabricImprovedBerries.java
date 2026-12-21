@@ -1,15 +1,18 @@
 package isensehostility.improved_berries.fabric;
 
 import isensehostility.improved_berries.ImprovedBerries;
-import net.blay09.mods.balm.Balm;
-import net.blay09.mods.balm.fabric.platform.runtime.FabricLoadContext;
+import isensehostility.improved_berries.item.ModItems;
 import net.fabricmc.api.ModInitializer;
+import net.fabricmc.fabric.api.creativetab.v1.CreativeModeTabEvents;
+import net.minecraft.core.Registry;
+import net.minecraft.core.registries.BuiltInRegistries;
 
 public class FabricImprovedBerries implements ModInitializer {
 
     @Override
     public void onInitialize() {
-        Balm.initializeMod(ImprovedBerries.MOD_ID, FabricLoadContext.INSTANCE, new ImprovedBerries());
-        ImprovedBerries.addToCreativeTabWithBalm();
+        ModItems.register((key, item) -> Registry.register(BuiltInRegistries.ITEM, key, item));
+        CreativeModeTabEvents.modifyOutputEvent(ImprovedBerries.FOOD_AND_DRINKS)
+                .register(output -> ModItems.addToFoodAndDrinks((anchor, item) -> output.insertAfter(anchor, item)));
     }
 }

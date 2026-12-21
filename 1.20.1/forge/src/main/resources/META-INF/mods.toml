@@ -8,6 +8,7 @@ modId = "${mod_id}"
 version = "${version}"
 displayName = "${mod_name}"
 displayURL = "${mod_homepage}"
+updateJSONURL = "${mod_update_json}"
 logoFile = "${mod_id}.png"
 authors = "${mod_author}"
 description = '''${mod_description}'''
@@ -24,11 +25,4 @@ modId = "minecraft"
 mandatory = true
 versionRange = "${minecraft_version_range}"
 ordering = "NONE"
-side = "BOTH"
-
-[[dependencies.${mod_id}]]
-modId = "balm"
-mandatory = true
-versionRange = "${balm_version_range}"
-ordering = "AFTER"
 side = "BOTH"

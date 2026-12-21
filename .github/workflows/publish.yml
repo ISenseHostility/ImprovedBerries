@@ -60,6 +60,10 @@ jobs:
           if ! printf '%s' "$notes" | grep -q '[^[:space:]]'; then
             echo "::error::CHANGELOG.md has no '## [$target]' section, or it is empty"; exit 1
           fi
+          # Forge and NeoForge read docs/update.json to tell players about new versions (see docs/PUBLISHING.md).
+          if ! jq -e --arg v "$target" '[.promos[]] | index($v) != null' docs/update.json > /dev/null; then
+            echo "::error::docs/update.json doesn't list $target. Set it for the Minecraft versions this release covers"; exit 1
+          fi
           echo "Publishing $target from: $(dirname $found | tr '\n' ' ')"
 
   build:
@@ -86,7 +90,6 @@ jobs:
               26.4.1
             java: 25
             dependencies: |
-              balm(required){modrinth:MBAkmtvl}{curseforge:531761}
               fabric-api(required){modrinth:P7dR8mSH}{curseforge:306612}
           - minecraft: '26.4.1'
             dir: 26.x
@@ -97,8 +100,6 @@ jobs:
               26.4
               26.4.1
             java: 25
-            dependencies: |
-              balm(required){modrinth:MBAkmtvl}{curseforge:531761}
           - minecraft: '26.4.1'
             dir: 26.x
             loader: neoforge
@@ -108,8 +109,6 @@ jobs:
               26.4
               26.4.1
             java: 25
-            dependencies: |
-              balm(required){modrinth:MBAkmtvl}{curseforge:531761}
           - minecraft: '26.3'
             dir: 26.x
             loader: fabric
@@ -118,7 +117,6 @@ jobs:
             game-versions: '26.3'
             java: 25
             dependencies: |
-              balm(required){modrinth:MBAkmtvl}{curseforge:531761}
               fabric-api(required){modrinth:P7dR8mSH}{curseforge:306612}
           - minecraft: '26.3'
             dir: 26.x
@@ -127,8 +125,6 @@ jobs:
             loaders: forge
             game-versions: '26.3'
             java: 25
-            dependencies: |
-              balm(required){modrinth:MBAkmtvl}{curseforge:531761}
           - minecraft: '26.3'
             dir: 26.x
             loader: neoforge
@@ -136,9 +132,6 @@ jobs:
             loaders: neoforge
             game-versions: '26.3'
             java: 25
-            dependencies: |
-              balm(required){modrinth:MBAkmtvl}{curseforge:531761}
-          # Balm has no Forge build for 26.2, so there is no Forge file for it either.
           - minecraft: '26.2'
             dir: 26.x
             loader: fabric
@@ -147,8 +140,14 @@ jobs:
             game-versions: '26.2'
             java: 25
             dependencies: |
-              balm(required){modrinth:MBAkmtvl}{curseforge:531761}
               fabric-api(required){modrinth:P7dR8mSH}{curseforge:306612}
+          - minecraft: '26.2'
+            dir: 26.x
+            loader: forge
+            loader-name: Forge
+            loaders: forge
+            game-versions: '26.2'
+            java: 25
           - minecraft: '26.2'
             dir: 26.x
             loader: neoforge
@@ -156,8 +155,6 @@ jobs:
             loaders: neoforge
             game-versions: '26.2'
             java: 25
-            dependencies: |
-              balm(required){modrinth:MBAkmtvl}{curseforge:531761}
           # The 26.1 jars also run on the 26.1.1 and 26.1.2 hotfixes.
           - minecraft: '26.1'
             dir: 26.x
@@ -170,20 +167,17 @@ jobs:
               26.1.2
             java: 25
             dependencies: |
-              balm(required){modrinth:MBAkmtvl}{curseforge:531761}
               fabric-api(required){modrinth:P7dR8mSH}{curseforge:306612}
-          # Balm doesn't run on Forge for 26.1 itself (Forge 62), so the Forge file is only listed for the hotfixes.
           - minecraft: '26.1'
             dir: 26.x
             loader: forge
             loader-name: Forge
             loaders: forge
             game-versions: |
+              26.1
               26.1.1
               26.1.2
             java: 25
-            dependencies: |
-              balm(required){modrinth:MBAkmtvl}{curseforge:531761}
           - minecraft: '26.1'
             dir: 26.x
             loader: neoforge
@@ -194,8 +188,6 @@ jobs:
               26.1.1
               26.1.2
             java: 25
-            dependencies: |
-              balm(required){modrinth:MBAkmtvl}{curseforge:531761}
           - minecraft: '1.21.1'
             dir: 1.21.1
             loader: fabric
@@ -204,7 +196,6 @@ jobs:
             game-versions: '1.21.1'
             java: 21
             dependencies: |
-              balm(required){modrinth:MBAkmtvl}{curseforge:531761}
               fabric-api(required){modrinth:P7dR8mSH}{curseforge:306612}
           - minecraft: '1.21.1'
             dir: 1.21.1
@@ -213,8 +204,6 @@ jobs:
             loaders: forge
             game-versions: '1.21.1'
             java: 21
-            dependencies: |
-              balm(required){modrinth:MBAkmtvl}{curseforge:531761}
           - minecraft: '1.21.1'
             dir: 1.21.1
             loader: neoforge
@@ -222,8 +211,6 @@ jobs:
             loaders: neoforge
             game-versions: '1.21.1'
             java: 21
-            dependencies: |
-              balm(required){modrinth:MBAkmtvl}{curseforge:531761}
           - minecraft: '1.20.1'
             dir: 1.20.1
             loader: fabric
@@ -232,7 +219,6 @@ jobs:
             game-versions: '1.20.1'
             java: 17
             dependencies: |
-              balm(required){modrinth:MBAkmtvl}{curseforge:531761}
               fabric-api(required){modrinth:P7dR8mSH}{curseforge:306612}
           # NeoForge 1.20.1 loads Forge mods, so the Forge jar is listed for both loaders.
           - minecraft: '1.20.1'
@@ -244,8 +230,6 @@ jobs:
               neoforge
             game-versions: '1.20.1'
             java: 17
-            dependencies: |
-              balm(required){modrinth:MBAkmtvl}{curseforge:531761}
     steps:
       - uses: actions/checkout@v7
 

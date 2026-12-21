@@ -1,29 +1,30 @@
 # Publishing
 
-Releases are built and uploaded by GitHub Actions. The builds make sixteen files:
+Releases are built and uploaded by GitHub Actions. The builds make seventeen files:
 
 | File | Listed for Minecraft | Listed for | Requires |
 | --- | --- | --- | --- |
-| `improved_berries-fabric-26.4.1-<version>.jar` | 26.4, 26.4.1 | Fabric | Balm, Fabric API |
-| `improved_berries-forge-26.4.1-<version>.jar` | 26.4, 26.4.1 | Forge | Balm |
-| `improved_berries-neoforge-26.4.1-<version>.jar` | 26.4, 26.4.1 | NeoForge | Balm |
-| `improved_berries-fabric-26.3-<version>.jar` | 26.3 | Fabric | Balm, Fabric API |
-| `improved_berries-forge-26.3-<version>.jar` | 26.3 | Forge | Balm |
-| `improved_berries-neoforge-26.3-<version>.jar` | 26.3 | NeoForge | Balm |
-| `improved_berries-fabric-26.2-<version>.jar` | 26.2 | Fabric | Balm, Fabric API |
-| `improved_berries-neoforge-26.2-<version>.jar` | 26.2 | NeoForge | Balm |
-| `improved_berries-fabric-26.1-<version>.jar` | 26.1, 26.1.1, 26.1.2 | Fabric | Balm, Fabric API |
-| `improved_berries-forge-26.1-<version>.jar` | 26.1.1, 26.1.2 | Forge | Balm |
-| `improved_berries-neoforge-26.1-<version>.jar` | 26.1, 26.1.1, 26.1.2 | NeoForge | Balm |
-| `improved_berries-fabric-1.21.1-<version>.jar` | 1.21.1 | Fabric | Balm, Fabric API |
-| `improved_berries-forge-1.21.1-<version>.jar` | 1.21.1 | Forge | Balm |
-| `improved_berries-neoforge-1.21.1-<version>.jar` | 1.21.1 | NeoForge | Balm |
-| `improved_berries-fabric-1.20.1-<version>.jar` | 1.20.1 | Fabric | Balm, Fabric API |
-| `improved_berries-forge-1.20.1-<version>.jar` | 1.20.1 | Forge and NeoForge | Balm |
+| `improved_berries-fabric-26.4.1-<version>.jar` | 26.4, 26.4.1 | Fabric | Fabric API |
+| `improved_berries-forge-26.4.1-<version>.jar` | 26.4, 26.4.1 | Forge | |
+| `improved_berries-neoforge-26.4.1-<version>.jar` | 26.4, 26.4.1 | NeoForge | |
+| `improved_berries-fabric-26.3-<version>.jar` | 26.3 | Fabric | Fabric API |
+| `improved_berries-forge-26.3-<version>.jar` | 26.3 | Forge | |
+| `improved_berries-neoforge-26.3-<version>.jar` | 26.3 | NeoForge | |
+| `improved_berries-fabric-26.2-<version>.jar` | 26.2 | Fabric | Fabric API |
+| `improved_berries-forge-26.2-<version>.jar` | 26.2 | Forge | |
+| `improved_berries-neoforge-26.2-<version>.jar` | 26.2 | NeoForge | |
+| `improved_berries-fabric-26.1-<version>.jar` | 26.1, 26.1.1, 26.1.2 | Fabric | Fabric API |
+| `improved_berries-forge-26.1-<version>.jar` | 26.1, 26.1.1, 26.1.2 | Forge | |
+| `improved_berries-neoforge-26.1-<version>.jar` | 26.1, 26.1.1, 26.1.2 | NeoForge | |
+| `improved_berries-fabric-1.21.1-<version>.jar` | 1.21.1 | Fabric | Fabric API |
+| `improved_berries-forge-1.21.1-<version>.jar` | 1.21.1 | Forge | |
+| `improved_berries-neoforge-1.21.1-<version>.jar` | 1.21.1 | NeoForge | |
+| `improved_berries-fabric-1.20.1-<version>.jar` | 1.20.1 | Fabric | Fabric API |
+| `improved_berries-forge-1.20.1-<version>.jar` | 1.20.1 | Forge and NeoForge | |
 
-There is no Forge file for 26.2, because Balm has no Forge build for it. The Forge 26.1 file is listed only for 26.1.1
-and 26.1.2, because Balm needs Forge 63 or later on 26.1. The 26.4.1 files are built against 26.4.1 and also listed
-for 26.4, because the mod compiles to the same classes on both.
+The 26.1 files are built against 26.1 (NeoForge against 26.1.2) and also listed for the 26.1.1 and 26.1.2 hotfixes.
+The 26.4.1 files are built against 26.4.1 and also listed for 26.4, because the mod compiles to the same classes on
+both.
 
 A release only uploads the files whose `mod_version` matches the release. Each Gradle build (`1.20.1/`, `1.21.1/` and
 `26.x/`) has its own `mod_version` in its `gradle.properties`, so you can release a new version for some Minecraft
@@ -68,12 +69,25 @@ The store pages load their images from the `master` branch, so merge any artwork
 1. Bump `mod_version` in the `gradle.properties` of each build you want to release: `1.20.1/`, `1.21.1/` and `26.x/`.
 2. Add a `## [x.y.z] - date` section at the top of [`CHANGELOG.md`](../CHANGELOG.md), or rename the
    `## [Unreleased]` section if there is one. That section becomes the release notes on both sites.
-3. Commit and push to `master`, then wait for the **Build** workflow to pass.
-4. Create a GitHub release with the tag `vx.y.z`. Mark it as a pre-release to publish it as a **beta**.
+3. In [`update.json`](update.json), set the new version for every Minecraft version the release covers: the
+   `<minecraft>-latest` entry always, and the `<minecraft>-recommended` entry too unless the release is a beta.
+4. Commit and push to `master`, then wait for the **Build** workflow to pass.
+5. Create a GitHub release with the tag `vx.y.z`. Mark it as a pre-release to publish it as a **beta**.
 
-The workflow refuses to publish if no build has the tag's version as its `mod_version`, or if the changelog has no
-section for that version. It checks both before building anything, so a mistake fails within seconds. Builds on
-another `mod_version` are skipped. Once the uploads finish, the released jars are also attached to the GitHub release.
+The workflow refuses to publish if no build has the tag's version as its `mod_version`, if the changelog has no
+section for that version, or if `update.json` doesn't list it. It checks all three before building anything, so a
+mistake fails within seconds. Builds on another `mod_version` are skipped. Once the uploads finish, the released jars
+are also attached to the GitHub release.
+
+### Update notices
+
+Since 1.7.0, the Forge and NeoForge files tell players when a newer version is out: the mod list marks the mod and
+links to the CurseForge page. They read [`update.json`](update.json) from the `master` branch, in the format
+Forge and NeoForge expect: for each Minecraft version (each hotfix has its own entry), the newest version
+(`-latest`) and the newest non-beta version (`-recommended`). A player sees a notice when the entry for their
+Minecraft version is newer than the version they run. Fabric has no built-in update check. The file has to be on
+`master` before a release goes out: if it's missing there, the check fails and the game log shows a harmless
+warning about it.
 
 ### Manual runs
 

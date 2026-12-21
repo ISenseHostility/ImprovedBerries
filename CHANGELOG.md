@@ -3,6 +3,26 @@
 All notable changes to Improved Berries are listed here. The publish workflow copies the section that matches
 `mod_version` into the release notes on Modrinth and CurseForge, so keep the `## [x.y.z]` headings intact.
 
+## [1.7.0] - 2026-12-21
+
+Improved Berries no longer needs Balm, and Forge now works on every supported Minecraft version.
+
+### Changed
+- The mod no longer needs [Balm](https://modrinth.com/mod/balm). You can remove Balm from your `mods` folder if no
+  other mod needs it. On Fabric you still need [Fabric API](https://modrinth.com/mod/fabric-api).
+- In the Food & Drinks creative tab, the pies now come right after the Pumpkin Pie and the wines right after the
+  Honey Bottle, instead of at the end of the tab.
+
+### Added
+- Forge support on Minecraft **26.1** and **26.2**. Balm didn't run on Forge for those versions. The Forge 26.1 file
+  also runs on 26.1.1 and 26.1.2.
+- On Forge and NeoForge, the mod list now tells you when a newer version of Improved Berries is out.
+- On Fabric with [Mod Menu](https://modrinth.com/mod/modmenu), the mod's page links to CurseForge and Modrinth.
+
+### Notes
+- Item IDs are unchanged, so existing worlds keep their pies and wines.
+- Every Minecraft version gets 1.7.0: 1.20.1 and 1.21.1 come from 1.6.1, and 26.x from 1.6.2.
+
 ## [1.6.2] - 2026-12-21
 
 Improved Berries now supports Minecraft 26.4.1.

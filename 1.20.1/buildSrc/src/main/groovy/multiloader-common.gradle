@@ -16,19 +16,7 @@ java {
     withSourcesJar()
 }
 
-repositories {
-    // Loom, ModDevGradle and ForgeGradle add the Mojang, loader and Maven Central repositories they need.
-    // Balm comes only from its own maven, so Gradle never asks other repositories for it.
-    exclusiveContent {
-        forRepository {
-            maven {
-                name = 'TwelveIterations (Balm)'
-                url = 'https://maven.twelveiterations.com/repository/maven-public/'
-            }
-        }
-        filter { includeGroup('net.blay09.mods') }
-    }
-}
+// Loom, ModDevGradle and ForgeGradle add the Mojang, loader and Maven Central repositories they need.
 
 tasks.withType(JavaCompile).configureEach {
     options.encoding = 'UTF-8'
@@ -46,12 +34,13 @@ def expandProps = [
         'mod_homepage'            : mod_homepage,
         'mod_sources'             : mod_sources,
         'mod_issues'              : mod_issues,
+        'mod_curseforge'          : mod_curseforge,
+        'mod_modrinth'            : mod_modrinth,
+        'mod_update_json'         : mod_update_json,
         'java_version'            : java_version,
         'minecraft_version'       : minecraft_version,
         'minecraft_version_range' : minecraft_version_range,
         'fabric_loader_min'       : fabric_loader_min,
-        'balm_fabric_range'       : balm_fabric_range,
-        'balm_version_range'      : balm_version_range,
         'forge_loader_range'      : forge_loader_range,
         'forge_version_range'     : forge_version_range,
         'neoforge_loader_range'   : findProperty('neoforge_loader_range') ?: '',

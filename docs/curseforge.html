@@ -13,7 +13,6 @@
 </p>
 
 <p style="text-align: center;">
-<a href="https://www.curseforge.com/minecraft/mc-mods/balm"><img src="https://raw.githubusercontent.com/ISenseHostility/ImprovedBerries/master/branding/badges/requires-balm.png" alt="Requires Balm" height="56" /></a>
 <a href="https://www.curseforge.com/minecraft/mc-mods/fabric-api"><img src="https://raw.githubusercontent.com/ISenseHostility/ImprovedBerries/master/branding/badges/requires-fabric-api.png" alt="Requires Fabric API on Fabric" height="56" /></a>
 <a href="https://github.com/ISenseHostility/ImprovedBerries"><img src="https://raw.githubusercontent.com/ISenseHostility/ImprovedBerries/master/branding/badges/source-github.png" alt="Source code on GitHub" height="56" /></a>
 </p>
@@ -83,15 +82,14 @@
 </tbody>
 </table>
 
-<p>You'll find all four items in the <strong>Food &amp; Drinks</strong> creative tab. On 1.21.1 and 26.x they're also tagged <code>c:foods/pie</code>, <code>c:drinks</code> and <code>c:drink_containing/bottle</code>, so other mods can recognise them.</p>
+<p>You'll find all four items in the <strong>Food &amp; Drinks</strong> creative tab: the pies next to the Pumpkin Pie, and the wines next to the Honey Bottle. On 1.21.1 and 26.x they're also tagged <code>c:foods/pie</code>, <code>c:drinks</code> and <code>c:drink_containing/bottle</code>, so other mods can recognise them.</p>
 
 <p><img src="https://raw.githubusercontent.com/ISenseHostility/ImprovedBerries/master/branding/headers/installation.png" alt="Installation" width="100%" /></p>
 
 <ol>
 <li>Install the mod loader you want: <a href="https://fabricmc.net/use/installer/">Fabric</a>, <a href="https://files.minecraftforge.net/">Forge</a> or <a href="https://neoforged.net/">NeoForge</a>.</li>
-<li>Download <a href="https://www.curseforge.com/minecraft/mc-mods/balm">Balm</a> for your Minecraft version and loader.</li>
 <li><strong>Fabric only:</strong> also download <a href="https://www.curseforge.com/minecraft/mc-mods/fabric-api">Fabric API</a>.</li>
-<li>Put Improved Berries and its dependencies in your <code>mods</code> folder.</li>
+<li>Put Improved Berries (and Fabric API) in your <code>mods</code> folder.</li>
 </ol>
 
 <p>Install the mod on both the client and the server.</p>
@@ -100,20 +98,19 @@
 
 <table>
 <thead>
-<tr><th>Minecraft</th><th>Fabric</th><th>Forge</th><th>NeoForge</th><th>Requires</th></tr>
+<tr><th>Minecraft</th><th>Fabric</th><th>Forge</th><th>NeoForge</th></tr>
 </thead>
 <tbody>
-<tr><td>26.4, 26.4.1</td><td style="text-align: center;">✅</td><td style="text-align: center;">✅</td><td style="text-align: center;">✅</td><td>Balm 26.4+, plus Fabric API on Fabric</td></tr>
-<tr><td>26.3</td><td style="text-align: center;">✅</td><td style="text-align: center;">✅</td><td style="text-align: center;">✅</td><td>Balm 26.3+, plus Fabric API on Fabric</td></tr>
-<tr><td>26.2</td><td style="text-align: center;">✅</td><td style="text-align: center;">❌</td><td style="text-align: center;">✅</td><td>Balm 26.2+, plus Fabric API on Fabric</td></tr>
-<tr><td>26.1.1, 26.1.2</td><td style="text-align: center;">✅</td><td style="text-align: center;">✅</td><td style="text-align: center;">✅</td><td>Balm 26.1+, plus Fabric API on Fabric</td></tr>
-<tr><td>26.1</td><td style="text-align: center;">✅</td><td style="text-align: center;">❌</td><td style="text-align: center;">✅</td><td>Balm 26.1+, plus Fabric API on Fabric</td></tr>
-<tr><td>1.21.1</td><td style="text-align: center;">✅</td><td style="text-align: center;">✅</td><td style="text-align: center;">✅</td><td>Balm 21.0+, plus Fabric API on Fabric</td></tr>
-<tr><td>1.20.1</td><td style="text-align: center;">✅</td><td style="text-align: center;">✅</td><td style="text-align: center;">✅ (uses the Forge file)</td><td>Balm 7.1+, plus Fabric API on Fabric</td></tr>
+<tr><td>26.4, 26.4.1</td><td style="text-align: center;">✅</td><td style="text-align: center;">✅</td><td style="text-align: center;">✅</td></tr>
+<tr><td>26.3</td><td style="text-align: center;">✅</td><td style="text-align: center;">✅</td><td style="text-align: center;">✅</td></tr>
+<tr><td>26.2</td><td style="text-align: center;">✅</td><td style="text-align: center;">✅</td><td style="text-align: center;">✅</td></tr>
+<tr><td>26.1, 26.1.1, 26.1.2</td><td style="text-align: center;">✅</td><td style="text-align: center;">✅</td><td style="text-align: center;">✅</td></tr>
+<tr><td>1.21.1</td><td style="text-align: center;">✅</td><td style="text-align: center;">✅</td><td style="text-align: center;">✅</td></tr>
+<tr><td>1.20.1</td><td style="text-align: center;">✅</td><td style="text-align: center;">✅</td><td style="text-align: center;">✅ (uses the Forge file)</td></tr>
 </tbody>
 </table>
 
-<p>The 26.1 files also cover 26.1.1 and 26.1.2. Minecraft 26.x needs Java 25, which the Minecraft launcher installs for you. Older Forge-only releases, up to 1.19.2, are still listed under Files, but they no longer get updates.</p>
+<p>On Fabric you also need Fabric API. The 26.1 files also cover 26.1.1 and 26.1.2, and the 26.4.1 files also cover 26.4. Minecraft 26.x needs Java 25, which the Minecraft launcher installs for you. Older Forge-only releases, up to 1.19.2, are still listed under Files, but they no longer get updates.</p>
 
 <p><img src="https://raw.githubusercontent.com/ISenseHostility/ImprovedBerries/master/branding/headers/faq.png" alt="FAQ" width="100%" /></p>
 
@@ -121,11 +118,9 @@
 
 <p><strong>Will my items survive the update from 1.19.2?</strong><br />Yes. The item IDs haven't changed, so pies and wines in your chests carry over when the world is upgraded.</p>
 
-<p><strong>What is Balm, and why is it needed?</strong><br /><a href="https://www.curseforge.com/minecraft/mc-mods/balm">Balm</a> is a small library that lets one codebase run on Fabric, Forge and NeoForge. It does nothing on its own, and many popular mods already use it.</p>
+<p><strong>Do I still need Balm?</strong><br />No. Versions before 1.7.0 needed the <a href="https://www.curseforge.com/minecraft/mc-mods/balm">Balm</a> library, but 1.7.0 and later work without it. You can remove Balm from your <code>mods</code> folder if no other mod needs it.</p>
 
-<p><strong>Where is the NeoForge 1.20.1 download?</strong><br />NeoForge 1.20.1 still loads Forge mods, so the Forge file is also marked for NeoForge 1.20.1. Use it together with Balm's Forge file.</p>
-
-<p><strong>Why can't I use Forge on 26.1 or 26.2?</strong><br />Improved Berries needs <a href="https://www.curseforge.com/minecraft/mc-mods/balm">Balm</a>, and Balm doesn't run on Forge for those versions. There is no Balm for Forge on 26.2, and Balm for Forge on 26.1 needs Forge 63, which is for Minecraft 26.1.1. Use Fabric or NeoForge, or Forge on 26.1.1, 26.1.2, 26.3, 26.4 or 26.4.1.</p>
+<p><strong>Where is the NeoForge 1.20.1 download?</strong><br />NeoForge 1.20.1 still loads Forge mods, so the Forge file is also marked for NeoForge 1.20.1.</p>
 
 <p><strong>Can I use this in a modpack?</strong><br />Yes, go ahead!</p>
 

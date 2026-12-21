@@ -1,15 +1,33 @@
 package isensehostility.improved_berries.forge;
 
 import isensehostility.improved_berries.ImprovedBerries;
-import net.blay09.mods.balm.api.Balm;
+import isensehostility.improved_berries.item.ModItems;
+import net.minecraft.core.registries.Registries;
+import net.minecraft.world.item.CreativeModeTab;
+import net.minecraft.world.item.ItemStack;
+import net.minecraftforge.event.BuildCreativeModeTabContentsEvent;
+import net.minecraftforge.eventbus.api.EventPriority;
+import net.minecraftforge.eventbus.api.IEventBus;
 import net.minecraftforge.fml.common.Mod;
+import net.minecraftforge.fml.javafmlmod.FMLJavaModLoadingContext;
+import net.minecraftforge.registries.RegisterEvent;
 
 @Mod(ImprovedBerries.MOD_ID)
 public class ForgeImprovedBerries {
 
-    @SuppressWarnings("deprecation") // Present in every Balm 7.x release; the newer overloads are not.
+    // Late Forge 47 releases deprecate FMLJavaModLoadingContext.get() in favour of a constructor parameter, but
+    // early Forge 47 releases and NeoForge 1.20.1 only have get(), so this file keeps using it.
+    @SuppressWarnings({"deprecation", "removal"})
     public ForgeImprovedBerries() {
-        // Balm picks up the mod event bus itself, which also keeps this compatible with NeoForge 1.20.1.
-        Balm.initialize(ImprovedBerries.MOD_ID, ImprovedBerries::initialize);
+        IEventBus modEventBus = FMLJavaModLoadingContext.get().getModEventBus();
+        modEventBus.addListener(EventPriority.NORMAL, false, RegisterEvent.class, event ->
+                event.register(Registries.ITEM, helper -> ModItems.register(helper::register)));
+        // If the vanilla item isn't in the tab, putAfter adds the item at the end instead.
+        modEventBus.addListener(EventPriority.NORMAL, false, BuildCreativeModeTabContentsEvent.class, event -> {
+            if (event.getTabKey().equals(ImprovedBerries.FOOD_AND_DRINKS)) {
+                ModItems.addToFoodAndDrinks((anchor, item) -> event.getEntries().putAfter(
+                        new ItemStack(anchor), new ItemStack(item), CreativeModeTab.TabVisibility.PARENT_AND_SEARCH_TABS));
+            }
+        });
     }
 }

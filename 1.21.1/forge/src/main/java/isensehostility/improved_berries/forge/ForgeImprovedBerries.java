@@ -1,16 +1,30 @@
 package isensehostility.improved_berries.forge;
 
 import isensehostility.improved_berries.ImprovedBerries;
-import net.blay09.mods.balm.api.Balm;
-import net.blay09.mods.balm.forge.ForgeLoadContext;
+import isensehostility.improved_berries.item.ModItems;
+import net.minecraft.core.registries.Registries;
+import net.minecraft.world.item.CreativeModeTab;
+import net.minecraft.world.item.ItemStack;
+import net.minecraftforge.event.BuildCreativeModeTabContentsEvent;
+import net.minecraftforge.eventbus.api.EventPriority;
+import net.minecraftforge.eventbus.api.IEventBus;
 import net.minecraftforge.fml.common.Mod;
 import net.minecraftforge.fml.javafmlmod.FMLJavaModLoadingContext;
+import net.minecraftforge.registries.RegisterEvent;
 
 @Mod(ImprovedBerries.MOD_ID)
 public class ForgeImprovedBerries {
 
-    @SuppressWarnings("deprecation") // Present in every Balm 21.0.x release; the newer overloads are not.
     public ForgeImprovedBerries(FMLJavaModLoadingContext context) {
-        Balm.initialize(ImprovedBerries.MOD_ID, new ForgeLoadContext(context.getModEventBus()), ImprovedBerries::initialize);
+        IEventBus modEventBus = context.getModEventBus();
+        modEventBus.addListener(EventPriority.NORMAL, false, RegisterEvent.class, event ->
+                event.register(Registries.ITEM, helper -> ModItems.register(helper::register)));
+        // If the vanilla item isn't in the tab, putAfter adds the item at the end instead.
+        modEventBus.addListener(EventPriority.NORMAL, false, BuildCreativeModeTabContentsEvent.class, event -> {
+            if (event.getTabKey().equals(ImprovedBerries.FOOD_AND_DRINKS)) {
+                ModItems.addToFoodAndDrinks((anchor, item) -> event.getEntries().putAfter(
+                        new ItemStack(anchor), new ItemStack(item), CreativeModeTab.TabVisibility.PARENT_AND_SEARCH_TABS));
+            }
+        });
     }
 }

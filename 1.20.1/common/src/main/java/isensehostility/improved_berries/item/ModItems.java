@@ -1,10 +1,11 @@
 package isensehostility.improved_berries.item;
 
-import net.blay09.mods.balm.api.DeferredObject;
-import net.blay09.mods.balm.api.item.BalmItems;
+import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.Items;
+
+import java.util.function.BiConsumer;
 
 import static isensehostility.improved_berries.ImprovedBerries.id;
 
@@ -14,29 +15,39 @@ import static isensehostility.improved_berries.ImprovedBerries.id;
  */
 public final class ModItems {
 
-    /** Vanilla's "Food & Drinks" creative tab. */
-    @SuppressWarnings("removal") // See ImprovedBerries#id.
-    private static final ResourceLocation FOOD_AND_DRINKS = new ResourceLocation("minecraft", "food_and_drinks");
+    public static final ResourceLocation SWEET_BERRY_PIE = id("sweet_berry_pie");
+    public static final ResourceLocation GLOW_BERRY_PIE = id("glow_berry_pie");
+    public static final ResourceLocation SWEET_BERRY_WINE = id("sweet_berry_wine");
+    public static final ResourceLocation GLOW_BERRY_WINE = id("glow_berry_wine");
 
-    public static DeferredObject<Item> sweetBerryPie;
-    public static DeferredObject<Item> sweetBerryWine;
-    public static DeferredObject<Item> glowBerryPie;
-    public static DeferredObject<Item> glowBerryWine;
+    /**
+     * Creates the items and hands each one to {@code registry}, which registers it with the loader's own API.
+     * Forge and NeoForge call this while they register items, Fabric when the mod starts.
+     */
+    public static void register(BiConsumer<ResourceLocation, Item> registry) {
+        registry.accept(SWEET_BERRY_PIE, new Item(new Item.Properties().food(ModFoods.SWEET_BERRY_PIE)));
+        registry.accept(GLOW_BERRY_PIE, new Item(new Item.Properties().food(ModFoods.GLOW_BERRY_PIE)));
+        registry.accept(SWEET_BERRY_WINE, new WineItem(wineProperties().food(ModFoods.SWEET_BERRY_WINE)));
+        registry.accept(GLOW_BERRY_WINE, new WineItem(wineProperties().food(ModFoods.GLOW_BERRY_WINE)));
+    }
 
-    @SuppressWarnings("deprecation") // The Supplier overload exists in every Balm 7.x release.
-    public static void initialize(BalmItems items) {
-        sweetBerryPie = items.registerItem(
-                () -> new Item(new Item.Properties().food(ModFoods.SWEET_BERRY_PIE)),
-                id("sweet_berry_pie"), FOOD_AND_DRINKS);
-        glowBerryPie = items.registerItem(
-                () -> new Item(new Item.Properties().food(ModFoods.GLOW_BERRY_PIE)),
-                id("glow_berry_pie"), FOOD_AND_DRINKS);
-        sweetBerryWine = items.registerItem(
-                () -> new WineItem(wineProperties().food(ModFoods.SWEET_BERRY_WINE)),
-                id("sweet_berry_wine"), FOOD_AND_DRINKS);
-        glowBerryWine = items.registerItem(
-                () -> new WineItem(wineProperties().food(ModFoods.GLOW_BERRY_WINE)),
-                id("glow_berry_wine"), FOOD_AND_DRINKS);
+    /**
+     * Lists the items in the Food &amp; Drinks tab next to their vanilla counterparts: the pies after Pumpkin Pie and
+     * the wines after Honey Bottle. {@code insertAfter} receives an item already in the tab and the item to put right
+     * after it. Each item goes after the one before it, so the pies and the wines keep their order.
+     */
+    public static void addToFoodAndDrinks(BiConsumer<Item, Item> insertAfter) {
+        insertAfter(insertAfter, Items.PUMPKIN_PIE, SWEET_BERRY_PIE, GLOW_BERRY_PIE);
+        insertAfter(insertAfter, Items.HONEY_BOTTLE, SWEET_BERRY_WINE, GLOW_BERRY_WINE);
+    }
+
+    private static void insertAfter(BiConsumer<Item, Item> insertAfter, Item anchor, ResourceLocation... ids) {
+        Item previous = anchor;
+        for (ResourceLocation id : ids) {
+            Item item = BuiltInRegistries.ITEM.getOptional(id).orElseThrow();
+            insertAfter.accept(previous, item);
+            previous = item;
+        }
     }
 
     private static Item.Properties wineProperties() {

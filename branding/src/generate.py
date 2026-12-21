@@ -429,30 +429,6 @@ def icon_scroll():
     return cv
 
 
-def icon_jar():
-    """A little jar of balm (used on the 'Requires Balm' button)."""
-    cv = Canvas(16, 16)
-    rows = ["................",
-            "....kkkkkkkk....",
-            "....kLLLLLLk....",
-            "....kllllllk....",
-            "...kkkkkkkkkk...",
-            "..kGWGGGGGGGgk..",
-            "..kWGGGGGGGGgk..",
-            "..kGGCCCCCCGgk..",
-            "..kGGCRRRRCGgk..",
-            "..kGGCRhRRCGgk..",
-            "..kGGCCCCCCGgk..",
-            "..kGGGGGGGGGgk..",
-            "..kgGGGGGGGggk..",
-            "...kkkkkkkkkk...",
-            "................",
-            "................"]
-    cv.sprite(rows, {"k": C("23364d"), "L": C("f3c46c"), "l": C("b07a45"), "G": C("bfe3ff"), "W": C("ffffff"),
-                     "g": C("6fa8d6"), "C": C("f2ddb0"), "R": S.BERRY["base"], "h": S.BERRY["light"]}, 0, 0)
-    return cv
-
-
 def icon_spool():
     """A spool of thread (used on the 'Requires Fabric API' button)."""
     cv = Canvas(16, 16)
@@ -719,7 +695,6 @@ def main():
         "minecraft": label_badge("MINECRAFT", "1.20.1 · 1.21.1 · 26.1-26.4", C("7fd35a")),
         "loaders": label_badge("LOADERS", "FABRIC · FORGE · NEOFORGE", GOLD),
         "license": label_badge("LICENSE", "GPL-3.0", C("c9a2ff")),
-        "requires-balm": button_badge("REQUIRES", "Balm", icon_jar(), C("6a3a64")),
         "requires-fabric-api": button_badge("REQUIRES ON FABRIC", "Fabric API", icon_spool(), C("6a3a64")),
         "source-github": button_badge("SOURCE CODE", "GitHub", icon_code(), C("3d4a7a")),
         "download-modrinth": button_badge("DOWNLOAD ON", "Modrinth", icon_download(), C("2f5a2e")),

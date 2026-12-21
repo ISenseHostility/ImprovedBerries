@@ -24,7 +24,14 @@
     "fabricloader": ">=${fabric_loader_min}",
     "fabric-api": "*",
     "minecraft": "${fabric_minecraft_range}",
-    "java": ">=${java_version}",
-    "balm": "${balm_fabric_range}"
+    "java": ">=${java_version}"
+  },
+  "custom": {
+    "modmenu": {
+      "links": {
+        "modmenu.curseforge": "${mod_curseforge}",
+        "modmenu.modrinth": "${mod_modrinth}"
+      }
+    }
   }
 }
