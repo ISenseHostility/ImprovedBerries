@@ -4,9 +4,9 @@ Releases are built and uploaded by GitHub Actions. The builds make sixteen files
 
 | File | Listed for Minecraft | Listed for | Requires |
 | --- | --- | --- | --- |
-| `improved_berries-fabric-26.4-<version>.jar` | 26.4 | Fabric | Balm, Fabric API |
-| `improved_berries-forge-26.4-<version>.jar` | 26.4 | Forge | Balm |
-| `improved_berries-neoforge-26.4-<version>.jar` | 26.4 | NeoForge | Balm |
+| `improved_berries-fabric-26.4.1-<version>.jar` | 26.4, 26.4.1 | Fabric | Balm, Fabric API |
+| `improved_berries-forge-26.4.1-<version>.jar` | 26.4, 26.4.1 | Forge | Balm |
+| `improved_berries-neoforge-26.4.1-<version>.jar` | 26.4, 26.4.1 | NeoForge | Balm |
 | `improved_berries-fabric-26.3-<version>.jar` | 26.3 | Fabric | Balm, Fabric API |
 | `improved_berries-forge-26.3-<version>.jar` | 26.3 | Forge | Balm |
 | `improved_berries-neoforge-26.3-<version>.jar` | 26.3 | NeoForge | Balm |
@@ -22,7 +22,8 @@ Releases are built and uploaded by GitHub Actions. The builds make sixteen files
 | `improved_berries-forge-1.20.1-<version>.jar` | 1.20.1 | Forge and NeoForge | Balm |
 
 There is no Forge file for 26.2, because Balm has no Forge build for it. The Forge 26.1 file is listed only for 26.1.1
-and 26.1.2, because Balm needs Forge 63 or later on 26.1.
+and 26.1.2, because Balm needs Forge 63 or later on 26.1. The 26.4.1 files are built against 26.4.1 and also listed
+for 26.4, because the mod compiles to the same classes on both.
 
 A release only uploads the files whose `mod_version` matches the release. Each Gradle build (`1.20.1/`, `1.21.1/` and
 `26.x/`) has its own `mod_version` in its `gradle.properties`, so you can release a new version for some Minecraft

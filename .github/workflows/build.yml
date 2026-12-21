@@ -27,7 +27,7 @@ jobs:
           - { minecraft: '26.1', dir: '26.x', args: '-Pmc=26.1', gradle-java: 25 }
           - { minecraft: '26.2', dir: '26.x', args: '-Pmc=26.2', gradle-java: 25 }
           - { minecraft: '26.3', dir: '26.x', args: '-Pmc=26.3', gradle-java: 25 }
-          - { minecraft: '26.4', dir: '26.x', args: '-Pmc=26.4', gradle-java: 25 }
+          - { minecraft: '26.4.1', dir: '26.x', args: '-Pmc=26.4.1', gradle-java: 25 }
     defaults:
       run:
         working-directory: ${{ matrix.dir }}

@@ -75,31 +75,38 @@ jobs:
       matrix:
         # minecraft: the build (and its jar name). game-versions: what the file is listed for.
         include:
-          - minecraft: '26.4'
+          # The 26.4.1 jars also run on 26.4.
+          - minecraft: '26.4.1'
             dir: 26.x
             loader: fabric
             loader-name: Fabric
             loaders: fabric
-            game-versions: '26.4'
+            game-versions: |
+              26.4
+              26.4.1
             java: 25
             dependencies: |
               balm(required){modrinth:MBAkmtvl}{curseforge:531761}
               fabric-api(required){modrinth:P7dR8mSH}{curseforge:306612}
-          - minecraft: '26.4'
+          - minecraft: '26.4.1'
             dir: 26.x
             loader: forge
             loader-name: Forge
             loaders: forge
-            game-versions: '26.4'
+            game-versions: |
+              26.4
+              26.4.1
             java: 25
             dependencies: |
               balm(required){modrinth:MBAkmtvl}{curseforge:531761}
-          - minecraft: '26.4'
+          - minecraft: '26.4.1'
             dir: 26.x
             loader: neoforge
             loader-name: NeoForge
             loaders: neoforge
-            game-versions: '26.4'
+            game-versions: |
+              26.4
+              26.4.1
             java: 25
             dependencies: |
               balm(required){modrinth:MBAkmtvl}{curseforge:531761}

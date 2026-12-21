@@ -59,7 +59,7 @@ Install the mod on both the client and the server.
 
 | Minecraft | Fabric | Forge | NeoForge | Requires |
 | --- | :---: | :---: | :---: | --- |
-| 26.4 | ✅ | ✅ | ✅ | Balm 26.4+, plus Fabric API on Fabric |
+| 26.4, 26.4.1 | ✅ | ✅ | ✅ | Balm 26.4+, plus Fabric API on Fabric |
 | 26.3 | ✅ | ✅ | ✅ | Balm 26.3+, plus Fabric API on Fabric |
 | 26.2 | ✅ | ❌ | ✅ | Balm 26.2+, plus Fabric API on Fabric |
 | 26.1.1, 26.1.2 | ✅ | ✅ | ✅ | Balm 26.1+, plus Fabric API on Fabric |
@@ -98,7 +98,7 @@ NeoForge 1.20.1 still loads Forge mods, so the Forge file is also marked for Neo
 <details>
 <summary><b>Why can't I use Forge on 26.1 or 26.2?</b></summary>
 
-Improved Berries needs [Balm](https://modrinth.com/mod/balm), and Balm doesn't run on Forge for those versions. There is no Balm for Forge on 26.2, and Balm for Forge on 26.1 needs Forge 63, which is for Minecraft 26.1.1. Use Fabric or NeoForge, or Forge on 26.1.1, 26.1.2, 26.3 or 26.4.
+Improved Berries needs [Balm](https://modrinth.com/mod/balm), and Balm doesn't run on Forge for those versions. There is no Balm for Forge on 26.2, and Balm for Forge on 26.1 needs Forge 63, which is for Minecraft 26.1.1. Use Fabric or NeoForge, or Forge on 26.1.1, 26.1.2, 26.3, 26.4 or 26.4.1.
 </details>
 
 <details>

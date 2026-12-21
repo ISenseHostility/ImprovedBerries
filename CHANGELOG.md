@@ -3,6 +3,20 @@
 All notable changes to Improved Berries are listed here. The publish workflow copies the section that matches
 `mod_version` into the release notes on Modrinth and CurseForge, so keep the `## [x.y.z]` headings intact.
 
+## [1.6.2] - 2026-12-21
+
+Improved Berries now supports Minecraft 26.4.1.
+
+### Added
+- Support for Minecraft **26.4.1** on **Fabric**, **Forge** and **NeoForge**. The same file runs on 26.4 and 26.4.1,
+  so it replaces the 26.4 file. You need [Balm](https://modrinth.com/mod/balm) 26.4 or later, and
+  [Fabric API](https://modrinth.com/mod/fabric-api) on Fabric.
+
+### Notes
+- Nothing changes in game. The 26.1, 26.2 and 26.3 files are the same as in 1.6.1: they only get the new version
+  number, because every 26.x file shares one.
+- 1.20.1 and 1.21.1 stay on 1.6.1.
+
 ## [1.6.1] - 2026-12-19
 
 A small fix release for every Minecraft version.

@@ -99,7 +99,7 @@ Install the mod on both the client and the server.
 
 | Minecraft | Fabric | Forge | NeoForge | Requires |
 | --- | :---: | :---: | :---: | --- |
-| 26.4 | ✅ | ✅ | ✅ | Balm 26.4+, plus Fabric API on Fabric |
+| 26.4, 26.4.1 | ✅ | ✅ | ✅ | Balm 26.4+, plus Fabric API on Fabric |
 | 26.3 | ✅ | ✅ | ✅ | Balm 26.3+, plus Fabric API on Fabric |
 | 26.2 | ✅ | ❌ | ✅ | Balm 26.2+, plus Fabric API on Fabric |
 | 26.1.1, 26.1.2 | ✅ | ✅ | ✅ | Balm 26.1+, plus Fabric API on Fabric |
@@ -107,8 +107,9 @@ Install the mod on both the client and the server.
 | 1.21.1 | ✅ | ✅ | ✅ | Balm 21.0+, plus Fabric API on Fabric |
 | 1.20.1 | ✅ | ✅ | ✅ (uses the Forge file) | Balm 7.1+, plus Fabric API on Fabric |
 
-The 26.1 files also cover 26.1.1 and 26.1.2. Minecraft 26.x needs Java 25, which the Minecraft launcher installs for
-you. Older Forge-only releases, up to 1.19.2, stay available on CurseForge, but they no longer get updates.
+The 26.1 files also cover 26.1.1 and 26.1.2, and the 26.4.1 files also cover 26.4. Minecraft 26.x needs Java 25,
+which the Minecraft launcher installs for you. Older Forge-only releases, up to 1.19.2, stay available on CurseForge,
+but they no longer get updates.
 
 <img src="branding/headers/faq.png" alt="FAQ" width="100%">
 
@@ -144,7 +145,7 @@ there is a dedicated NeoForge file.
 
 Improved Berries needs [Balm](https://modrinth.com/mod/balm), and Balm doesn't run on Forge for those versions. There
 is no Balm for Forge on 26.2, and Balm for Forge on 26.1 needs Forge 63, which is for Minecraft 26.1.1. Use Fabric or
-NeoForge, or Forge on 26.1.1, 26.1.2, 26.3 or 26.4.
+NeoForge, or Forge on 26.1.1, 26.1.2, 26.3, 26.4 or 26.4.1.
 </details>
 
 <details>
@@ -160,8 +161,9 @@ Please include your Minecraft version, your loader and its version, and the `lat
 
 <img src="branding/headers/changelog.png" alt="Changelog" width="100%">
 
-See [CHANGELOG.md](CHANGELOG.md) for all changes. Version 1.6.1 is a small fix release for every Minecraft version.
-Version 1.6.0 adds Minecraft 26.1 to 26.4. Version 1.5.0 was a full rewrite with several bug fixes.
+See [CHANGELOG.md](CHANGELOG.md) for all changes. Version 1.6.2 adds Minecraft 26.4.1. Version 1.6.1 is a small fix
+release for every Minecraft version. Version 1.6.0 adds Minecraft 26.1 to 26.4. Version 1.5.0 was a full rewrite
+with several bug fixes.
 
 ## Building from source
 
@@ -186,7 +188,7 @@ cd 1.21.1
 
 The release jars end up in `<loader>/build/libs/`. Use `./gradlew :fabric:runClient` (or `:forge:`, `:neoforge:`) to start a development client.
 
-The 26.x build makes one Minecraft version at a time. Pick it with `-Pmc`; without it, you get 26.4:
+The 26.x build makes one Minecraft version at a time. Pick it with `-Pmc`; without it, you get 26.4.1:
 
 ```bash
 cd 26.x
