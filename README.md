@@ -50,6 +50,22 @@ safe to add to an existing world.
     <td><b>Bottles come back</b><br>Wines stack to 16 and hand back their glass bottle. If your inventory is full, the bottle drops at your feet.</td>
   </tr>
   <tr>
+    <td align="center"><img src="branding/features/tooltip.png" alt="" width="64"></td>
+    <td><b>Effects in the tooltip</b><br>Hover over a pie or wine to see its effects, the way potions show theirs. The lines use the game's own effect names, so they appear in your language.</td>
+  </tr>
+  <tr>
+    <td align="center"><img src="branding/features/composter.png" alt="" width="64"></td>
+    <td><b>Compostable pies</b><br>Spare pies can go in a composter. Like Pumpkin Pie, each one always adds a layer.</td>
+  </tr>
+  <tr>
+    <td align="center"><img src="branding/features/advancement.png" alt="" width="64"></td>
+    <td><b>Wine Tasting</b><br>An advancement in the Husbandry tab for drinking both wines.</td>
+  </tr>
+  <tr>
+    <td align="center"><img src="branding/features/dynamic-lights.png" alt="" width="64"></td>
+    <td><b>Glows in your hand</b><br>With <a href="https://modrinth.com/mod/lambdynamiclights">LambDynamicLights</a>, holding a Glow Berry Pie or Glow Berry Wine lights up the area around you.</td>
+  </tr>
+  <tr>
     <td align="center"><img src="branding/features/red-dye.png" alt="" width="64"></td>
     <td><b>Berry dye</b><br>Turn spare sweet berries into red dye. The recipe sits with vanilla's red dye recipes.</td>
   </tr>
@@ -153,10 +169,11 @@ Please include your Minecraft version, your loader and its version, and the `lat
 
 <img src="branding/headers/changelog.png" alt="Changelog" width="100%">
 
-See [CHANGELOG.md](CHANGELOG.md) for all changes. Version 1.7.0 no longer needs Balm, adds Forge on 26.1 and 26.2,
-and moves the items next to their vanilla counterparts in the creative menu. Version 1.6.2 adds Minecraft 26.4.1.
-Version 1.6.1 is a small fix release for every Minecraft version. Version 1.6.0 adds Minecraft 26.1 to 26.4.
-Version 1.5.0 was a full rewrite with several bug fixes.
+See [CHANGELOG.md](CHANGELOG.md) for all changes. Version 1.8.0 shows the effects in the tooltip, makes the pies
+compostable, and adds the Wine Tasting advancement and LambDynamicLights support. Version 1.7.0 no longer needs Balm,
+adds Forge on 26.1 and 26.2, and moves the items next to their vanilla counterparts in the creative menu. Version
+1.6.2 adds Minecraft 26.4.1. Version 1.6.1 is a small fix release for every Minecraft version. Version 1.6.0 adds
+Minecraft 26.1 to 26.4. Version 1.5.0 was a full rewrite with several bug fixes.
 
 ## Building from source
 
@@ -190,9 +207,10 @@ cd 26.x
 ./gradlew build -Pmc=26.2
 ```
 
-Everything that differs between Minecraft versions (Minecraft and loader versions, pack formats) is in
-`26.x/versions/<version>.properties`. To port to a new 26.x version, copy the newest file, update it and run
-`python3 tools/versions.py`, which updates the version lists in this README and the other docs. See
+Everything that differs between Minecraft versions is in `26.x/versions/<version>.properties`: the Minecraft and
+loader versions, the pack formats, and `variants`, the `src/<variant>/` folders with code that only some versions need
+(26.3, for example, changed how composting works). To port to a new 26.x version, copy the newest file, update it and
+run `python3 tools/versions.py`, which updates the version lists in this README and the other docs. See
 [docs/PUBLISHING.md](docs/PUBLISHING.md#adding-a-minecraft-version).
 
 To redraw the artwork, install [Pillow](https://pypi.org/project/pillow/) and run `python3 branding/src/generate.py`.

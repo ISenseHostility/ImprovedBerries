@@ -7,6 +7,7 @@ import net.minecraft.world.item.CreativeModeTab;
 import net.minecraft.world.item.ItemStack;
 import net.minecraftforge.event.BuildCreativeModeTabContentsEvent;
 import net.minecraftforge.fml.common.Mod;
+import net.minecraftforge.fml.event.lifecycle.FMLCommonSetupEvent;
 import net.minecraftforge.fml.javafmlmod.FMLJavaModLoadingContext;
 import net.minecraftforge.registries.RegisterEvent;
 
@@ -16,6 +17,9 @@ public class ForgeImprovedBerries {
     public ForgeImprovedBerries(FMLJavaModLoadingContext context) {
         RegisterEvent.getBus(context.getModBusGroup()).addListener(event ->
                 event.register(Registries.ITEM, helper -> ModItems.register(helper::register)));
+        // The composter's table isn't thread-safe and setup runs in parallel, so this waits for the main thread.
+        FMLCommonSetupEvent.getBus(context.getModBusGroup()).addListener(event ->
+                event.enqueueWork(ModItems::makePiesCompostable));
         // If the vanilla item isn't in the tab, putAfter adds the item at the end instead.
         BuildCreativeModeTabContentsEvent.BUS.addListener(event -> {
             if (event.getTabKey().equals(ImprovedBerries.FOOD_AND_DRINKS)) {

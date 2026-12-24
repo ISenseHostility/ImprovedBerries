@@ -528,6 +528,78 @@ def icon_book():
     return cv
 
 
+def icon_tooltip():
+    """An item tooltip: the name, then a harmful (red) and a beneficial (blue) effect line."""
+    cv = Canvas(16, 16)
+    inner = ["dddddddddd", "dWWWWWWWdd", "dddddddddd", "dRRRRRdddd", "dddddddddd", "dUUUUUUUdd", "dddddddddd"]
+    rows = ["................",
+            "................",
+            ".kkkkkkkkkkkkkk.",
+            "kddddddddddddddk",
+            "kdBBBBBBBBBBBBdk"]
+    rows += ["kdB" + r + "Bdk" for r in inner]
+    rows += ["kdBBBBBBBBBBBBdk",
+             "kddddddddddddddk",
+             ".kkkkkkkkkkkkkk.",
+             "................"]
+    cv.sprite(rows, {"k": SHADOW, "d": C("170a24"), "B": C("4a1ea8"), "W": CREAM[0], "R": C("ff5555"),
+                     "U": C("6f6fff")}, 0, 0)
+    return cv
+
+
+def icon_composter():
+    """A wooden composter, filled with compost."""
+    cv = Canvas(16, 16)
+    rows = ["................",
+            "................",
+            ".kkkkkkkkkkkkkk.",
+            ".kLLLLLLLLLLLLk.",
+            ".kLkkkkkkkkkkLk.",
+            ".kLkcCGCcCGCkLk.",
+            ".kLkkkkkkkkkkLk.",
+            ".kLPPPPPPPPPPLk.",
+            ".kLppppppppppLk.",
+            ".kLkkkkkkkkkkLk.",
+            ".kLPPPPPPPPPPLk.",
+            ".kLppppppppppLk.",
+            ".kLkkkkkkkkkkLk.",
+            ".kLPPPPPPPPPPLk.",
+            ".kDppppppppppDk.",
+            ".kkkkkkkkkkkkkk."]
+    cv.sprite(rows, {"k": C("3b2a18"), "L": C("c9a46e"), "D": C("8a6a3e"), "P": C("b08a5a"), "p": C("8a6a3e"),
+                     "c": C("4a3a1e"), "C": C("6b5a2a"), "G": C("6c9a32")}, 0, 0)
+    return cv
+
+
+def icon_advancement():
+    """A completed advancement frame with a star."""
+    cv = Canvas(16, 16)
+    star = ["FFFWFFF", "FFWWWFF", "WWWWWWW", "FWWWWWF", "FFWWWFF", "FWWFWWF", "FWFFFWF"]
+    rows = ["................",
+            "..kkkkkkkkkkk...",
+            ".kLLLLLLLLLLLk..",
+            ".kLFFFFFFFFFDk.."]
+    rows += [".kLF" + r + "FDk.." for r in star]
+    rows += [".kLFFFFFFFFFDk..",
+             ".kDDDDDDDDDDDk..",
+             "..kkkkkkkkkkk...",
+             "................",
+             "................"]
+    cv.sprite(rows, {"k": SHADOW, "L": C("ffe58a"), "F": C("d99a2b"), "D": C("9a6414"), "W": C("fff6d0")}, 0, 0)
+    return cv
+
+
+def icon_glow_light():
+    """Glow berries giving off light, for the dynamic lights row."""
+    cv = Canvas(16, 16)
+    S.glow_halo(cv, 5, 9, 6, strength=0.8)
+    S.glow_halo(cv, 11, 11, 6, strength=0.8)
+    cv.paste(S.icon_glow_berries(), 0, 0)
+    sparkle(cv, 13, 3)
+    sparkle(cv, 2, 2)
+    return cv
+
+
 # ---------------------------------------------------------------------------------------------
 # Badges
 # ---------------------------------------------------------------------------------------------
@@ -722,6 +794,10 @@ def main():
         "glow-berry-wine": as_canvas(tex("glow_berry_wine")),
         "red-dye": S.icon_red_dye(),
         "glass-bottle": S.icon_bottle(),
+        "tooltip": icon_tooltip(),
+        "composter": icon_composter(),
+        "advancement": icon_advancement(),
+        "dynamic-lights": icon_glow_light(),
         "recipe-book": icon_book(),
         "loaders": icon_check(C("f08a3c"), C("ffb878"), C("b85a1e")),
     }

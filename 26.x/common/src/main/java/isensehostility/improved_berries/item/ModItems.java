@@ -44,6 +44,16 @@ public final class ModItems {
         insertAfter(insertAfter, Items.HONEY_BOTTLE, SWEET_BERRY_WINE, GLOW_BERRY_WINE);
     }
 
+    /**
+     * Lets the pies fill a composter by one layer every time, like Pumpkin Pie and Cake. Fabric and Forge call this
+     * once the items exist. NeoForge reads the chance from its compostables data map instead. From Minecraft 26.3 on
+     * the chance is an item property, set when the items are created, so this does nothing there.
+     */
+    public static void makePiesCompostable() {
+        Compost.register(BuiltInRegistries.ITEM.getValueOrThrow(SWEET_BERRY_PIE));
+        Compost.register(BuiltInRegistries.ITEM.getValueOrThrow(GLOW_BERRY_PIE));
+    }
+
     @SafeVarargs
     private static void insertAfter(BiConsumer<Item, Item> insertAfter, Item anchor, ResourceKey<Item>... keys) {
         Item previous = anchor;
@@ -55,11 +65,11 @@ public final class ModItems {
     }
 
     private static void register(BiConsumer<ResourceKey<Item>, Item> registry, ResourceKey<Item> key, UnaryOperator<Item.Properties> properties) {
-        registry.accept(key, new Item(properties.apply(new Item.Properties().setId(key))));
+        registry.accept(key, new BerryItem(properties.apply(new Item.Properties().setId(key))));
     }
 
     private static Item.Properties pie(Item.Properties properties, FoodProperties food, Consumable consumable) {
-        return properties.food(food, consumable);
+        return Compost.alwaysAddsLayer(properties.food(food, consumable));
     }
 
     /**

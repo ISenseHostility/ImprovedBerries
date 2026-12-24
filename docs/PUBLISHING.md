@@ -75,6 +75,8 @@ Every list of Minecraft versions comes from the builds' own settings: `game_vers
 jar. The build and publish workflows read them directly, so their jobs need no edits.
 
 - **A new 26.x version:** copy the newest file in `26.x/versions/`, name it after the new version and update it.
+  Its `variants` line lists the folders with code that only some Minecraft versions need (`src/<variant>/java` and
+  `src/<variant>/resources` in each 26.x project). Keep it unless the new version changes one of those APIs again.
 - **A hotfix the existing jar already runs on:** add it to that file's `game_versions`.
 
 Then run `python3 tools/versions.py`. It updates the version lists in the README, the store pages, this file and

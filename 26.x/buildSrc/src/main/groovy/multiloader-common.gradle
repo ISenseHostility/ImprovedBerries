@@ -17,6 +17,13 @@ java {
     withSourcesJar()
 }
 
+// Code and resources that only some Minecraft versions need live in src/<variant>/java and src/<variant>/resources,
+// next to src/main. The variants property in versions/<mc>.properties lists the ones a version uses.
+(findProperty('variants') ?: '').split(',')*.trim().findAll().each { variant ->
+    sourceSets.main.java.srcDir("src/${variant}/java")
+    sourceSets.main.resources.srcDir("src/${variant}/resources")
+}
+
 // Loom, ModDevGradle and ForgeGradle add the Mojang, loader and Maven Central repositories they need.
 
 tasks.withType(JavaCompile).configureEach {

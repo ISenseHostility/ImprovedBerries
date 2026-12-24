@@ -1,0 +1,10 @@
+{
+  "values": {
+    "improved_berries:sweet_berry_pie": {
+      "chance": 1.0
+    },
+    "improved_berries:glow_berry_pie": {
+      "chance": 1.0
+    }
+  }
+}

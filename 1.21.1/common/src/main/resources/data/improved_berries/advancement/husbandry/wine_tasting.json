@@ -1,0 +1,41 @@
+{
+  "parent": "minecraft:husbandry/root",
+  "display": {
+    "icon": {
+      "id": "improved_berries:glow_berry_wine"
+    },
+    "title": {
+      "translate": "advancements.improved_berries.husbandry.wine_tasting.title"
+    },
+    "description": {
+      "translate": "advancements.improved_berries.husbandry.wine_tasting.description"
+    },
+    "frame": "task"
+  },
+  "criteria": {
+    "sweet_berry_wine": {
+      "trigger": "minecraft:consume_item",
+      "conditions": {
+        "item": {
+          "items": "improved_berries:sweet_berry_wine"
+        }
+      }
+    },
+    "glow_berry_wine": {
+      "trigger": "minecraft:consume_item",
+      "conditions": {
+        "item": {
+          "items": "improved_berries:glow_berry_wine"
+        }
+      }
+    }
+  },
+  "requirements": [
+    [
+      "sweet_berry_wine"
+    ],
+    [
+      "glow_berry_wine"
+    ]
+  ]
+}

@@ -2,5 +2,7 @@
   "item.improved_berries.sweet_berry_pie": "Sweet Berry Pie",
   "item.improved_berries.sweet_berry_wine": "Sweet Berry Wine",
   "item.improved_berries.glow_berry_pie": "Glow Berry Pie",
-  "item.improved_berries.glow_berry_wine": "Glow Berry Wine"
+  "item.improved_berries.glow_berry_wine": "Glow Berry Wine",
+  "advancements.improved_berries.husbandry.wine_tasting.title": "Wine Tasting",
+  "advancements.improved_berries.husbandry.wine_tasting.description": "Drink a Sweet Berry Wine and a Glow Berry Wine"
 }

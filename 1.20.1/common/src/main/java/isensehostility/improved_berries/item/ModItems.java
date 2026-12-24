@@ -4,6 +4,7 @@ import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.Items;
+import net.minecraft.world.level.block.ComposterBlock;
 
 import java.util.function.BiConsumer;
 
@@ -25,8 +26,8 @@ public final class ModItems {
      * Forge and NeoForge call this while they register items, Fabric when the mod starts.
      */
     public static void register(BiConsumer<ResourceLocation, Item> registry) {
-        registry.accept(SWEET_BERRY_PIE, new Item(new Item.Properties().food(ModFoods.SWEET_BERRY_PIE)));
-        registry.accept(GLOW_BERRY_PIE, new Item(new Item.Properties().food(ModFoods.GLOW_BERRY_PIE)));
+        registry.accept(SWEET_BERRY_PIE, new BerryItem(new Item.Properties().food(ModFoods.SWEET_BERRY_PIE)));
+        registry.accept(GLOW_BERRY_PIE, new BerryItem(new Item.Properties().food(ModFoods.GLOW_BERRY_PIE)));
         registry.accept(SWEET_BERRY_WINE, new WineItem(wineProperties().food(ModFoods.SWEET_BERRY_WINE)));
         registry.accept(GLOW_BERRY_WINE, new WineItem(wineProperties().food(ModFoods.GLOW_BERRY_WINE)));
     }
@@ -39,6 +40,16 @@ public final class ModItems {
     public static void addToFoodAndDrinks(BiConsumer<Item, Item> insertAfter) {
         insertAfter(insertAfter, Items.PUMPKIN_PIE, SWEET_BERRY_PIE, GLOW_BERRY_PIE);
         insertAfter(insertAfter, Items.HONEY_BOTTLE, SWEET_BERRY_WINE, GLOW_BERRY_WINE);
+    }
+
+    /**
+     * Lets the pies fill a composter by one layer every time, like Pumpkin Pie and Cake. Fabric calls this once the
+     * items are registered, Forge (and NeoForge, which runs the Forge jar on 1.20.1) during common setup.
+     */
+    @SuppressWarnings("deprecation") // Forge deprecates BuiltInRegistries for its own registries, which wrap it.
+    public static void makePiesCompostable() {
+        ComposterBlock.COMPOSTABLES.put(BuiltInRegistries.ITEM.getOptional(SWEET_BERRY_PIE).orElseThrow(), 1.0F);
+        ComposterBlock.COMPOSTABLES.put(BuiltInRegistries.ITEM.getOptional(GLOW_BERRY_PIE).orElseThrow(), 1.0F);
     }
 
     private static void insertAfter(BiConsumer<Item, Item> insertAfter, Item anchor, ResourceLocation... ids) {

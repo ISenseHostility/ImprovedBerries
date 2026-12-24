@@ -3,6 +3,22 @@
 All notable changes to Improved Berries are listed here. The publish workflow copies the section that matches
 `mod_version` into the release notes on Modrinth and CurseForge, so keep the `## [x.y.z]` headings intact.
 
+## [1.8.0] - 2026-12-24
+
+Small touches that make the pies and wines easier to understand and use.
+
+### Added
+- The pies and wines now list their effects in the tooltip, the way potions do, so the wine's Nausea no longer comes
+  as a surprise. The lines use the game's own effect names, so they show up in your language.
+- The pies can go in a composter, and like Pumpkin Pie each one always adds a layer.
+- A new advancement in the Husbandry tab, **Wine Tasting**: drink a Sweet Berry Wine and a Glow Berry Wine.
+- With [LambDynamicLights](https://modrinth.com/mod/lambdynamiclights), the Glow Berry Pie and the Glow Berry Wine
+  now light up the area around you when you hold them, like Glow Berries do.
+
+### Notes
+- Food values and effects are unchanged.
+- Every Minecraft version gets 1.8.0.
+
 ## [1.7.0] - 2026-12-21
 
 Improved Berries no longer needs Balm, and Forge now works on every supported Minecraft version.

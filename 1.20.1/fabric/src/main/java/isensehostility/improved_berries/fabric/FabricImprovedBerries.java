@@ -12,6 +12,7 @@ public class FabricImprovedBerries implements ModInitializer {
     @Override
     public void onInitialize() {
         ModItems.register((id, item) -> Registry.register(BuiltInRegistries.ITEM, id, item));
+        ModItems.makePiesCompostable();
         ItemGroupEvents.modifyEntriesEvent(ImprovedBerries.FOOD_AND_DRINKS)
                 .register(entries -> ModItems.addToFoodAndDrinks((anchor, item) -> entries.addAfter(anchor, item)));
     }

@@ -24,8 +24,7 @@ configurations {
     }
 }
 
-artifacts {
-    commonJava sourceSets.main.java.sourceDirectories.singleFile
-}
-// Both resource folders: this build's own and the shared one.
-sourceSets.main.resources.srcDirs.each { artifacts.add('commonResources', it) }
+// Every source and resource folder: src/main, the version's variants (if they exist) and, for resources, the shared
+// folder.
+sourceSets.main.java.srcDirs.findAll { it.exists() }.each { artifacts.add('commonJava', it) }
+sourceSets.main.resources.srcDirs.findAll { it.exists() }.each { artifacts.add('commonResources', it) }
