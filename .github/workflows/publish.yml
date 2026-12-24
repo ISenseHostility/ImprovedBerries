@@ -22,6 +22,11 @@ on:
         description: Build and show what would be uploaded, without uploading
         type: boolean
         default: false
+      platforms:
+        description: Where to upload. Pick one site to finish a release that the other site already has.
+        type: choice
+        options: [both, modrinth, curseforge]
+        default: both
 
 concurrency:
   group: publish
@@ -86,6 +91,9 @@ jobs:
       matrix: ${{ fromJSON(needs.check.outputs.matrix) }}
     env:
       DEPENDENCIES: ${{ matrix.loader == 'fabric' && 'fabric-api(required){modrinth:P7dR8mSH}{curseforge:306612}' || '' }}
+      # Releases from GitHub have no inputs, so they go to both sites. Modrinth also needs MODRINTH_PROJECT_ID.
+      TO_MODRINTH: ${{ inputs.platforms != 'curseforge' && vars.MODRINTH_PROJECT_ID != '' }}
+      TO_CURSEFORGE: ${{ inputs.platforms != 'modrinth' }}
     steps:
       - uses: actions/checkout@v7
 
@@ -141,6 +149,7 @@ jobs:
         run: |
           ls -l "$JAR"
           echo "Version:    $VERSION ($TYPE)"
+          echo "Upload to:  $([ "$TO_MODRINTH" = true ] && printf 'Modrinth ')$([ "$TO_CURSEFORGE" = true ] && printf 'CurseForge')"
           echo "Minecraft:  $(echo $GAME_VERSIONS)"
           echo "Loaders:    $(echo $LOADERS)"
           echo "Requires:"; printf '%s\n' "$DEPS" | sed '/^$/d; s/^/  /'
@@ -152,22 +161,24 @@ jobs:
           HAS_CF_TOKEN: ${{ secrets.CURSEFORGE_TOKEN != '' }}
           HAS_MR_TOKEN: ${{ secrets.MODRINTH_TOKEN != '' }}
           MR_PROJECT: ${{ vars.MODRINTH_PROJECT_ID }}
+          PLATFORMS: ${{ inputs.platforms || 'both' }}
         run: |
           ok=true
-          if [ "$HAS_CF_TOKEN" != true ]; then echo "::error::The CURSEFORGE_TOKEN secret is not set"; ok=false; fi
-          if [ -n "$MR_PROJECT" ] && [ "$HAS_MR_TOKEN" != true ]; then echo "::error::MODRINTH_PROJECT_ID is set but the MODRINTH_TOKEN secret is not"; ok=false; fi
-          if [ -z "$MR_PROJECT" ]; then echo "::warning::MODRINTH_PROJECT_ID is not set, so Modrinth is skipped"; fi
+          if [ "$TO_CURSEFORGE" = true ] && [ "$HAS_CF_TOKEN" != true ]; then echo "::error::The CURSEFORGE_TOKEN secret is not set"; ok=false; fi
+          if [ "$TO_MODRINTH" = true ] && [ "$HAS_MR_TOKEN" != true ]; then echo "::error::MODRINTH_PROJECT_ID is set but the MODRINTH_TOKEN secret is not"; ok=false; fi
+          if [ -z "$MR_PROJECT" ] && [ "$PLATFORMS" = modrinth ]; then echo "::error::Modrinth only was picked, but MODRINTH_PROJECT_ID is not set"; ok=false; fi
+          if [ -z "$MR_PROJECT" ] && [ "$PLATFORMS" = both ]; then echo "::warning::MODRINTH_PROJECT_ID is not set, so Modrinth is skipped"; fi
           $ok
 
       - name: Upload to Modrinth and CurseForge
         if: ${{ steps.meta.outputs.skip != 'true' && !inputs.dry-run }}
         uses: Kira-NT/mc-publish@v3
         with:
-          # Modrinth is skipped until the MODRINTH_PROJECT_ID repository variable is set.
-          modrinth-id: ${{ vars.MODRINTH_PROJECT_ID }}
-          modrinth-token: ${{ vars.MODRINTH_PROJECT_ID != '' && secrets.MODRINTH_TOKEN || '' }}
-          curseforge-id: ${{ vars.CURSEFORGE_PROJECT_ID || '521877' }}
-          curseforge-token: ${{ secrets.CURSEFORGE_TOKEN }}
+          # mc-publish skips a site whose token is empty.
+          modrinth-id: ${{ env.TO_MODRINTH == 'true' && vars.MODRINTH_PROJECT_ID || '' }}
+          modrinth-token: ${{ env.TO_MODRINTH == 'true' && secrets.MODRINTH_TOKEN || '' }}
+          curseforge-id: ${{ env.TO_CURSEFORGE == 'true' && (vars.CURSEFORGE_PROJECT_ID || '521877') || '' }}
+          curseforge-token: ${{ env.TO_CURSEFORGE == 'true' && secrets.CURSEFORGE_TOKEN || '' }}
           # The github-release job attaches the jars to the GitHub release.
           github-token: ''
           files: dist/${{ matrix.loader }}/build/libs/improved_berries-${{ matrix.loader }}-${{ matrix.minecraft }}-${{ steps.meta.outputs.version }}.jar

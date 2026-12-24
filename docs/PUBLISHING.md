@@ -60,8 +60,10 @@ The workflows are:
 1. Create the project on Modrinth, for example with the slug `improved-berries`. Use
    [`branding/icon.png`](../branding/icon.png) as its icon and set the license to match `LICENSE`. A project can
    receive versions while it is still a draft. Submit it for review once the first versions are up.
-2. Create a personal access token at <https://modrinth.com/settings/pats> with the **Create versions** and
-   **Write projects** scopes. Add it as a **secret** named `MODRINTH_TOKEN`.
+2. Create a personal access token at <https://modrinth.com/settings/pats> with the **Read projects**, **Write
+   projects**, **Read versions**, **Create versions** and **Write versions** scopes. Add it as a **secret** named
+   `MODRINTH_TOKEN`. Uploads need **Write versions** too: each new file takes the "featured" mark from the older
+   file for the same loader and Minecraft version, which edits that older version.
 3. Copy the project ID (the 8-character ID on the project's settings page) into a **variable** named
    `MODRINTH_PROJECT_ID`. Modrinth uploads and the description sync stay off until this variable is set.
 4. Run *Actions → Sync Modrinth description → Run workflow* once to fill in the page.
@@ -112,9 +114,12 @@ warning about it.
 ### Manual runs
 
 *Actions → Publish → Run workflow* asks for the mod version to publish (for example `1.6.0`) and lets you choose the
-release channel (release, beta or alpha). Use **dry run** to
-build everything and print what would be uploaded, without uploading anything. A manual run publishes whatever is
-on the branch you pick, so run it from `master`.
+release channel (release, beta or alpha). Use **dry run** to build everything and print what would be uploaded,
+without uploading anything. A manual run publishes whatever is on the branch you pick, so run it from `master`.
+
+**Platforms** picks where the files go: both sites (the default), or only Modrinth or only CurseForge. Use one site
+to finish a release that failed halfway, for example when one site rejected its token after the other had already
+taken the files. Uploading the same version to a site twice would list every file twice.
 
 ### Version numbers
 
