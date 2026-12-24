@@ -41,12 +41,21 @@ plugins {
 }
 
 // This one build covers every Minecraft 26.x version. Pick the version with -Pmc (for example
-// ./gradlew build -Pmc=26.2); without it, the default from gradle.properties is used.
+// ./gradlew build -Pmc=26.2); without it, the newest version is built.
 // Everything that differs between versions lives in versions/<mc>.properties.
-def mc = providers.gradleProperty('mc').get()
+def byVersion = { String a, String b ->
+    def x = a.tokenize('.')*.toInteger()
+    def y = b.tokenize('.')*.toInteger()
+    for (int i = 0; i < Math.max(x.size(), y.size()); i++) {
+        int c = (i < x.size() ? x[i] : 0) <=> (i < y.size() ? y[i] : 0)
+        if (c != 0) return c
+    }
+    return 0
+}
+def known = file('versions').list().findAll { it.endsWith('.properties') }.collect { it - '.properties' }.sort(byVersion)
+def mc = providers.gradleProperty('mc').getOrElse(known.last())
 def versionFile = file("versions/${mc}.properties")
 if (!versionFile.isFile()) {
-    def known = file('versions').list().findAll { it.endsWith('.properties') }.collect { it - '.properties' }.sort()
     throw new GradleException("No versions/${mc}.properties. Supported Minecraft versions: ${known.join(', ')}")
 }
 def versionProps = new Properties()

@@ -32,5 +32,7 @@ plugins {
 }
 
 rootProject.name = 'ImprovedBerries-1.20.1'
-// NeoForge 1.20.1 is a fork of Forge 47 and loads the Forge jar, so there is no separate neoforge project here.
-include('common', 'fabric', 'forge')
+include('common')
+// The loaders to build, from gradle.properties. NeoForge 1.20.1 is a fork of Forge 47 and loads the Forge jar, so
+// there is no separate neoforge project here.
+providers.gradleProperty('loaders').get().split(',')*.trim().each { include(it) }

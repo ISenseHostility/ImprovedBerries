@@ -1,7 +1,8 @@
 # Publishing
 
-Releases are built and uploaded by GitHub Actions. The builds make seventeen files:
+Releases are built and uploaded by GitHub Actions. The builds make these files:
 
+<!-- versions:files -->
 | File | Listed for Minecraft | Listed for | Requires |
 | --- | --- | --- | --- |
 | `improved_berries-fabric-26.4.1-<version>.jar` | 26.4, 26.4.1 | Fabric | Fabric API |
@@ -22,9 +23,11 @@ Releases are built and uploaded by GitHub Actions. The builds make seventeen fil
 | `improved_berries-fabric-1.20.1-<version>.jar` | 1.20.1 | Fabric | Fabric API |
 | `improved_berries-forge-1.20.1-<version>.jar` | 1.20.1 | Forge and NeoForge | |
 
-The 26.1 files are built against 26.1 (NeoForge against 26.1.2) and also listed for the 26.1.1 and 26.1.2 hotfixes.
-The 26.4.1 files are built against 26.4.1 and also listed for 26.4, because the mod compiles to the same classes on
-both.
+The 26.1 files also cover 26.1.1 and 26.1.2, and the 26.4.1 files also cover 26.4.
+<!-- /versions:files -->
+
+Each `26.x/versions/<version>.properties` file says which version its jars are built against and why they
+also run on the others.
 
 A release only uploads the files whose `mod_version` matches the release. Each Gradle build (`1.20.1/`, `1.21.1/` and
 `26.x/`) has its own `mod_version` in its `gradle.properties`, so you can release a new version for some Minecraft
@@ -33,6 +36,7 @@ versions and leave the others alone. For example, 1.6.0 added 26.x while 1.20.1 
 The workflows are:
 
 - **`build.yml`** builds every Minecraft version on every push and pull request, and keeps the jars as run artifacts.
+  It also fails if a list of Minecraft versions in the docs is out of date (see below).
 - **`publish.yml`** builds everything, then uploads the jars of one mod version to Modrinth and CurseForge. It runs
   when you publish a GitHub release, or when you start it by hand from the Actions tab.
 - **`sync-modrinth-description.yml`** copies `docs/modrinth.md` to the Modrinth project page when that file
@@ -63,6 +67,20 @@ The workflows are:
 4. Run *Actions → Sync Modrinth description → Run workflow* once to fill in the page.
 
 The store pages load their images from the `master` branch, so merge any artwork changes before syncing.
+
+## Adding a Minecraft version
+
+Every list of Minecraft versions comes from the builds' own settings: `game_versions` and `loaders` in
+`1.20.1/gradle.properties` and `1.21.1/gradle.properties`, and one `26.x/versions/<version>.properties` file per 26.x
+jar. The build and publish workflows read them directly, so their jobs need no edits.
+
+- **A new 26.x version:** copy the newest file in `26.x/versions/`, name it after the new version and update it.
+- **A hotfix the existing jar already runs on:** add it to that file's `game_versions`.
+
+Then run `python3 tools/versions.py`. It updates the version lists in the README, the store pages, this file and
+[`update.json`](update.json), and redraws the Minecraft badge if the version range changed (that part needs
+[Pillow](https://pypi.org/project/pillow/)). Commit the result: the **Build** workflow fails while any of them is out
+of date.
 
 ## Releasing a new version
 

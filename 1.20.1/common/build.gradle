@@ -8,6 +8,10 @@ legacyForge {
     mcpVersion = minecraft_version
 }
 
+// Textures, item models, the language file and the mod icon are the same for every Minecraft version, so all three
+// builds use the one copy in shared/resources at the top of the repository, next to their own resources.
+sourceSets.main.resources.srcDir(rootProject.file('../shared/resources'))
+
 // Expose the raw sources and resources so each loader project can compile them into its own jar.
 configurations {
     commonJava {
@@ -22,5 +26,6 @@ configurations {
 
 artifacts {
     commonJava sourceSets.main.java.sourceDirectories.singleFile
-    commonResources sourceSets.main.resources.sourceDirectories.singleFile
 }
+// Both resource folders: this build's own and the shared one.
+sourceSets.main.resources.srcDirs.each { artifacts.add('commonResources', it) }

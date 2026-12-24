@@ -41,4 +41,6 @@ plugins {
 }
 
 rootProject.name = 'ImprovedBerries-1.21.1'
-include('common', 'fabric', 'forge', 'neoforge')
+include('common')
+// The loaders to build, from gradle.properties.
+providers.gradleProperty('loaders').get().split(',')*.trim().each { include(it) }

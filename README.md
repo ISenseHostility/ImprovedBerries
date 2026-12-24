@@ -59,7 +59,7 @@ safe to add to an existing world.
   </tr>
   <tr>
     <td align="center"><img src="branding/features/loaders.png" alt="" width="64"></td>
-    <td><b>Every major loader</b><br>One mod for Fabric, Forge and NeoForge on Minecraft 1.20.1, 1.21.1 and 26.1 to 26.4.</td>
+    <td><b>Every major loader</b><br>One mod for Fabric, Forge and NeoForge on Minecraft <!-- versions:summary -->1.20.1, 1.21.1 and 26.1 to 26.4<!-- /versions:summary -->.</td>
   </tr>
 </table>
 
@@ -96,6 +96,7 @@ Install the mod on both the client and the server.
 
 <img src="branding/headers/compatibility.png" alt="Compatibility" width="100%">
 
+<!-- versions:table -->
 | Minecraft | Fabric | Forge | NeoForge |
 | --- | :---: | :---: | :---: |
 | 26.4, 26.4.1 | ✅ | ✅ | ✅ |
@@ -105,9 +106,11 @@ Install the mod on both the client and the server.
 | 1.21.1 | ✅ | ✅ | ✅ |
 | 1.20.1 | ✅ | ✅ | ✅ (uses the Forge file) |
 
-On Fabric you also need Fabric API. The 26.1 files also cover 26.1.1 and 26.1.2, and the 26.4.1 files also cover
-26.4. Minecraft 26.x needs Java 25, which the Minecraft launcher installs for you. Older Forge-only releases, up to
-1.19.2, stay available on CurseForge, but they no longer get updates.
+The 26.1 files also cover 26.1.1 and 26.1.2, and the 26.4.1 files also cover 26.4.
+<!-- /versions:table -->
+
+On Fabric you also need Fabric API. Minecraft 26.x needs Java 25, which the Minecraft launcher installs for you.
+Older Forge-only releases, up to 1.19.2, stay available on CurseForge, but they no longer get updates.
 
 <img src="branding/headers/faq.png" alt="FAQ" width="100%">
 
@@ -163,6 +166,8 @@ The repository has three Gradle builds. Each has a shared `common` project and o
 1.20.1/      common, fabric, forge          (the Forge jar also runs on NeoForge 1.20.1)
 1.21.1/      common, fabric, forge, neoforge
 26.x/        common, fabric, forge, neoforge, for every Minecraft 26.x version
+shared/      Textures, item models, the language file and the mod icon, used by all three builds
+tools/       versions.py, which writes the Minecraft version lists in the docs (see below)
 branding/    Pixel-art banner, icon, headers and badges, plus the script that draws them
 docs/        Store page sources (CurseForge HTML, Modrinth Markdown) and the publishing guide
 ```
@@ -178,7 +183,7 @@ cd 1.21.1
 
 The release jars end up in `<loader>/build/libs/`. Use `./gradlew :fabric:runClient` (or `:forge:`, `:neoforge:`) to start a development client.
 
-The 26.x build makes one Minecraft version at a time. Pick it with `-Pmc`; without it, you get 26.4.1:
+The 26.x build makes one Minecraft version at a time. Pick it with `-Pmc`; without it, you get the newest one:
 
 ```bash
 cd 26.x
@@ -186,7 +191,9 @@ cd 26.x
 ```
 
 Everything that differs between Minecraft versions (Minecraft and loader versions, pack formats) is in
-`26.x/versions/<version>.properties`. To port to a new 26.x version, copy the newest file and update it.
+`26.x/versions/<version>.properties`. To port to a new 26.x version, copy the newest file, update it and run
+`python3 tools/versions.py`, which updates the version lists in this README and the other docs. See
+[docs/PUBLISHING.md](docs/PUBLISHING.md#adding-a-minecraft-version).
 
 To redraw the artwork, install [Pillow](https://pypi.org/project/pillow/) and run `python3 branding/src/generate.py`.
 

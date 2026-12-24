@@ -1,6 +1,7 @@
 """Generates every Improved Berries branding image into ../ (the branding folder).
 
-Run from anywhere:  python3 branding/src/generate.py
+Run from anywhere:  python3 branding/src/generate.py [image ...]
+Name images (paths under branding/, for example badges/minecraft.png) to redraw only those.
 Needs Pillow. Everything is drawn at 1x and saved scaled up with nearest-neighbour (crisp pixels).
 """
 import os
@@ -17,8 +18,14 @@ import sprites as S  # noqa: E402
 HERE = os.path.dirname(os.path.abspath(__file__))
 OUT = os.path.dirname(HERE)
 REPO = os.path.dirname(OUT)
-TEXTURES = os.path.join(REPO, "1.21.1", "common", "src", "main", "resources", "assets", "improved_berries",
-                        "textures", "item")
+# The item textures and the in-game mod icon are shared by every Gradle build.
+SHARED = os.path.join(REPO, "shared", "resources")
+TEXTURES = os.path.join(SHARED, "assets", "improved_berries", "textures", "item")
+# The images to redraw, from the command line; empty means all of them.
+ONLY = set()
+
+sys.path.insert(0, os.path.join(REPO, "tools"))
+import versions  # noqa: E402
 
 SCALE = 4  # output pixels per art pixel
 
@@ -46,8 +53,10 @@ def tex(name):
     return Image.open(os.path.join(TEXTURES, f"{name}.png")).convert("RGBA")
 
 
-def save(cv, rel, factor=SCALE):
-    path = os.path.join(OUT, rel)
+def save(cv, rel, factor=SCALE, path=None):
+    if ONLY and rel not in ONLY:
+        return None
+    path = path or os.path.join(OUT, rel)
     os.makedirs(os.path.dirname(path), exist_ok=True)
     cv.save(path, factor)
     return path
@@ -666,14 +675,13 @@ def footer():
 # ---------------------------------------------------------------------------------------------
 
 def main():
+    ONLY.update(sys.argv[1:])
     written = []
     written.append(save(banner(), "banner.png"))
     ic = icon()
     written.append(save(ic, "icon.png", 16))  # 512x512 for Modrinth / CurseForge
-    for ver in ("1.20.1", "1.21.1", "26.x"):
-        p = os.path.join(REPO, ver, "common", "src", "main", "resources", "improved_berries.png")
-        ic.save(p, 4)  # 128x128 in-game logo (Mod Menu / Forge mod list)
-        written.append(p)
+    # 128x128 in-game logo (Mod Menu / Forge mod list)
+    written.append(save(ic, "improved_berries.png", 4, path=os.path.join(SHARED, "improved_berries.png")))
     written.append(save(footer(), "footer.png"))
     written.append(save(recipes_card(), "recipes.png"))
 
@@ -692,7 +700,8 @@ def main():
         written.append(save(header(title, ic_, seed=50 + i * 7), f"headers/{key}.png"))
 
     badges = {
-        "minecraft": label_badge("MINECRAFT", "1.20.1 · 1.21.1 · 26.1-26.4", C("7fd35a")),
+        # The Minecraft versions come from the Gradle builds, like every other version list (see tools/versions.py).
+        "minecraft": label_badge("MINECRAFT", versions.badge_label(versions.targets()), C("7fd35a")),
         "loaders": label_badge("LOADERS", "FABRIC · FORGE · NEOFORGE", GOLD),
         "license": label_badge("LICENSE", "GPL-3.0", C("c9a2ff")),
         "requires-fabric-api": button_badge("REQUIRES ON FABRIC", "Fabric API", icon_spool(), C("6a3a64")),
@@ -719,8 +728,13 @@ def main():
     for key, cv in features.items():
         written.append(save(feature_icon(cv), f"features/{key}.png"))
 
+    unknown = ONLY - {os.path.relpath(p, OUT) for p in written if p and p.startswith(OUT + os.sep)} \
+        - {"improved_berries.png"}
+    if unknown:
+        sys.exit(f"Unknown images: {', '.join(sorted(unknown))}")
     for p in written:
-        print(os.path.relpath(p, REPO))
+        if p:
+            print(os.path.relpath(p, REPO))
 
 
 if __name__ == "__main__":

@@ -13,21 +13,30 @@ permissions:
   contents: read
 
 jobs:
+  versions:
+    name: Version lists
+    runs-on: ubuntu-latest
+    outputs:
+      matrix: ${{ steps.matrix.outputs.matrix }}
+    steps:
+      - uses: actions/checkout@v7
+      # The Minecraft versions come from each build's properties files (see tools/versions.py). The README, the
+      # store pages, docs/PUBLISHING.md and docs/update.json list them too, so check those are up to date.
+      - name: Check the docs list every Minecraft version
+        run: python3 tools/versions.py --check
+      - name: List the builds
+        id: matrix
+        run: echo "matrix=$(python3 tools/versions.py matrix build)" >> "$GITHUB_OUTPUT"
+
   build:
     name: Minecraft ${{ matrix.minecraft }}
+    needs: versions
     runs-on: ubuntu-latest
     strategy:
       fail-fast: false
-      matrix:
-        include:
-          # dir: the Gradle build. args: extra Gradle arguments. gradle-java: the Java version Gradle runs on.
-          - { minecraft: '1.20.1', dir: '1.20.1', args: '', gradle-java: 21 }
-          - { minecraft: '1.21.1', dir: '1.21.1', args: '', gradle-java: 21 }
-          # One build covers all of 26.x; -Pmc picks the Minecraft version. Fabric Loom needs Gradle on Java 25.
-          - { minecraft: '26.1', dir: '26.x', args: '-Pmc=26.1', gradle-java: 25 }
-          - { minecraft: '26.2', dir: '26.x', args: '-Pmc=26.2', gradle-java: 25 }
-          - { minecraft: '26.3', dir: '26.x', args: '-Pmc=26.3', gradle-java: 25 }
-          - { minecraft: '26.4.1', dir: '26.x', args: '-Pmc=26.4.1', gradle-java: 25 }
+      # One entry per Minecraft version: dir is the Gradle build, args the extra Gradle arguments (-Pmc picks the
+      # 26.x version) and gradle-java the Java version Gradle runs on.
+      matrix: ${{ fromJSON(needs.versions.outputs.matrix) }}
     defaults:
       run:
         working-directory: ${{ matrix.dir }}

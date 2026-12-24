@@ -34,6 +34,8 @@ jobs:
   check:
     name: Check the version
     runs-on: ubuntu-latest
+    outputs:
+      matrix: ${{ steps.matrix.outputs.matrix }}
     steps:
       - uses: actions/checkout@v7
       - name: Find the builds and the changelog for this version
@@ -65,6 +67,10 @@ jobs:
             echo "::error::docs/update.json doesn't list $target. Set it for the Minecraft versions this release covers"; exit 1
           fi
           echo "Publishing $target from: $(dirname $found | tr '\n' ' ')"
+      # One entry per file: the Minecraft versions and loaders come from each build's properties files.
+      - name: List the files
+        id: matrix
+        run: echo "matrix=$(python3 tools/versions.py matrix publish)" >> "$GITHUB_OUTPUT"
 
   build:
     needs: check
@@ -72,164 +78,14 @@ jobs:
 
   publish:
     name: ${{ matrix.loader-name }} ${{ matrix.minecraft }}
-    needs: build
+    needs: [check, build]
     runs-on: ubuntu-latest
     strategy:
       fail-fast: false
-      matrix:
-        # minecraft: the build (and its jar name). game-versions: what the file is listed for.
-        include:
-          # The 26.4.1 jars also run on 26.4.
-          - minecraft: '26.4.1'
-            dir: 26.x
-            loader: fabric
-            loader-name: Fabric
-            loaders: fabric
-            game-versions: |
-              26.4
-              26.4.1
-            java: 25
-            dependencies: |
-              fabric-api(required){modrinth:P7dR8mSH}{curseforge:306612}
-          - minecraft: '26.4.1'
-            dir: 26.x
-            loader: forge
-            loader-name: Forge
-            loaders: forge
-            game-versions: |
-              26.4
-              26.4.1
-            java: 25
-          - minecraft: '26.4.1'
-            dir: 26.x
-            loader: neoforge
-            loader-name: NeoForge
-            loaders: neoforge
-            game-versions: |
-              26.4
-              26.4.1
-            java: 25
-          - minecraft: '26.3'
-            dir: 26.x
-            loader: fabric
-            loader-name: Fabric
-            loaders: fabric
-            game-versions: '26.3'
-            java: 25
-            dependencies: |
-              fabric-api(required){modrinth:P7dR8mSH}{curseforge:306612}
-          - minecraft: '26.3'
-            dir: 26.x
-            loader: forge
-            loader-name: Forge
-            loaders: forge
-            game-versions: '26.3'
-            java: 25
-          - minecraft: '26.3'
-            dir: 26.x
-            loader: neoforge
-            loader-name: NeoForge
-            loaders: neoforge
-            game-versions: '26.3'
-            java: 25
-          - minecraft: '26.2'
-            dir: 26.x
-            loader: fabric
-            loader-name: Fabric
-            loaders: fabric
-            game-versions: '26.2'
-            java: 25
-            dependencies: |
-              fabric-api(required){modrinth:P7dR8mSH}{curseforge:306612}
-          - minecraft: '26.2'
-            dir: 26.x
-            loader: forge
-            loader-name: Forge
-            loaders: forge
-            game-versions: '26.2'
-            java: 25
-          - minecraft: '26.2'
-            dir: 26.x
-            loader: neoforge
-            loader-name: NeoForge
-            loaders: neoforge
-            game-versions: '26.2'
-            java: 25
-          # The 26.1 jars also run on the 26.1.1 and 26.1.2 hotfixes.
-          - minecraft: '26.1'
-            dir: 26.x
-            loader: fabric
-            loader-name: Fabric
-            loaders: fabric
-            game-versions: |
-              26.1
-              26.1.1
-              26.1.2
-            java: 25
-            dependencies: |
-              fabric-api(required){modrinth:P7dR8mSH}{curseforge:306612}
-          - minecraft: '26.1'
-            dir: 26.x
-            loader: forge
-            loader-name: Forge
-            loaders: forge
-            game-versions: |
-              26.1
-              26.1.1
-              26.1.2
-            java: 25
-          - minecraft: '26.1'
-            dir: 26.x
-            loader: neoforge
-            loader-name: NeoForge
-            loaders: neoforge
-            game-versions: |
-              26.1
-              26.1.1
-              26.1.2
-            java: 25
-          - minecraft: '1.21.1'
-            dir: 1.21.1
-            loader: fabric
-            loader-name: Fabric
-            loaders: fabric
-            game-versions: '1.21.1'
-            java: 21
-            dependencies: |
-              fabric-api(required){modrinth:P7dR8mSH}{curseforge:306612}
-          - minecraft: '1.21.1'
-            dir: 1.21.1
-            loader: forge
-            loader-name: Forge
-            loaders: forge
-            game-versions: '1.21.1'
-            java: 21
-          - minecraft: '1.21.1'
-            dir: 1.21.1
-            loader: neoforge
-            loader-name: NeoForge
-            loaders: neoforge
-            game-versions: '1.21.1'
-            java: 21
-          - minecraft: '1.20.1'
-            dir: 1.20.1
-            loader: fabric
-            loader-name: Fabric
-            loaders: fabric
-            game-versions: '1.20.1'
-            java: 17
-            dependencies: |
-              fabric-api(required){modrinth:P7dR8mSH}{curseforge:306612}
-          # NeoForge 1.20.1 loads Forge mods, so the Forge jar is listed for both loaders.
-          - minecraft: '1.20.1'
-            dir: 1.20.1
-            loader: forge
-            loader-name: Forge
-            loaders: |
-              forge
-              neoforge
-            game-versions: '1.20.1'
-            java: 17
+      # minecraft: the build (and its jar name). game-versions and loaders: what the file is listed for.
+      matrix: ${{ fromJSON(needs.check.outputs.matrix) }}
+    env:
+      DEPENDENCIES: ${{ matrix.loader == 'fabric' && 'fabric-api(required){modrinth:P7dR8mSH}{curseforge:306612}' || '' }}
     steps:
       - uses: actions/checkout@v7
 
@@ -281,7 +137,7 @@ jobs:
           TYPE: ${{ steps.meta.outputs.type }}
           LOADERS: ${{ matrix.loaders }}
           GAME_VERSIONS: ${{ matrix.game-versions }}
-          DEPS: ${{ matrix.dependencies }}
+          DEPS: ${{ env.DEPENDENCIES }}
         run: |
           ls -l "$JAR"
           echo "Version:    $VERSION ($TYPE)"
@@ -322,7 +178,7 @@ jobs:
           loaders: ${{ matrix.loaders }}
           game-versions: ${{ matrix.game-versions }}
           java: ${{ matrix.java }}
-          dependencies: ${{ matrix.dependencies }}
+          dependencies: ${{ env.DEPENDENCIES }}
           retry-attempts: 3
           retry-delay: 15000
 

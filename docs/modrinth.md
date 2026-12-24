@@ -25,7 +25,7 @@ It is a small, vanilla-friendly food mod. It adds no new blocks, no new mobs and
 | <img src="https://raw.githubusercontent.com/ISenseHostility/ImprovedBerries/master/branding/features/glass-bottle.png" alt="" width="64" style="image-rendering: pixelated"> | **Bottles come back**<br>Wines stack to 16 and hand back their glass bottle. If your inventory is full, the bottle drops at your feet. |
 | <img src="https://raw.githubusercontent.com/ISenseHostility/ImprovedBerries/master/branding/features/red-dye.png" alt="" width="64" style="image-rendering: pixelated"> | **Berry dye**<br>Turn spare sweet berries into red dye. The recipe sits with vanilla's red dye recipes. |
 | <img src="https://raw.githubusercontent.com/ISenseHostility/ImprovedBerries/master/branding/features/recipe-book.png" alt="" width="64" style="image-rendering: pixelated"> | **Recipe book support**<br>Recipes unlock in your recipe book as soon as you pick up sweet berries or glow berries. |
-| <img src="https://raw.githubusercontent.com/ISenseHostility/ImprovedBerries/master/branding/features/loaders.png" alt="" width="64" style="image-rendering: pixelated"> | **Every major loader**<br>One mod for Fabric, Forge and NeoForge on Minecraft 1.20.1, 1.21.1 and 26.1 to 26.4. |
+| <img src="https://raw.githubusercontent.com/ISenseHostility/ImprovedBerries/master/branding/features/loaders.png" alt="" width="64" style="image-rendering: pixelated"> | **Every major loader**<br>One mod for Fabric, Forge and NeoForge on Minecraft <!-- versions:summary -->1.20.1, 1.21.1 and 26.1 to 26.4<!-- /versions:summary -->. |
 
 <img src="https://raw.githubusercontent.com/ISenseHostility/ImprovedBerries/master/branding/headers/recipes.png" alt="Recipes" width="100%" style="image-rendering: pixelated">
 
@@ -56,6 +56,7 @@ Install the mod on both the client and the server.
 
 <img src="https://raw.githubusercontent.com/ISenseHostility/ImprovedBerries/master/branding/headers/compatibility.png" alt="Compatibility" width="100%" style="image-rendering: pixelated">
 
+<!-- versions:table -->
 | Minecraft | Fabric | Forge | NeoForge |
 | --- | :---: | :---: | :---: |
 | 26.4, 26.4.1 | ✅ | ✅ | ✅ |
@@ -65,7 +66,10 @@ Install the mod on both the client and the server.
 | 1.21.1 | ✅ | ✅ | ✅ |
 | 1.20.1 | ✅ | ✅ | ✅ (uses the Forge file) |
 
-On Fabric you also need Fabric API. The 26.1 files also cover 26.1.1 and 26.1.2, and the 26.4.1 files also cover 26.4. Minecraft 26.x needs Java 25, which the Minecraft launcher installs for you.
+The 26.1 files also cover 26.1.1 and 26.1.2, and the 26.4.1 files also cover 26.4.
+<!-- /versions:table -->
+
+On Fabric you also need Fabric API. Minecraft 26.x needs Java 25, which the Minecraft launcher installs for you.
 
 <img src="https://raw.githubusercontent.com/ISenseHostility/ImprovedBerries/master/branding/headers/faq.png" alt="FAQ" width="100%" style="image-rendering: pixelated">
 
