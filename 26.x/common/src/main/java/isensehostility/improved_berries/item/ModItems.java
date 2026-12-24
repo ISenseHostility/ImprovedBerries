@@ -13,7 +13,7 @@ import java.util.function.BiConsumer;
 import java.util.function.UnaryOperator;
 
 /**
- * Registers the four berry items. The registry names are the same as in earlier versions,
+ * Registers the five berry items. The registry names are the same as in earlier versions,
  * so existing worlds keep their items after updating.
  */
 public final class ModItems {
@@ -22,6 +22,7 @@ public final class ModItems {
     public static final ResourceKey<Item> GLOW_BERRY_PIE = key("glow_berry_pie");
     public static final ResourceKey<Item> SWEET_BERRY_WINE = key("sweet_berry_wine");
     public static final ResourceKey<Item> GLOW_BERRY_WINE = key("glow_berry_wine");
+    public static final ResourceKey<Item> SWEET_BERRY_JUICE = key("sweet_berry_juice");
 
     /**
      * Creates the items and hands each one to {@code registry}, which registers it with the loader's own API.
@@ -30,18 +31,19 @@ public final class ModItems {
     public static void register(BiConsumer<ResourceKey<Item>, Item> registry) {
         register(registry, SWEET_BERRY_PIE, properties -> pie(properties, ModFoods.SWEET_BERRY_PIE, ModFoods.SWEET_BERRY_PIE_CONSUMABLE));
         register(registry, GLOW_BERRY_PIE, properties -> pie(properties, ModFoods.GLOW_BERRY_PIE, ModFoods.GLOW_BERRY_PIE_CONSUMABLE));
-        register(registry, SWEET_BERRY_WINE, properties -> wine(properties, ModFoods.SWEET_BERRY_WINE, ModFoods.SWEET_BERRY_WINE_CONSUMABLE));
-        register(registry, GLOW_BERRY_WINE, properties -> wine(properties, ModFoods.GLOW_BERRY_WINE, ModFoods.GLOW_BERRY_WINE_CONSUMABLE));
+        register(registry, SWEET_BERRY_WINE, properties -> drink(properties, ModFoods.SWEET_BERRY_WINE, ModFoods.SWEET_BERRY_WINE_CONSUMABLE));
+        register(registry, GLOW_BERRY_WINE, properties -> drink(properties, ModFoods.GLOW_BERRY_WINE, ModFoods.GLOW_BERRY_WINE_CONSUMABLE));
+        register(registry, SWEET_BERRY_JUICE, properties -> drink(properties, ModFoods.SWEET_BERRY_JUICE, ModFoods.SWEET_BERRY_JUICE_CONSUMABLE));
     }
 
     /**
-     * Lists the items in the Food &amp; Drinks tab next to their vanilla counterparts: the pies after Pumpkin Pie and
-     * the wines after Honey Bottle. {@code insertAfter} receives an item already in the tab and the item to put right
-     * after it. Each item goes after the one before it, so the pies and the wines keep their order.
+     * Lists the items in the Food &amp; Drinks tab next to their vanilla counterparts: the pies after Pumpkin Pie, and
+     * the wines and the juice after Honey Bottle. {@code insertAfter} receives an item already in the tab and the item
+     * to put right after it. Each item goes after the one before it, so the pies and the drinks keep their order.
      */
     public static void addToFoodAndDrinks(BiConsumer<Item, Item> insertAfter) {
         insertAfter(insertAfter, Items.PUMPKIN_PIE, SWEET_BERRY_PIE, GLOW_BERRY_PIE);
-        insertAfter(insertAfter, Items.HONEY_BOTTLE, SWEET_BERRY_WINE, GLOW_BERRY_WINE);
+        insertAfter(insertAfter, Items.HONEY_BOTTLE, SWEET_BERRY_WINE, GLOW_BERRY_WINE, SWEET_BERRY_JUICE);
     }
 
     /**
@@ -75,9 +77,9 @@ public final class ModItems {
     /**
      * A bottled drink that hands back its glass bottle, the same way a honey bottle does: the last bottle
      * stays in your hand, extra bottles go to your inventory or drop at your feet if it's full, and nothing
-     * is given back in creative mode. Using a wine in a crafting recipe also leaves the bottle behind.
+     * is given back in creative mode. Using a drink in a crafting recipe also leaves the bottle behind.
      */
-    private static Item.Properties wine(Item.Properties properties, FoodProperties food, Consumable consumable) {
+    private static Item.Properties drink(Item.Properties properties, FoodProperties food, Consumable consumable) {
         return properties
                 .food(food, consumable)
                 .stacksTo(16)

@@ -5,36 +5,58 @@ import net.minecraft.world.effect.MobEffects;
 import net.minecraft.world.food.FoodProperties;
 
 /**
- * Food values, unchanged from Improved Berries 1.4.0 so existing players keep the same balance.
- * Durations are in ticks (20 ticks = 1 second); amplifier 0 is level I, 1 is level II.
+ * Food values. Durations are in ticks (20 ticks = 1 second); amplifier 0 is level I, 1 is level II.
  * Nausea is level I: the game ignores Nausea's level, so a higher one only adds a misleading "II" to its name.
+ * <p>
+ * The game gives hunger &times; modifier &times; 2 saturation. The pies use 0.6, the modifier of bread, baked potatoes
+ * and stews: they cost one berry, an egg and sugar, like Pumpkin Pie (8 hunger, 4.8 saturation). Up to 1.8.0 they
+ * used 1.06, the 1.4.0 value, which gave as much saturation as steak.
  */
 public final class ModFoods {
 
     public static final FoodProperties SWEET_BERRY_PIE = new FoodProperties.Builder()
             .nutrition(6)
-            .saturationMod(1.06F)
+            .saturationMod(0.6F)
             .build();
 
+    /** Night Vision lasts a minute, so most of it is spent before the effect starts flickering in its last 10 seconds. */
     public static final FoodProperties GLOW_BERRY_PIE = new FoodProperties.Builder()
             .nutrition(7)
-            .saturationMod(1.06F)
+            .saturationMod(0.6F)
             .effect(new MobEffectInstance(MobEffects.GLOWING, 600, 0), 1.0F)
+            .effect(new MobEffectInstance(MobEffects.NIGHT_VISION, 1200, 0), 1.0F)
             .build();
 
+    /**
+     * Drinkable when full, so it can be had right before a fight. Absorption I for a minute: half the extra hearts of
+     * the old Absorption II, for twice as long, and still less than a golden apple (Absorption I for 2 minutes).
+     */
     public static final FoodProperties SWEET_BERRY_WINE = new FoodProperties.Builder()
             .nutrition(3)
             .saturationMod(0.33F)
+            .alwaysEat()
             .effect(new MobEffectInstance(MobEffects.CONFUSION, 200, 0), 1.0F)
-            .effect(new MobEffectInstance(MobEffects.ABSORPTION, 600, 1), 1.0F)
+            .effect(new MobEffectInstance(MobEffects.ABSORPTION, 1200, 0), 1.0F)
             .build();
 
+    /** Drinkable when full. Night Vision lasts longer than the pie's. */
     public static final FoodProperties GLOW_BERRY_WINE = new FoodProperties.Builder()
             .nutrition(3)
             .saturationMod(0.33F)
             .alwaysEat()
             .effect(new MobEffectInstance(MobEffects.CONFUSION, 200, 0), 1.0F)
             .effect(new MobEffectInstance(MobEffects.GLOWING, 800, 0), 1.0F)
+            .effect(new MobEffectInstance(MobEffects.NIGHT_VISION, 1800, 0), 1.0F)
+            .build();
+
+    /**
+     * Alcohol-free: no nausea. Better than eating its two berries (4 hunger, 0.8 saturation), plus a short
+     * Regeneration that heals about one heart. Only when hungry, so it can't be drunk for healing again and again.
+     */
+    public static final FoodProperties SWEET_BERRY_JUICE = new FoodProperties.Builder()
+            .nutrition(4)
+            .saturationMod(0.3F)
+            .effect(new MobEffectInstance(MobEffects.REGENERATION, 100, 0), 1.0F)
             .build();
 
     private ModFoods() {

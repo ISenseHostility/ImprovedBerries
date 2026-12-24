@@ -20,8 +20,8 @@
 <img src="branding/headers/about.png" alt="About" width="100%">
 
 Berry bushes deserve better than a snack. **Improved Berries** lets you bake sweet berries and glow berries into
-filling pies, and brew them into wines with a kick. Everything is crafted from things you already have early on:
-berries, eggs, sugar and glass bottles.
+filling pies, brew them into wines with a kick, or press them into juice. Everything is crafted from things you
+already have early on: berries, eggs, sugar and glass bottles.
 
 It is a small, vanilla-friendly food mod. It adds no new blocks, no new mobs and no world generation, and it is
 safe to add to an existing world.
@@ -35,19 +35,23 @@ safe to add to an existing world.
   </tr>
   <tr>
     <td align="center"><img src="branding/features/glow-berry-pie.png" alt="" width="64"></td>
-    <td><b>Glow Berry Pie</b><br>Even more filling, and it makes you glow for a while afterwards.</td>
+    <td><b>Glow Berry Pie</b><br>Even more filling. It makes you glow for a while, and lets you see in the dark for a minute.</td>
   </tr>
   <tr>
     <td align="center"><img src="branding/features/sweet-berry-wine.png" alt="" width="64"></td>
-    <td><b>Sweet Berry Wine</b><br>Grants Absorption II, at the price of a dizzy spell.</td>
+    <td><b>Sweet Berry Wine</b><br>Two extra hearts for a minute, at the price of a dizzy spell. You can drink it even when you're full, right before a fight.</td>
   </tr>
   <tr>
     <td align="center"><img src="branding/features/glow-berry-wine.png" alt="" width="64"></td>
-    <td><b>Glow Berry Wine</b><br>Lights you up for 40 seconds, and you can drink it even when you're full.</td>
+    <td><b>Glow Berry Wine</b><br>Lights you up for 40 seconds and lets you see in the dark for a minute and a half. You can drink it even when you're full.</td>
+  </tr>
+  <tr>
+    <td align="center"><img src="branding/features/sweet-berry-juice.png" alt="" width="64"></td>
+    <td><b>Sweet Berry Juice</b><br>No alcohol, so no dizzy spell: a refreshing drink that also heals a little.</td>
   </tr>
   <tr>
     <td align="center"><img src="branding/features/glass-bottle.png" alt="" width="64"></td>
-    <td><b>Bottles come back</b><br>Wines stack to 16 and hand back their glass bottle. If your inventory is full, the bottle drops at your feet.</td>
+    <td><b>Bottles come back</b><br>The wines and the juice stack to 16 and hand back their glass bottle. If your inventory is full, the bottle drops at your feet.</td>
   </tr>
   <tr>
     <td align="center"><img src="branding/features/tooltip.png" alt="" width="64"></td>
@@ -85,21 +89,22 @@ All recipes are shapeless, so the ingredients can go anywhere in the crafting gr
 brown and blue eggs.
 
 <p align="center">
-  <img src="branding/recipes.png" alt="Sweet Berry Pie: sweet berries, egg, sugar. Glow Berry Pie: glow berries, egg, sugar. Sweet Berry Wine: glass bottle, sugar, sweet berries. Glow Berry Wine: glass bottle, sugar, two glow berries. Red Dye: sweet berries." width="544">
+  <img src="branding/recipes.png" alt="Sweet Berry Pie: sweet berries, egg, sugar. Glow Berry Pie: glow berries, egg, sugar. Sweet Berry Wine: glass bottle, sugar, sweet berries. Glow Berry Wine: glass bottle, sugar, two glow berries. Sweet Berry Juice: glass bottle, two sweet berries. Red Dye: sweet berries." width="544">
 </p>
 
 <img src="branding/headers/food-and-effects.png" alt="Food and Effects" width="100%">
 
 | Item | Hunger | Saturation | Effects | Stacks to |
 | --- | :---: | :---: | --- | :---: |
-| Sweet Berry Pie | 6 (3 shanks) | 12.7 | None | 64 |
-| Glow Berry Pie | 7 (3.5 shanks) | 14.8 | Glowing (0:30) | 64 |
-| Sweet Berry Wine | 3 (1.5 shanks) | 2.0 | Nausea (0:10), Absorption II (0:30) | 16 |
-| Glow Berry Wine | 3 (1.5 shanks) | 2.0 | Nausea (0:10), Glowing (0:40). Drinkable when full. | 16 |
+| Sweet Berry Pie | 6 (3 shanks) | 7.2 | None | 64 |
+| Glow Berry Pie | 7 (3.5 shanks) | 8.4 | Glowing (0:30), Night Vision (1:00) | 64 |
+| Sweet Berry Wine | 3 (1.5 shanks) | 2.0 | Nausea (0:10), Absorption (1:00). Drinkable when full. | 16 |
+| Glow Berry Wine | 3 (1.5 shanks) | 2.0 | Nausea (0:10), Glowing (0:40), Night Vision (1:30). Drinkable when full. | 16 |
+| Sweet Berry Juice | 4 (2 shanks) | 2.4 | Regeneration (0:05) | 16 |
 
-You'll find all four items in the **Food & Drinks** creative tab: the pies next to the Pumpkin Pie, and the wines
-next to the Honey Bottle. On 1.21.1 and 26.x they're also tagged
-`c:foods/pie`, `c:drinks` and `c:drink_containing/bottle`, so other mods can recognise them.
+You'll find all five items in the **Food & Drinks** creative tab: the pies next to the Pumpkin Pie, and the drinks
+next to the Honey Bottle. On 1.21.1 and 26.x they're also tagged `c:foods/pie`, `c:drinks`, `c:drinks/juice` and
+`c:drink_containing/bottle`, so other mods can recognise them.
 
 <img src="branding/headers/installation.png" alt="Installation" width="100%">
 
@@ -144,6 +149,14 @@ chests carry over when the world is upgraded.
 </details>
 
 <details>
+<summary><b>Why are the pies less filling since 1.9.0?</b></summary>
+
+They gave as much saturation as steak for one berry, an egg and sugar. They now sit with bread and baked potatoes.
+Hunger is unchanged, and the Sweet Berry Wine traded Absorption II for being drinkable when full. If you prefer the
+old values, version 1.8.0 stays available.
+</details>
+
+<details>
 <summary><b>Do I still need Balm?</b></summary>
 
 No. Versions before 1.7.0 needed the [Balm](https://modrinth.com/mod/balm) library, but 1.7.0 and later work
@@ -169,11 +182,12 @@ Please include your Minecraft version, your loader and its version, and the `lat
 
 <img src="branding/headers/changelog.png" alt="Changelog" width="100%">
 
-See [CHANGELOG.md](CHANGELOG.md) for all changes. Version 1.8.0 shows the effects in the tooltip, makes the pies
-compostable, and adds the Wine Tasting advancement and LambDynamicLights support. Version 1.7.0 no longer needs Balm,
-adds Forge on 26.1 and 26.2, and moves the items next to their vanilla counterparts in the creative menu. Version
-1.6.2 adds Minecraft 26.4.1. Version 1.6.1 is a small fix release for every Minecraft version. Version 1.6.0 adds
-Minecraft 26.1 to 26.4. Version 1.5.0 was a full rewrite with several bug fixes.
+See [CHANGELOG.md](CHANGELOG.md) for all changes. Version 1.9.0 rebalances the pies and the Sweet Berry Wine, gives
+the glow berry items Night Vision, and adds Sweet Berry Juice. Version 1.8.0 shows the effects in the tooltip, makes
+the pies compostable, and adds the Wine Tasting advancement and LambDynamicLights support. Version 1.7.0 no longer
+needs Balm, adds Forge on 26.1 and 26.2, and moves the items next to their vanilla counterparts in the creative menu.
+Version 1.6.2 adds Minecraft 26.4.1. Version 1.6.1 is a small fix release for every Minecraft version. Version 1.6.0
+adds Minecraft 26.1 to 26.4. Version 1.5.0 was a full rewrite with several bug fixes.
 
 ## Building from source
 

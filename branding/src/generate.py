@@ -652,6 +652,7 @@ RECIPES = [
     ("Glow Berry Pie", ["glow_berries", "egg", "sugar"], "glow_berry_pie"),
     ("Sweet Berry Wine", ["glass_bottle", "sugar", "sweet_berries"], "sweet_berry_wine"),
     ("Glow Berry Wine", ["glass_bottle", "sugar", "glow_berries", "glow_berries"], "glow_berry_wine"),
+    ("Sweet Berry Juice", ["glass_bottle", "sweet_berries", "sweet_berries"], "sweet_berry_juice"),
     ("Red Dye", ["sweet_berries"], "red_dye"),
 ]
 
@@ -792,6 +793,7 @@ def main():
         "glow-berry-pie": as_canvas(tex("glow_berry_pie")),
         "sweet-berry-wine": as_canvas(tex("sweet_berry_wine")),
         "glow-berry-wine": as_canvas(tex("glow_berry_wine")),
+        "sweet-berry-juice": as_canvas(tex("sweet_berry_juice")),
         "red-dye": S.icon_red_dye(),
         "glass-bottle": S.icon_bottle(),
         "tooltip": icon_tooltip(),

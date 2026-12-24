@@ -3,6 +3,25 @@
 All notable changes to Improved Berries are listed here. The publish workflow copies the section that matches
 `mod_version` into the release notes on Modrinth and CurseForge, so keep the `## [x.y.z]` headings intact.
 
+## [1.9.0] - 2026-12-24
+
+A balance update, and a berry drink without the dizzy spell.
+
+### Added
+- **Sweet Berry Juice**: a glass bottle and two sweet berries. It fills 4 hunger, heals about one heart with a short
+  Regeneration, and has no Nausea. It stacks to 16 and gives the bottle back, like the wines.
+- The Glow Berry Pie now also gives Night Vision for 1 minute, and the Glow Berry Wine for 1 minute 30 seconds.
+
+### Changed
+- The pies are less filling: Sweet Berry Pie now gives 7.2 saturation instead of 12.7, and Glow Berry Pie 8.4
+  instead of 14.8. They used to match steak for one berry, an egg and sugar; now they sit with bread and baked
+  potatoes. Hunger is unchanged.
+- Sweet Berry Wine now gives Absorption I for 1 minute instead of Absorption II for 30 seconds, and you can drink it
+  when you're full, so it works right before a fight.
+
+### Notes
+- Every Minecraft version gets 1.9.0.
+
 ## [1.8.0] - 2026-12-24
 
 Small touches that make the pies and wines easier to understand and use.
