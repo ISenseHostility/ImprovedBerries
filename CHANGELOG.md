@@ -3,7 +3,7 @@
 All notable changes to Improved Berries are listed here. The publish workflow copies the section that matches
 `mod_version` into the release notes on Modrinth and CurseForge, so keep the `## [x.y.z]` headings intact.
 
-## [1.9.0] - 2026-12-24
+## [1.9.0] - 2026-12-25
 
 A balance update, and a berry drink without the dizzy spell.
 
