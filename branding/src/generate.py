@@ -806,7 +806,7 @@ def main():
     written = []
     written.append(save(banner(), "banner.png"))
     ic = icon()
-    written.append(save(ic, "icon.png", 16))  # 512x512 for Modrinth / CurseForge
+    written.append(save(ic, "icon.png", 16))  # 512x512 for CurseForge
     # 128x128 in-game logo (Mod Menu / Forge mod list)
     written.append(save(ic, "improved_berries.png", 4, path=os.path.join(SHARED, "improved_berries.png")))
     written.append(save(footer(), "footer.png"))
@@ -830,10 +830,9 @@ def main():
         # The Minecraft versions come from the Gradle builds, like every other version list (see tools/versions.py).
         "minecraft": label_badge("MINECRAFT", versions.badge_label(versions.targets()), C("7fd35a")),
         "loaders": label_badge("LOADERS", "FABRIC · FORGE · NEOFORGE", GOLD),
-        "license": label_badge("LICENSE", "GPL-3.0", C("c9a2ff")),
+        "license": label_badge("LICENSE", "MIT", C("c9a2ff")),
         "requires-fabric-api": button_badge("REQUIRES ON FABRIC", "Fabric API", icon_spool(), C("6a3a64")),
         "source-github": button_badge("SOURCE CODE", "GitHub", icon_code(), C("3d4a7a")),
-        "download-modrinth": button_badge("DOWNLOAD ON", "Modrinth", icon_download(), C("2f5a2e")),
         "download-curseforge": button_badge("DOWNLOAD ON", "CurseForge", icon_download(), C("7a3a1e")),
         "runs-on-fabric": button_badge("RUNS ON", "Fabric", icon_check(C("d8c9a0"), C("f2e8cc"), C("a8976c")), PANEL_LIGHT),
         "runs-on-forge": button_badge("RUNS ON", "Forge", icon_check(C("8794aa"), C("b6c0d2"), C("5a667c")), PANEL_LIGHT),

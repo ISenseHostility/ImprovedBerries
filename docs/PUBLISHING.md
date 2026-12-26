@@ -37,14 +37,10 @@ The workflows are:
 
 - **`build.yml`** builds every Minecraft version on every push and pull request, and keeps the jars as run artifacts.
   It also fails if a list of Minecraft versions in the docs is out of date (see below).
-- **`publish.yml`** builds everything, then uploads the jars of one mod version to Modrinth and CurseForge. It runs
-  when you publish a GitHub release, or when you start it by hand from the Actions tab.
-- **`sync-modrinth-description.yml`** copies `docs/modrinth.md` to the Modrinth project page when that file
-  changes on `master`.
+- **`publish.yml`** builds everything, then uploads the jars of one mod version to CurseForge. It runs when you
+  publish a GitHub release, or when you start it by hand from the Actions tab.
 
 ## One-time setup
-
-### CurseForge
 
 1. Create an API token on CurseForge under *Account settings → API Tokens*
    (<https://legacy.curseforge.com/account/api-tokens>).
@@ -53,22 +49,9 @@ The workflows are:
 3. The CurseForge project ID (`521877`) is already built into the workflow. To publish to a different project, add a
    **variable** named `CURSEFORGE_PROJECT_ID`.
 4. CurseForge has no API for project descriptions. To update the page, open the project's description editor,
-   switch it to HTML/source mode and paste the contents of [`curseforge.html`](curseforge.html).
-
-### Modrinth
-
-1. Create the project on Modrinth, for example with the slug `improved-berries`. Use
-   [`branding/icon.png`](../branding/icon.png) as its icon and set the license to match `LICENSE`. A project can
-   receive versions while it is still a draft. Submit it for review once the first versions are up.
-2. Create a personal access token at <https://modrinth.com/settings/pats> with the **Read projects**, **Write
-   projects**, **Read versions**, **Create versions** and **Write versions** scopes. Add it as a **secret** named
-   `MODRINTH_TOKEN`. Uploads need **Write versions** too: each new file takes the "featured" mark from the older
-   file for the same loader and Minecraft version, which edits that older version.
-3. Copy the project ID (the 8-character ID on the project's settings page) into a **variable** named
-   `MODRINTH_PROJECT_ID`. Modrinth uploads and the description sync stay off until this variable is set.
-4. Run *Actions → Sync Modrinth description → Run workflow* once to fill in the page.
-
-The store pages load their images from the `master` branch, so merge any artwork changes before syncing.
+   switch it to HTML/source mode and paste the contents of [`curseforge.html`](curseforge.html). The page loads
+   its images from the `master` branch, so merge any artwork changes first.
+5. The project's license on CurseForge should match [`LICENSE`](../LICENSE): MIT.
 
 ## Adding a Minecraft version
 
@@ -81,7 +64,7 @@ jar. The build and publish workflows read them directly, so their jobs need no e
   `src/<variant>/resources` in each 26.x project). Keep it unless the new version changes one of those APIs again.
 - **A hotfix the existing jar already runs on:** add it to that file's `game_versions`.
 
-Then run `python3 tools/versions.py`. It updates the version lists in the README, the store pages, this file and
+Then run `python3 tools/versions.py`. It updates the version lists in the README, the CurseForge page, this file and
 [`update.json`](update.json), and redraws the Minecraft badge if the version range changed (that part needs
 [Pillow](https://pypi.org/project/pillow/)). Commit the result: the **Build** workflow fails while any of them is out
 of date.
@@ -90,7 +73,7 @@ of date.
 
 1. Bump `mod_version` in the `gradle.properties` of each build you want to release: `1.20.1/`, `1.21.1/` and `26.x/`.
 2. Add a `## [x.y.z] - date` section at the top of [`CHANGELOG.md`](../CHANGELOG.md), or rename the
-   `## [Unreleased]` section if there is one. That section becomes the release notes on both sites.
+   `## [Unreleased]` section if there is one. That section becomes the release notes on CurseForge.
 3. In [`update.json`](update.json), set the new version for every Minecraft version the release covers: the
    `<minecraft>-latest` entry always, and the `<minecraft>-recommended` entry too unless the release is a beta.
 4. Commit and push to `master`, then wait for the **Build** workflow to pass.
@@ -117,11 +100,10 @@ warning about it.
 release channel (release, beta or alpha). Use **dry run** to build everything and print what would be uploaded,
 without uploading anything. A manual run publishes whatever is on the branch you pick, so run it from `master`.
 
-**Platforms** picks where the files go: both sites (the default), or only Modrinth or only CurseForge. Use one site
-to finish a release that failed halfway, for example when one site rejected its token after the other had already
-taken the files. Uploading the same version to a site twice would list every file twice.
+Uploading the same version twice would list every file twice on CurseForge, so don't re-run a publish that already
+uploaded its files.
 
 ### Version numbers
 
-Each file is uploaded as `<version>+<minecraft>-<loader>`, for example `1.5.0+1.21.1-fabric`. Both sites need a
-unique version number for every file, and this format keeps them apart.
+Each file is uploaded as `<version>+<minecraft>-<loader>`, for example `1.5.0+1.21.1-fabric`. This keeps the
+files of one release apart on CurseForge.

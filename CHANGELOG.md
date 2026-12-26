@@ -1,7 +1,14 @@
 # Changelog
 
 All notable changes to Improved Berries are listed here. The publish workflow copies the section that matches
-`mod_version` into the release notes on Modrinth and CurseForge, so keep the `## [x.y.z]` headings intact.
+`mod_version` into the release notes on CurseForge, so keep the `## [x.y.z]` headings intact.
+
+## [Unreleased]
+
+### Changed
+- Improved Berries is now released under the MIT License. The license file in each jar and the license in the mod
+  metadata say MIT.
+- New versions are published on CurseForge. On Fabric, the Mod Menu page links to the CurseForge page.
 
 ## [1.10.0] - 2026-12-26
 
@@ -50,7 +57,7 @@ Small touches that make the pies and wines easier to understand and use.
   as a surprise. The lines use the game's own effect names, so they show up in your language.
 - The pies can go in a composter, and like Pumpkin Pie each one always adds a layer.
 - A new advancement in the Husbandry tab, **Wine Tasting**: drink a Sweet Berry Wine and a Glow Berry Wine.
-- With [LambDynamicLights](https://modrinth.com/mod/lambdynamiclights), the Glow Berry Pie and the Glow Berry Wine
+- With [LambDynamicLights](https://www.curseforge.com/minecraft/mc-mods/lambdynamiclights), the Glow Berry Pie and the Glow Berry Wine
   now light up the area around you when you hold them, like Glow Berries do.
 
 ### Notes
@@ -62,8 +69,8 @@ Small touches that make the pies and wines easier to understand and use.
 Improved Berries no longer needs Balm, and Forge now works on every supported Minecraft version.
 
 ### Changed
-- The mod no longer needs [Balm](https://modrinth.com/mod/balm). You can remove Balm from your `mods` folder if no
-  other mod needs it. On Fabric you still need [Fabric API](https://modrinth.com/mod/fabric-api).
+- The mod no longer needs [Balm](https://www.curseforge.com/minecraft/mc-mods/balm). You can remove Balm from your `mods` folder if no
+  other mod needs it. On Fabric you still need [Fabric API](https://www.curseforge.com/minecraft/mc-mods/fabric-api).
 - In the Food & Drinks creative tab, the pies now come right after the Pumpkin Pie and the wines right after the
   Honey Bottle, instead of at the end of the tab.
 
@@ -71,7 +78,7 @@ Improved Berries no longer needs Balm, and Forge now works on every supported Mi
 - Forge support on Minecraft **26.1** and **26.2**. Balm didn't run on Forge for those versions. The Forge 26.1 file
   also runs on 26.1.1 and 26.1.2.
 - On Forge and NeoForge, the mod list now tells you when a newer version of Improved Berries is out.
-- On Fabric with [Mod Menu](https://modrinth.com/mod/modmenu), the mod's page links to CurseForge and Modrinth.
+- On Fabric with [Mod Menu](https://www.curseforge.com/minecraft/mc-mods/modmenu), the mod's page links to its download pages.
 
 ### Notes
 - Item IDs are unchanged, so existing worlds keep their pies and wines.
@@ -83,8 +90,8 @@ Improved Berries now supports Minecraft 26.4.1.
 
 ### Added
 - Support for Minecraft **26.4.1** on **Fabric**, **Forge** and **NeoForge**. The same file runs on 26.4 and 26.4.1,
-  so it replaces the 26.4 file. You need [Balm](https://modrinth.com/mod/balm) 26.4 or later, and
-  [Fabric API](https://modrinth.com/mod/fabric-api) on Fabric.
+  so it replaces the 26.4 file. You need [Balm](https://www.curseforge.com/minecraft/mc-mods/balm) 26.4 or later, and
+  [Fabric API](https://www.curseforge.com/minecraft/mc-mods/fabric-api) on Fabric.
 
 ### Notes
 - Nothing changes in game. The 26.1, 26.2 and 26.3 files are the same as in 1.6.1: they only get the new version
@@ -110,8 +117,8 @@ Improved Berries comes to Minecraft 26.1, 26.2, 26.3 and 26.4.
 
 ### Added
 - Support for Minecraft **26.1** (the same file runs on 26.1.1 and 26.1.2), **26.2**, **26.3** and **26.4** on
-  **Fabric**, **Forge** and **NeoForge**. You need [Balm](https://modrinth.com/mod/balm) for your Minecraft version,
-  and [Fabric API](https://modrinth.com/mod/fabric-api) on Fabric.
+  **Fabric**, **Forge** and **NeoForge**. You need [Balm](https://www.curseforge.com/minecraft/mc-mods/balm) for your Minecraft version,
+  and [Fabric API](https://www.curseforge.com/minecraft/mc-mods/fabric-api) on Fabric.
 - On 26.x, the pies also take brown and blue eggs, like vanilla's pumpkin pie and cake.
 
 ### Notes
@@ -125,8 +132,8 @@ A full rewrite for Minecraft 1.20.1 and 1.21.1, now on every major loader.
 
 ### Added
 - Support for Minecraft **1.20.1** and **1.21.1** on **Fabric**, **Forge** and **NeoForge**. On NeoForge 1.20.1,
-  use the Forge file. The mod now needs [Balm](https://modrinth.com/mod/balm), and
-  [Fabric API](https://modrinth.com/mod/fabric-api) on Fabric.
+  use the Forge file. The mod now needs [Balm](https://www.curseforge.com/minecraft/mc-mods/balm), and
+  [Fabric API](https://www.curseforge.com/minecraft/mc-mods/fabric-api) on Fabric.
 - Recipes unlock in the recipe book as soon as you pick up sweet berries or glow berries.
 - The items now appear in the vanilla Food & Drinks creative tab.
 - On 1.21.1, the pies are tagged `c:foods/pie`, and the wines are tagged `c:drinks` and `c:drink_containing/bottle`.
@@ -142,7 +149,7 @@ A full rewrite for Minecraft 1.20.1 and 1.21.1, now on every major loader.
 - The mod logo was missing from the mod list.
 - The issue tracker link pointed at an old repository, and the website link used the wrong CurseForge address.
 - The mod description now mentions the glow berry items.
-- The license in the mod metadata now matches the repository license (GPL-3.0-or-later).
+- The license in the mod metadata now matches the repository license.
 - The jar's version info and resource pack format were wrong.
 - The sweet berry to red dye recipe now appears with vanilla's other red dye recipes in the recipe book.
 

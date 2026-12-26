@@ -7,7 +7,7 @@ Each build lists its own versions, next to the rest of its settings:
 
 game_versions is every Minecraft version a jar is listed for, and loaders is the loader projects the build makes.
 From those, this script makes the GitHub Actions build and publish matrices, and writes the version lists in the
-README, the store pages, docs/PUBLISHING.md and docs/update.json. Adding a Minecraft version means adding or editing
+README, the CurseForge page, docs/PUBLISHING.md and docs/update.json. Adding a Minecraft version means adding or editing
 those properties and running this script.
 
   python3 tools/versions.py                         update the docs and the Minecraft badge
@@ -74,7 +74,7 @@ class Target:
             sys.exit(f'{where}: unknown loaders {unknown}; use {", ".join(LOADERS)}')
 
     def listed_loaders(self, loader):
-        """The loaders a jar is listed for on Modrinth and CurseForge."""
+        """The loaders a jar is listed for on CurseForge."""
         if loader == 'forge' and self.neoforge_uses_forge_jar:
             return ['forge', 'neoforge']
         return [loader]
@@ -230,7 +230,6 @@ def updated_docs(all_targets):
     }
     pages = {
         'README.md': store,
-        'docs/modrinth.md': store,
         'docs/curseforge.html': {
             'summary': (text, False),
             'table': (html_table(all_targets) + (f'\n\n<p>{covers}</p>' if covers else ''), True),

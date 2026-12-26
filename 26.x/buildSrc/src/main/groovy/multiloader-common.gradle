@@ -43,7 +43,6 @@ def expandProps = [
         'mod_sources'             : mod_sources,
         'mod_issues'              : mod_issues,
         'mod_curseforge'          : mod_curseforge,
-        'mod_modrinth'            : mod_modrinth,
         'mod_update_json'         : mod_update_json,
         'java_version'            : java_version,
         'minecraft_version'       : minecraft_version,

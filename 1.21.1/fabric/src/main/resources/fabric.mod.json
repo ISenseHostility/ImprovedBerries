@@ -29,8 +29,7 @@
   "custom": {
     "modmenu": {
       "links": {
-        "modmenu.curseforge": "${mod_curseforge}",
-        "modmenu.modrinth": "${mod_modrinth}"
+        "modmenu.curseforge": "${mod_curseforge}"
       }
     }
   }

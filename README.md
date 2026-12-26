@@ -5,16 +5,15 @@
 <p align="center">
   <img src="branding/badges/minecraft.png" alt="Minecraft 1.20.1, 1.21.1 and 26.1 to 26.4" height="26">
   <img src="branding/badges/loaders.png" alt="Loaders: Fabric, Forge, NeoForge" height="26">
-  <a href="LICENSE"><img src="branding/badges/license.png" alt="License: GPL-3.0" height="26"></a>
+  <a href="LICENSE"><img src="branding/badges/license.png" alt="License: MIT" height="26"></a>
 </p>
 
 <p align="center">
-  <a href="https://modrinth.com/mod/improved-berries"><img src="branding/badges/download-modrinth.png" alt="Download on Modrinth" height="56"></a>
   <a href="https://www.curseforge.com/minecraft/mc-mods/improved-berries"><img src="branding/badges/download-curseforge.png" alt="Download on CurseForge" height="56"></a>
 </p>
 
 <p align="center">
-  <a href="https://modrinth.com/mod/fabric-api"><img src="branding/badges/requires-fabric-api.png" alt="Requires Fabric API on Fabric" height="56"></a>
+  <a href="https://www.curseforge.com/minecraft/mc-mods/fabric-api"><img src="branding/badges/requires-fabric-api.png" alt="Requires Fabric API on Fabric" height="56"></a>
 </p>
 
 <img src="branding/headers/about.png" alt="About" width="100%">
@@ -75,7 +74,7 @@ safe to add to an existing world.
   </tr>
   <tr>
     <td align="center"><img src="branding/features/dynamic-lights.png" alt="" width="64"></td>
-    <td><b>Glows in your hand</b><br>With <a href="https://modrinth.com/mod/lambdynamiclights">LambDynamicLights</a>, holding a Glow Berry Pie or Glow Berry Wine lights up the area around you.</td>
+    <td><b>Glows in your hand</b><br>With <a href="https://www.curseforge.com/minecraft/mc-mods/lambdynamiclights">LambDynamicLights</a>, holding a Glow Berry Pie or Glow Berry Wine lights up the area around you.</td>
   </tr>
   <tr>
     <td align="center"><img src="branding/features/red-dye.png" alt="" width="64"></td>
@@ -123,7 +122,7 @@ next to the Honey Bottle. On 1.21.1 and 26.x they're also tagged `c:foods/pie`, 
 
 1. Install the mod loader you want: [Fabric](https://fabricmc.net/use/installer/),
    [Forge](https://files.minecraftforge.net/) or [NeoForge](https://neoforged.net/).
-2. **Fabric only:** also download [Fabric API](https://modrinth.com/mod/fabric-api).
+2. **Fabric only:** also download [Fabric API](https://www.curseforge.com/minecraft/mc-mods/fabric-api).
 3. Put Improved Berries (and Fabric API) in your `mods` folder.
 
 Install the mod on both the client and the server.
@@ -179,7 +178,7 @@ that were already opened keep what they had.
 <details>
 <summary><b>Do I still need Balm?</b></summary>
 
-No. Versions before 1.7.0 needed the [Balm](https://modrinth.com/mod/balm) library, but 1.7.0 and later work
+No. Versions before 1.7.0 needed the [Balm](https://www.curseforge.com/minecraft/mc-mods/balm) library, but 1.7.0 and later work
 without it. You can remove Balm from your `mods` folder if no other mod needs it.
 </details>
 
@@ -218,10 +217,10 @@ The repository has three Gradle builds. Each has a shared `common` project and o
 1.20.1/      common, fabric, forge          (the Forge jar also runs on NeoForge 1.20.1)
 1.21.1/      common, fabric, forge, neoforge
 26.x/        common, fabric, forge, neoforge, for every Minecraft 26.x version
-shared/      Textures, item models, the language file and the mod icon, used by all three builds
+shared/      Textures, item models, the language files and the mod icon, used by all three builds
 tools/       versions.py, which writes the Minecraft version lists in the docs (see below)
 branding/    Pixel-art banner, icon, headers and badges, plus the script that draws them
-docs/        Store page sources (CurseForge HTML, Modrinth Markdown) and the publishing guide
+docs/        The CurseForge page source (HTML), the update check file and the publishing guide
 ```
 
 You need JDK 21 to run Gradle. Gradle downloads any other JDKs it needs on its own: Java 17 for 1.20.1, and Java 25
@@ -250,11 +249,11 @@ run `python3 tools/versions.py`, which updates the version lists in this README 
 
 To redraw the artwork, install [Pillow](https://pypi.org/project/pillow/) and run `python3 branding/src/generate.py`.
 
-Releases are published to Modrinth and CurseForge by GitHub Actions. See [docs/PUBLISHING.md](docs/PUBLISHING.md).
+Releases are published to CurseForge by GitHub Actions. See [docs/PUBLISHING.md](docs/PUBLISHING.md).
 
 ## License
 
-Improved Berries is free software, released under the [GNU General Public License v3.0](LICENSE) or later.
+Improved Berries is released under the [MIT License](LICENSE).
 
 <p align="center">
   <img src="branding/footer.png" alt="Happy baking!" width="100%">
