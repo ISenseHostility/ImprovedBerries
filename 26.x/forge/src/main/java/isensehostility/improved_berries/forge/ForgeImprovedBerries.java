@@ -2,10 +2,12 @@ package isensehostility.improved_berries.forge;
 
 import isensehostility.improved_berries.ImprovedBerries;
 import isensehostility.improved_berries.item.ModItems;
+import isensehostility.improved_berries.loot.ModLoot;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.world.item.CreativeModeTab;
 import net.minecraft.world.item.ItemStack;
 import net.minecraftforge.event.BuildCreativeModeTabContentsEvent;
+import net.minecraftforge.event.LootTableLoadEvent;
 import net.minecraftforge.fml.common.Mod;
 import net.minecraftforge.fml.event.lifecycle.FMLCommonSetupEvent;
 import net.minecraftforge.fml.javafmlmod.FMLJavaModLoadingContext;
@@ -27,5 +29,8 @@ public class ForgeImprovedBerries {
                         new ItemStack(anchor), new ItemStack(item), CreativeModeTab.TabVisibility.PARENT_AND_SEARCH_TABS));
             }
         });
+        // The parameter type picks the plain listener: this bus also takes ones that return true to cancel the event.
+        LootTableLoadEvent.BUS.addListener((LootTableLoadEvent event) ->
+                ModLoot.addPools(event.getName(), pool -> event.getTable().addPool(pool.build())));
     }
 }

@@ -17,6 +17,25 @@ sourceSets.each {
     it.java.destinationDirectory = dir
 }
 
+// With that shared folder, a compile restored from the build cache leaves every second jar without classes when
+// several Minecraft versions are built in a row in one checkout, so this compile always runs.
+tasks.named('compileJava') {
+    outputs.cacheIf { false }
+}
+
+// A jar without the mod class loads as an empty mod, so the build fails instead.
+tasks.named('jar') {
+    doLast {
+        def file = archiveFile.get().asFile
+        def hasClasses = new java.util.zip.ZipFile(file).withCloseable { zip ->
+            zip.stream().anyMatch { it.name.endsWith('.class') }
+        }
+        if (!hasClasses) {
+            throw new GradleException("${file.name} has no classes")
+        }
+    }
+}
+
 // Minecraft 26.x isn't obfuscated, so there are no mappings to pick and the plain jar is the release jar.
 minecraft {
     runs {

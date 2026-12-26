@@ -13,13 +13,14 @@ import java.util.function.BiConsumer;
 import java.util.function.UnaryOperator;
 
 /**
- * Registers the five berry items. The registry names are the same as in earlier versions,
+ * Registers the six berry items. The registry names are the same as in earlier versions,
  * so existing worlds keep their items after updating.
  */
 public final class ModItems {
 
     public static final ResourceKey<Item> SWEET_BERRY_PIE = key("sweet_berry_pie");
     public static final ResourceKey<Item> GLOW_BERRY_PIE = key("glow_berry_pie");
+    public static final ResourceKey<Item> MIXED_BERRY_PIE = key("mixed_berry_pie");
     public static final ResourceKey<Item> SWEET_BERRY_WINE = key("sweet_berry_wine");
     public static final ResourceKey<Item> GLOW_BERRY_WINE = key("glow_berry_wine");
     public static final ResourceKey<Item> SWEET_BERRY_JUICE = key("sweet_berry_juice");
@@ -31,6 +32,7 @@ public final class ModItems {
     public static void register(BiConsumer<ResourceKey<Item>, Item> registry) {
         register(registry, SWEET_BERRY_PIE, properties -> pie(properties, ModFoods.SWEET_BERRY_PIE, ModFoods.SWEET_BERRY_PIE_CONSUMABLE));
         register(registry, GLOW_BERRY_PIE, properties -> pie(properties, ModFoods.GLOW_BERRY_PIE, ModFoods.GLOW_BERRY_PIE_CONSUMABLE));
+        register(registry, MIXED_BERRY_PIE, properties -> pie(properties, ModFoods.MIXED_BERRY_PIE, ModFoods.MIXED_BERRY_PIE_CONSUMABLE));
         register(registry, SWEET_BERRY_WINE, properties -> drink(properties, ModFoods.SWEET_BERRY_WINE, ModFoods.SWEET_BERRY_WINE_CONSUMABLE));
         register(registry, GLOW_BERRY_WINE, properties -> drink(properties, ModFoods.GLOW_BERRY_WINE, ModFoods.GLOW_BERRY_WINE_CONSUMABLE));
         register(registry, SWEET_BERRY_JUICE, properties -> drink(properties, ModFoods.SWEET_BERRY_JUICE, ModFoods.SWEET_BERRY_JUICE_CONSUMABLE));
@@ -42,7 +44,7 @@ public final class ModItems {
      * to put right after it. Each item goes after the one before it, so the pies and the drinks keep their order.
      */
     public static void addToFoodAndDrinks(BiConsumer<Item, Item> insertAfter) {
-        insertAfter(insertAfter, Items.PUMPKIN_PIE, SWEET_BERRY_PIE, GLOW_BERRY_PIE);
+        insertAfter(insertAfter, Items.PUMPKIN_PIE, SWEET_BERRY_PIE, GLOW_BERRY_PIE, MIXED_BERRY_PIE);
         insertAfter(insertAfter, Items.HONEY_BOTTLE, SWEET_BERRY_WINE, GLOW_BERRY_WINE, SWEET_BERRY_JUICE);
     }
 
@@ -54,6 +56,7 @@ public final class ModItems {
     public static void makePiesCompostable() {
         Compost.register(BuiltInRegistries.ITEM.getValueOrThrow(SWEET_BERRY_PIE));
         Compost.register(BuiltInRegistries.ITEM.getValueOrThrow(GLOW_BERRY_PIE));
+        Compost.register(BuiltInRegistries.ITEM.getValueOrThrow(MIXED_BERRY_PIE));
     }
 
     @SafeVarargs

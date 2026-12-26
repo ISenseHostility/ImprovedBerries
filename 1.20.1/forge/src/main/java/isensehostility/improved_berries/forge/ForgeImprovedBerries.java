@@ -2,10 +2,13 @@ package isensehostility.improved_berries.forge;
 
 import isensehostility.improved_berries.ImprovedBerries;
 import isensehostility.improved_berries.item.ModItems;
+import isensehostility.improved_berries.loot.ModLoot;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.world.item.CreativeModeTab;
 import net.minecraft.world.item.ItemStack;
+import net.minecraftforge.common.MinecraftForge;
 import net.minecraftforge.event.BuildCreativeModeTabContentsEvent;
+import net.minecraftforge.event.LootTableLoadEvent;
 import net.minecraftforge.eventbus.api.EventPriority;
 import net.minecraftforge.eventbus.api.IEventBus;
 import net.minecraftforge.fml.common.Mod;
@@ -33,5 +36,7 @@ public class ForgeImprovedBerries {
                         new ItemStack(anchor), new ItemStack(item), CreativeModeTab.TabVisibility.PARENT_AND_SEARCH_TABS));
             }
         });
+        MinecraftForge.EVENT_BUS.addListener(EventPriority.NORMAL, false, LootTableLoadEvent.class, event ->
+                ModLoot.addPools(event.getName(), pool -> event.getTable().addPool(pool.build())));
     }
 }

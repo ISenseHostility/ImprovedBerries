@@ -1,0 +1,12 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    "minecraft:sweet_berries",
+    "minecraft:glow_berries",
+    "#minecraft:eggs",
+    "minecraft:sugar"
+  ],
+  "result": {
+    "id": "improved_berries:mixed_berry_pie"
+  }
+}

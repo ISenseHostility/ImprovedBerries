@@ -1,0 +1,6 @@
+{
+  "parent": "minecraft:item/generated",
+  "textures": {
+    "layer0": "improved_berries:item/mixed_berry_pie"
+  }
+}

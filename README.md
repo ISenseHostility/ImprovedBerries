@@ -38,6 +38,10 @@ safe to add to an existing world.
     <td><b>Glow Berry Pie</b><br>Even more filling. It makes you glow for a while, and lets you see in the dark for a minute.</td>
   </tr>
   <tr>
+    <td align="center"><img src="branding/features/mixed-berry-pie.png" alt="" width="64"></td>
+    <td><b>Mixed Berry Pie</b><br>Both kinds of berry in one pie. It's the most filling of the three, as filling as Pumpkin Pie, and it keeps you going longer.</td>
+  </tr>
+  <tr>
     <td align="center"><img src="branding/features/sweet-berry-wine.png" alt="" width="64"></td>
     <td><b>Sweet Berry Wine</b><br>Two extra hearts for a minute, at the price of a dizzy spell. You can drink it even when you're full, right before a fight.</td>
   </tr>
@@ -52,6 +56,10 @@ safe to add to an existing world.
   <tr>
     <td align="center"><img src="branding/features/glass-bottle.png" alt="" width="64"></td>
     <td><b>Bottles come back</b><br>The wines and the juice stack to 16 and hand back their glass bottle. If your inventory is full, the bottle drops at your feet.</td>
+  </tr>
+  <tr>
+    <td align="center"><img src="branding/features/village-chest.png" alt="" width="64"></td>
+    <td><b>Found in taiga villages</b><br>Half the house chests in taiga villages, where sweet berry bushes grow, hold a Sweet Berry Pie, a Sweet Berry Juice or, more rarely, a Sweet Berry Wine.</td>
   </tr>
   <tr>
     <td align="center"><img src="branding/features/tooltip.png" alt="" width="64"></td>
@@ -78,6 +86,10 @@ safe to add to an existing world.
     <td><b>Recipe book support</b><br>Recipes unlock in your recipe book as soon as you pick up sweet berries or glow berries.</td>
   </tr>
   <tr>
+    <td align="center"><img src="branding/features/translations.png" alt="" width="64"></td>
+    <td><b>In your language</b><br>The items and the advancement come in 15 more languages, named with the game's own words for sweet berries and glow berries.</td>
+  </tr>
+  <tr>
     <td align="center"><img src="branding/features/loaders.png" alt="" width="64"></td>
     <td><b>Every major loader</b><br>One mod for Fabric, Forge and NeoForge on Minecraft <!-- versions:summary -->1.20.1, 1.21.1 and 26.1 to 26.4<!-- /versions:summary -->.</td>
   </tr>
@@ -89,7 +101,7 @@ All recipes are shapeless, so the ingredients can go anywhere in the crafting gr
 brown and blue eggs.
 
 <p align="center">
-  <img src="branding/recipes.png" alt="Sweet Berry Pie: sweet berries, egg, sugar. Glow Berry Pie: glow berries, egg, sugar. Sweet Berry Wine: glass bottle, sugar, sweet berries. Glow Berry Wine: glass bottle, sugar, two glow berries. Sweet Berry Juice: glass bottle, two sweet berries. Red Dye: sweet berries." width="544">
+  <img src="branding/recipes.png" alt="Sweet Berry Pie: sweet berries, egg, sugar. Glow Berry Pie: glow berries, egg, sugar. Mixed Berry Pie: sweet berries, glow berries, egg, sugar. Sweet Berry Wine: glass bottle, sugar, sweet berries. Glow Berry Wine: glass bottle, sugar, two glow berries. Sweet Berry Juice: glass bottle, two sweet berries. Red Dye: sweet berries." width="544">
 </p>
 
 <img src="branding/headers/food-and-effects.png" alt="Food and Effects" width="100%">
@@ -98,11 +110,12 @@ brown and blue eggs.
 | --- | :---: | :---: | --- | :---: |
 | Sweet Berry Pie | 6 (3 shanks) | 7.2 | None | 64 |
 | Glow Berry Pie | 7 (3.5 shanks) | 8.4 | Glowing (0:30), Night Vision (1:00) | 64 |
+| Mixed Berry Pie | 8 (4 shanks) | 9.6 | None | 64 |
 | Sweet Berry Wine | 3 (1.5 shanks) | 2.0 | Nausea (0:10), Absorption (1:00). Drinkable when full. | 16 |
 | Glow Berry Wine | 3 (1.5 shanks) | 2.0 | Nausea (0:10), Glowing (0:40), Night Vision (1:30). Drinkable when full. | 16 |
 | Sweet Berry Juice | 4 (2 shanks) | 2.4 | Regeneration (0:05) | 16 |
 
-You'll find all five items in the **Food & Drinks** creative tab: the pies next to the Pumpkin Pie, and the drinks
+You'll find all six items in the **Food & Drinks** creative tab: the pies next to the Pumpkin Pie, and the drinks
 next to the Honey Bottle. On 1.21.1 and 26.x they're also tagged `c:foods/pie`, `c:drinks`, `c:drinks/juice` and
 `c:drink_containing/bottle`, so other mods can recognise them.
 
@@ -157,6 +170,13 @@ old values, version 1.8.0 stays available.
 </details>
 
 <details>
+<summary><b>Do villages in my existing world get the new loot?</b></summary>
+
+Yes, as long as nobody has opened the chest yet: the game picks a chest's loot the first time it's opened. Chests
+that were already opened keep what they had.
+</details>
+
+<details>
 <summary><b>Do I still need Balm?</b></summary>
 
 No. Versions before 1.7.0 needed the [Balm](https://modrinth.com/mod/balm) library, but 1.7.0 and later work
@@ -182,7 +202,8 @@ Please include your Minecraft version, your loader and its version, and the `lat
 
 <img src="branding/headers/changelog.png" alt="Changelog" width="100%">
 
-See [CHANGELOG.md](CHANGELOG.md) for all changes. Version 1.9.0 rebalances the pies and the Sweet Berry Wine, gives
+See [CHANGELOG.md](CHANGELOG.md) for all changes. Version 1.10.0 adds the Mixed Berry Pie, berry food in taiga
+village chests, and translations into 15 languages. Version 1.9.0 rebalances the pies and the Sweet Berry Wine, gives
 the glow berry items Night Vision, and adds Sweet Berry Juice. Version 1.8.0 shows the effects in the tooltip, makes
 the pies compostable, and adds the Wine Tasting advancement and LambDynamicLights support. Version 1.7.0 no longer
 needs Balm, adds Forge on 26.1 and 26.2, and moves the items next to their vanilla counterparts in the creative menu.

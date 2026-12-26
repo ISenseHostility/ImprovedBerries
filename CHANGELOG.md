@@ -3,6 +3,25 @@
 All notable changes to Improved Berries are listed here. The publish workflow copies the section that matches
 `mod_version` into the release notes on Modrinth and CurseForge, so keep the `## [x.y.z]` headings intact.
 
+## [1.10.0] - 2026-12-26
+
+A third pie, berry food in taiga villages, and the mod in 15 more languages.
+
+### Added
+- **Mixed Berry Pie**: sweet berries, glow berries, an egg and sugar. It fills 8 hunger with 9.6 saturation, as much
+  hunger as Pumpkin Pie with twice its saturation, which makes it the most filling of the three pies. It has no
+  effects, so the Glow Berry Pie stays the one with Night Vision. Like the other pies, it can go in a composter.
+- Taiga village houses now stock berry food: half their chests hold a Sweet Berry Pie (1 in 4), a Sweet Berry Juice
+  (1 in 6) or a Sweet Berry Wine (1 in 12), on top of the usual loot. Chests that haven't been opened yet get it in
+  existing worlds too.
+- Translations into German, Spanish (Spain and Mexico), French, Italian, Japanese, Korean, Dutch, Polish, Brazilian
+  Portuguese, Russian, Turkish, Ukrainian, and Simplified and Traditional Chinese. The names use the game's own words
+  for sweet berries and glow berries in each language.
+
+### Notes
+- The other items are unchanged.
+- Every Minecraft version gets 1.10.0.
+
 ## [1.9.0] - 2026-12-25
 
 A balance update, and a berry drink without the dizzy spell.

@@ -600,6 +600,59 @@ def icon_glow_light():
     return cv
 
 
+def icon_chest():
+    """A village chest with sweet berries on the lid."""
+    cv = Canvas(16, 16)
+    rows = ["................",
+            "..........rR....",
+            "..kkkkkkkkkkkk..",
+            ".kLLLLLLLLLLLLk.",
+            ".kLPPPPPPPPPPDk.",
+            ".kLPPPPPPPPPPDk.",
+            ".kkkkkkGGkkkkkk.",
+            ".kLPPPPGgPPPPDk.",
+            ".kLPPPPggPPPPDk.",
+            ".kLPPPPPPPPPPDk.",
+            ".kLPPPPPPPPPPDk.",
+            ".kLPPPPPPPPPPDk.",
+            ".kDDDDDDDDDDDDk.",
+            "..kkkkkkkkkkkk..",
+            "................",
+            "................"]
+    cv.sprite(rows, {"k": C("2a1a0c"), "L": C("c08a48"), "P": C("9a6a32"), "D": C("6a4520"), "G": C("e0e0e0"),
+                     "g": C("8a8a8a"), "r": C("b4203a"), "R": C("ff6e6e")}, 0, 0)
+    return cv
+
+
+def icon_languages():
+    """Two speech bubbles, for the translations row."""
+    cv = Canvas(16, 16)
+    back = ["......kkkkkkkkk.",
+            ".....kRRRRRRRRRk",
+            ".....kRWWWWWWWRk",
+            ".....kRRRRRRRRRk",
+            ".....kRWWWWWRRRk",
+            ".....kRRRRRRRRRk",
+            ".....kRWWWWWWWRk",
+            ".....kRRRRRRRRRk",
+            "......kkkkkkkkRk",
+            "..............kk"]
+    front = [".kkkkkkkkk.",
+             "kCCCCCCCCCk",
+             "kCCCCdCCCCk",
+             "kCCCdCdCCCk",
+             "kCCdCCCdCCk",
+             "kCCdddddCCk",
+             "kCCdCCCdCCk",
+             "kCCCCCCCCCk",
+             ".kkkkkkkkk.",
+             ".kCk.......",
+             ".kk........"]
+    cv.sprite(back, {"k": SHADOW, "R": C("e23a4c"), "W": C("ffb0a8")}, 0, 1)
+    cv.sprite(front, {"k": SHADOW, "C": CREAM[0], "d": C("4f2154")}, 0, 5)
+    return cv
+
+
 # ---------------------------------------------------------------------------------------------
 # Badges
 # ---------------------------------------------------------------------------------------------
@@ -650,6 +703,7 @@ def button_badge(caption, title, icon_cv, accent):
 RECIPES = [
     ("Sweet Berry Pie", ["sweet_berries", "egg", "sugar"], "sweet_berry_pie"),
     ("Glow Berry Pie", ["glow_berries", "egg", "sugar"], "glow_berry_pie"),
+    ("Mixed Berry Pie", ["sweet_berries", "glow_berries", "egg", "sugar"], "mixed_berry_pie"),
     ("Sweet Berry Wine", ["glass_bottle", "sugar", "sweet_berries"], "sweet_berry_wine"),
     ("Glow Berry Wine", ["glass_bottle", "sugar", "glow_berries", "glow_berries"], "glow_berry_wine"),
     ("Sweet Berry Juice", ["glass_bottle", "sweet_berries", "sweet_berries"], "sweet_berry_juice"),
@@ -791,6 +845,7 @@ def main():
     features = {
         "sweet-berry-pie": as_canvas(tex("sweet_berry_pie")),
         "glow-berry-pie": as_canvas(tex("glow_berry_pie")),
+        "mixed-berry-pie": as_canvas(tex("mixed_berry_pie")),
         "sweet-berry-wine": as_canvas(tex("sweet_berry_wine")),
         "glow-berry-wine": as_canvas(tex("glow_berry_wine")),
         "sweet-berry-juice": as_canvas(tex("sweet_berry_juice")),
@@ -801,6 +856,8 @@ def main():
         "advancement": icon_advancement(),
         "dynamic-lights": icon_glow_light(),
         "recipe-book": icon_book(),
+        "village-chest": icon_chest(),
+        "translations": icon_languages(),
         "loaders": icon_check(C("f08a3c"), C("ffb878"), C("b85a1e")),
     }
     for key, cv in features.items():

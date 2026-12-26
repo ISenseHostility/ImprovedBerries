@@ -28,6 +28,15 @@ public final class ModFoods {
             .build();
 
     /**
+     * The most filling pie, as filling as Pumpkin Pie and with twice its saturation, because it takes both kinds of
+     * berry. It has no effects, so the Glow Berry Pie stays the pie with Night Vision.
+     */
+    public static final FoodProperties MIXED_BERRY_PIE = new FoodProperties.Builder()
+            .nutrition(8)
+            .saturationModifier(0.6F)
+            .build();
+
+    /**
      * Drinkable when full, so it can be had right before a fight. Absorption I for a minute: half the extra hearts of
      * the old Absorption II, for twice as long, and still less than a golden apple (Absorption I for 2 minutes).
      */
