@@ -624,6 +624,54 @@ def icon_chest():
     return cv
 
 
+def icon_minecart():
+    """A chest minecart with glow berries on the lid, for the mineshaft loot row."""
+    cv = Canvas(16, 16)
+    rows = ["................",
+            "....oO..........",
+            "...kkkkkkkkkk...",
+            "..kLLLLLLLLLLk..",
+            "..kLPPPPPPPPDk..",
+            "..kkkkkGGkkkkk..",
+            "..kLPPPggPPPDk..",
+            ".sskPPPPPPPPkss.",
+            ".sTTTTTTTTTTTTs.",
+            ".sTMMMMMMMMMMMs.",
+            ".sTMMMMMMMMMMMs.",
+            ".sMMMMMMMMMMMMs.",
+            "..ssssssssssss..",
+            "...sWs....sWs...",
+            "....s......s....",
+            "................"]
+    cv.sprite(rows, {"k": C("2a1a0c"), "L": C("c08a48"), "P": C("9a6a32"), "D": C("6a4520"), "G": C("e0e0e0"),
+                     "g": C("8a8a8a"), "o": C("d9750f"), "O": C("ffd45c"), "s": S.TIN["out"], "T": S.TIN["light"],
+                     "M": S.TIN["dark"], "W": S.TIN["base"]}, 0, 0)
+    return cv
+
+
+def icon_thirst():
+    """A water drop, for the Tough As Nails row."""
+    cv = Canvas(16, 16)
+    rows = ["................",
+            ".......kk.......",
+            "......kLLk......",
+            "......kLBk......",
+            ".....kLBBBk.....",
+            "....kLBBBBBk....",
+            "....kLBBBBBk....",
+            "...kLBBBBBBBk...",
+            "...kLBBBBBBDk...",
+            "..kLWBBBBBBBDk..",
+            "..kLWBBBBBBBDk..",
+            "..kBWWBBBBBDDk..",
+            "...kBBBBBBDDk...",
+            "....kDDDDDDk....",
+            ".....kkkkkk.....",
+            "................"]
+    cv.sprite(rows, {"k": C("14284a"), "L": C("8fd0ff"), "B": C("3f8fe0"), "D": C("2a62b0"), "W": C("e8f6ff")}, 0, 0)
+    return cv
+
+
 def icon_languages():
     """Two speech bubbles, for the translations row."""
     cv = Canvas(16, 16)
@@ -856,6 +904,8 @@ def main():
         "dynamic-lights": icon_glow_light(),
         "recipe-book": icon_book(),
         "village-chest": icon_chest(),
+        "mineshaft-minecart": icon_minecart(),
+        "thirst": icon_thirst(),
         "translations": icon_languages(),
         "loaders": icon_check(C("f08a3c"), C("ffb878"), C("b85a1e")),
     }

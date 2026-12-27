@@ -61,6 +61,10 @@ safe to add to an existing world.
     <td><b>Found in taiga villages</b><br>Half the house chests in taiga villages, where sweet berry bushes grow, hold a Sweet Berry Pie, a Sweet Berry Juice or, more rarely, a Sweet Berry Wine.</td>
   </tr>
   <tr>
+    <td align="center"><img src="branding/features/mineshaft-minecart.png" alt="" width="64"></td>
+    <td><b>Found in mineshafts</b><br>Mineshafts are where the game already hides glow berries. About one in four of their chest minecarts now also holds a Glow Berry Pie or, more rarely, a Glow Berry Wine, just when you could use the Night Vision.</td>
+  </tr>
+  <tr>
     <td align="center"><img src="branding/features/tooltip.png" alt="" width="64"></td>
     <td><b>Effects in the tooltip</b><br>Hover over a pie or wine to see its effects, the way potions show theirs. The lines use the game's own effect names, so they appear in your language.</td>
   </tr>
@@ -75,6 +79,10 @@ safe to add to an existing world.
   <tr>
     <td align="center"><img src="branding/features/dynamic-lights.png" alt="" width="64"></td>
     <td><b>Glows in your hand</b><br>With <a href="https://www.curseforge.com/minecraft/mc-mods/lambdynamiclights">LambDynamicLights</a>, holding a Glow Berry Pie or Glow Berry Wine lights up the area around you.</td>
+  </tr>
+  <tr>
+    <td align="center"><img src="branding/features/thirst.png" alt="" width="64"></td>
+    <td><b>Quenches your thirst</b><br>With <a href="https://www.curseforge.com/minecraft/mc-mods/tough-as-nails">Tough As Nails</a>, the drinks restore thirst as well as hunger: the Sweet Berry Juice 6, as much as that mod's own berry juices, and the wines 3, as much as a water bottle.</td>
   </tr>
   <tr>
     <td align="center"><img src="branding/features/red-dye.png" alt="" width="64"></td>
@@ -169,7 +177,7 @@ old values, version 1.8.0 stays available.
 </details>
 
 <details>
-<summary><b>Do villages in my existing world get the new loot?</b></summary>
+<summary><b>Do villages and mineshafts in my existing world get the loot?</b></summary>
 
 Yes, as long as nobody has opened the chest yet: the game picks a chest's loot the first time it's opened. Chests
 that were already opened keep what they had.
@@ -189,6 +197,15 @@ NeoForge 1.20.1 still loads Forge mods, so use the Forge file. From 1.21.1 on, t
 </details>
 
 <details>
+<summary><b>Does it work with Diet and Tough As Nails?</b></summary>
+
+Yes, and there's nothing to set up. [Diet](https://www.curseforge.com/minecraft/mc-mods/diet) (on 1.20.1) works out
+the food groups of the pies and drinks from their recipes.
+[Tough As Nails](https://www.curseforge.com/minecraft/mc-mods/tough-as-nails) counts the juice and the wines as
+drinks, so they restore thirst. You need to be hungry to drink the juice, but not the wines.
+</details>
+
+<details>
 <summary><b>Can I use this in a modpack?</b></summary>
 
 Yes, go ahead!
@@ -201,13 +218,14 @@ Please include your Minecraft version, your loader and its version, and the `lat
 
 <img src="branding/headers/changelog.png" alt="Changelog" width="100%">
 
-See [CHANGELOG.md](CHANGELOG.md) for all changes. Version 1.10.0 adds the Mixed Berry Pie, berry food in taiga
-village chests, and translations into 15 languages. Version 1.9.0 rebalances the pies and the Sweet Berry Wine, gives
-the glow berry items Night Vision, and adds Sweet Berry Juice. Version 1.8.0 shows the effects in the tooltip, makes
-the pies compostable, and adds the Wine Tasting advancement and LambDynamicLights support. Version 1.7.0 no longer
-needs Balm, adds Forge on 26.1 and 26.2, and moves the items next to their vanilla counterparts in the creative menu.
-Version 1.6.2 adds Minecraft 26.4.1. Version 1.6.1 is a small fix release for every Minecraft version. Version 1.6.0
-adds Minecraft 26.1 to 26.4. Version 1.5.0 was a full rewrite with several bug fixes.
+See [CHANGELOG.md](CHANGELOG.md) for all changes. Version 1.11.0 puts glow berry food in mineshaft chests and lets the
+drinks restore thirst with Tough As Nails. Version 1.10.0 adds the Mixed Berry Pie, berry food in taiga village
+chests, and translations into 15 languages. Version 1.9.0 rebalances the pies and the Sweet Berry Wine, gives the glow
+berry items Night Vision, and adds Sweet Berry Juice. Version 1.8.0 shows the effects in the tooltip, makes the pies
+compostable, and adds the Wine Tasting advancement and LambDynamicLights support. Version 1.7.0 no longer needs Balm,
+adds Forge on 26.1 and 26.2, and moves the items next to their vanilla counterparts in the creative menu. Version
+1.6.2 adds Minecraft 26.4.1. Version 1.6.1 is a small fix release for every Minecraft version. Version 1.6.0 adds
+Minecraft 26.1 to 26.4. Version 1.5.0 was a full rewrite with several bug fixes.
 
 ## Building from source
 

@@ -3,12 +3,27 @@
 All notable changes to Improved Berries are listed here. The publish workflow copies the section that matches
 `mod_version` into the release notes on CurseForge, so keep the `## [x.y.z]` headings intact.
 
-## [Unreleased]
+## [1.11.0] - 2026-12-27
+
+Glow berry food in mineshafts, and drinks that quench your thirst with Tough As Nails.
+
+### Added
+- Abandoned mineshafts now stock glow berry food: a quarter of their chest minecarts hold a Glow Berry Pie (1 in 6) or a
+  Glow Berry Wine (1 in 12), on top of the usual loot. Chests that haven't been opened yet get it in existing worlds
+  too.
+- With [Tough As Nails](https://www.curseforge.com/minecraft/mc-mods/tough-as-nails), the drinks now restore thirst.
+  Before, they restored none. The Sweet Berry Juice restores 6 thirst and 20% hydration, the same as that mod's own
+  berry juices. The wines restore 3 thirst, as much as a water bottle, but only 10% hydration.
 
 ### Changed
 - Improved Berries is now released under the MIT License. The license file in each jar and the license in the mod
   metadata say MIT.
 - New versions are published on CurseForge. On Fabric, the Mod Menu page links to the CurseForge page.
+
+### Notes
+- Food values, effects and recipes are unchanged.
+- Tough As Nails is optional. Without it, the drinks work as before.
+- Every Minecraft version gets 1.11.0.
 
 ## [1.10.0] - 2026-12-26
 

@@ -12,8 +12,9 @@ import net.minecraft.world.level.storage.loot.entries.LootItem;
 import java.util.function.Consumer;
 
 /**
- * Puts berry food in the chests of taiga village houses, which already hold sweet berries and now and then a Pumpkin
- * Pie. Each loader calls {@link #addPools} for every loot table it loads.
+ * Puts berry food in chests where the game already puts berries: sweet berry food in the houses of taiga villages, and
+ * glow berry food in the chest minecarts of abandoned mineshafts. Each loader calls {@link #addPools} for every loot
+ * table it loads.
  */
 public final class ModLoot {
 
@@ -21,6 +22,8 @@ public final class ModLoot {
     public static void addPools(ResourceLocation table, Consumer<LootPool.Builder> addPool) {
         if (table.equals(BuiltInLootTables.VILLAGE_TAIGA_HOUSE)) {
             addPool.accept(taigaHouse());
+        } else if (table.equals(BuiltInLootTables.ABANDONED_MINESHAFT)) {
+            addPool.accept(mineshaft());
         }
     }
 
@@ -34,6 +37,17 @@ public final class ModLoot {
                 .add(LootItem.lootTableItem(item(ModItems.SWEET_BERRY_JUICE)).setWeight(2))
                 .add(LootItem.lootTableItem(item(ModItems.SWEET_BERRY_WINE)).setWeight(1))
                 .add(EmptyLootItem.emptyItem().setWeight(6));
+    }
+
+    /**
+     * One extra roll per chest: nothing three times in four, otherwise a Glow Berry Pie (2 in 12) or a Glow Berry Wine
+     * (1 in 12). Rarer than in villages, because a mineshaft can have many chests.
+     */
+    private static LootPool.Builder mineshaft() {
+        return LootPool.lootPool()
+                .add(LootItem.lootTableItem(item(ModItems.GLOW_BERRY_PIE)).setWeight(2))
+                .add(LootItem.lootTableItem(item(ModItems.GLOW_BERRY_WINE)).setWeight(1))
+                .add(EmptyLootItem.emptyItem().setWeight(9));
     }
 
     @SuppressWarnings("deprecation") // Forge deprecates BuiltInRegistries for its own registries, which wrap it.
