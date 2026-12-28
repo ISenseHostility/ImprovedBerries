@@ -650,7 +650,7 @@ def icon_minecart():
 
 
 def icon_thirst():
-    """A water drop, for the Tough As Nails row."""
+    """A water drop, for the thirst mods row."""
     cv = Canvas(16, 16)
     rows = ["................",
             ".......kk.......",
@@ -669,6 +669,31 @@ def icon_thirst():
             ".....kkkkkk.....",
             "................"]
     cv.sprite(rows, {"k": C("14284a"), "L": C("8fd0ff"), "B": C("3f8fe0"), "D": C("2a62b0"), "W": C("e8f6ff")}, 0, 0)
+    return cv
+
+
+def icon_trader():
+    """A wandering trader's face under its blue hood, for the trades row."""
+    cv = Canvas(16, 16)
+    rows = ["................",
+            "....kkkkkkkk....",
+            "...kLBBBBBBBk...",
+            "..kLBBYYYYBBBk..",
+            "..kLBSSSSSSBDk..",
+            "..kLBSSSSSSBDk..",
+            "..kLBeeeeeeBDk..",
+            "..kLBwgSSgwBDk..",
+            "..kLBSSNNSSBDk..",
+            "..kLBSSNNSSBDk..",
+            "..kLBSsNNsSBDk..",
+            "..kBBBSNNSBBDk..",
+            "...kBBYnnYBDk...",
+            "...kkBBYYBDkk...",
+            ".....kkkkkk.....",
+            "................"]
+    cv.sprite(rows, {"k": C("14182e"), "L": C("5f7fd0"), "B": C("3a56a8"), "D": C("263c7c"), "Y": C("e0b040"),
+                     "S": C("c89678"), "s": C("a87458"), "N": C("b07c60"), "n": C("8c5c44"), "e": C("4a2c20"),
+                     "w": C("f4f4f4"), "g": C("3a9a4a")}, 0, 0)
     return cv
 
 
@@ -905,6 +930,7 @@ def main():
         "recipe-book": icon_book(),
         "village-chest": icon_chest(),
         "mineshaft-minecart": icon_minecart(),
+        "wandering-trader": icon_trader(),
         "thirst": icon_thirst(),
         "translations": icon_languages(),
         "loaders": icon_check(C("f08a3c"), C("ffb878"), C("b85a1e")),

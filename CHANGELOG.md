@@ -3,6 +3,26 @@
 All notable changes to Improved Berries are listed here. The publish workflow copies the section that matches
 `mod_version` into the release notes on CurseForge, so keep the `## [x.y.z]` headings intact.
 
+## [1.12.0] - 2026-12-28
+
+Wandering traders sell wine, and the drinks quench your thirst with two more survival mods.
+
+### Added
+- Wandering traders can now sell the Sweet Berry Wine and the Glow Berry Wine, for 2 emeralds a bottle and up to 4
+  bottles each. The wines join the trader's list of common trades, so about one trader in eight has one for sale.
+  Traders you have already met keep the trades they have.
+- With [Dehydration](https://www.curseforge.com/minecraft/mc-mods/dehydration) (1.20.1, 1.21.1 and 26.3), the drinks now
+  restore thirst. Before, they restored none. The wines count as hydrating drinks (2 thirst, as much as a water bottle)
+  and the Sweet Berry Juice as a stronger one (4 thirst). Both amounts follow that mod's config.
+- With [Legendary Survival Overhaul](https://www.curseforge.com/minecraft/mc-mods/legendary-survival-overhaul) (Forge
+  1.20.1 and NeoForge 1.21.1), the Sweet Berry Juice now restores 6 thirst and the wines 3, as much as a water bottle.
+  Unlike plain water, they never make you thirsty.
+
+### Notes
+- Food values, effects and recipes are unchanged.
+- Both mods are optional. Without them, the drinks work as before.
+- Every Minecraft version gets 1.12.0.
+
 ## [1.11.0] - 2026-12-27
 
 Glow berry food in mineshafts, and drinks that quench your thirst with Tough As Nails.
