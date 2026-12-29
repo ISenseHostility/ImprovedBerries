@@ -3,6 +3,9 @@
 Everything is drawn at 1 logical pixel = 1 image pixel and scaled up with nearest-neighbour at the end,
 so the art stays crisp at any size.
 """
+import itertools
+import math
+
 from PIL import Image
 
 # ---------------------------------------------------------------------------------------------
@@ -209,22 +212,47 @@ SMALL = Font(_SMALL, space=2, spacing=1, height=5)
 
 
 def save_gif(frames, path, scale, delay):
-    """Saves RGBA images as an endless GIF, scaled up, in exactly the colours they have."""
-    colors = sorted({c for f in frames for _, c in f.getcolors(f.width * f.height) if c[3]})
-    if len(colors) > 255:
-        raise ValueError(f"{len(colors)} colours do not fit in a GIF")
+    """Saves RGBA images as an endless GIF, scaled up. All frames share one palette, or colours would flicker."""
+    # A GIF only knows solid and see-through.
+    for f in frames:
+        f.putalpha(f.getchannel("A").point(lambda a: 255 if a >= 128 else 0))
+    seen, still = {}, 0
+    for f in frames:
+        for count, c in f.getcolors(f.width * f.height):
+            if c[3]:
+                seen[c] = seen.get(c, 0) + count
+        still = still or len(seen)
+    # The colours of the still picture come first, because those have to stay as they are.
+    first = {c: i for i, c in enumerate(seen)}
+    palette, index = shared_palette(sorted(seen, key=lambda c: (first[c] >= still, -seen[c], c)), still)
     # 0 is see-through: the corners, and in later frames also whatever did not change.
-    index = {c: i + 1 for i, c in enumerate(colors)}
     indexed = [[index.get(p, 0) for p in zip(*[iter(f.tobytes())] * 4)] for f in frames]
     out = []
     for i, pixels in enumerate(indexed):
         if i:
             pixels = [0 if p == before else p for p, before in zip(pixels, indexed[i - 1])]
         image = Image.frombytes("P", frames[i].size, bytes(pixels))
-        image.putpalette([0, 0, 0] + [v for c in colors for v in c[:3]])
+        image.putpalette([0, 0, 0] + [v for c in palette for v in c[:3]])
         out.append(image.resize((image.width * scale, image.height * scale), Image.NEAREST))
     out[0].save(path, save_all=True, append_images=out[1:], duration=delay, loop=0, transparency=0, disposal=1,
                 optimize=False)
+
+
+def shared_palette(colors, still):
+    """At most 255 colours, and the entry (from 1) of each of the given ones. If there are more, colours after the first
+    `still` share the entry of an earlier one that looks nearly the same."""
+    for apart in itertools.count(0, 2):
+        same, palette = {}, []
+        for i, c in enumerate(colors):
+            near = min(palette, key=lambda p: math.dist(p, c)) if apart and (i >= still or still > 255) else None
+            if near and math.dist(near, c) <= apart:
+                same[c] = near
+            else:
+                same[c] = c
+                palette.append(c)
+        if len(palette) < 256:
+            palette.sort()
+            return palette, {c: palette.index(near) + 1 for c, near in same.items()}
 
 
 class Canvas:

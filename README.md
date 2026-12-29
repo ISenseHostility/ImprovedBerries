@@ -1,5 +1,5 @@
 <p align="center">
-  <img src="branding/banner.png" alt="Improved Berries" width="100%">
+  <img src="branding/banner.gif" alt="Improved Berries" width="100%">
 </p>
 
 <p align="center">
@@ -16,7 +16,7 @@
   <a href="https://www.curseforge.com/minecraft/mc-mods/fabric-api"><img src="branding/badges/requires-fabric-api.png" alt="Requires Fabric API on Fabric" height="56"></a>
 </p>
 
-<img src="branding/headers/about.png" alt="About" width="100%">
+<img src="branding/headers/about.gif" alt="About" width="100%">
 
 Berry bushes deserve better than a snack. **Improved Berries** lets you bake sweet berries and glow berries into
 filling pies, brew them into wines with a kick, or press them into juice. Everything is crafted from things you
@@ -25,97 +25,97 @@ already have early on: berries, eggs, sugar and glass bottles.
 It is a small, vanilla-friendly food mod. It adds no new blocks, no new mobs and no world generation, and it is
 safe to add to an existing world.
 
-<img src="branding/headers/features.png" alt="Features" width="100%">
+<img src="branding/headers/features.gif" alt="Features" width="100%">
 
 <table>
   <tr>
-    <td align="center" width="80"><img src="branding/features/sweet-berry-pie.png" alt="" width="64"></td>
+    <td align="center" width="80"><img src="branding/features/sweet-berry-pie.gif" alt="" width="64"></td>
     <td><b>Sweet Berry Pie</b><br>A hearty pie that keeps you going far longer than a handful of berries.</td>
   </tr>
   <tr>
-    <td align="center"><img src="branding/features/glow-berry-pie.png" alt="" width="64"></td>
+    <td align="center"><img src="branding/features/glow-berry-pie.gif" alt="" width="64"></td>
     <td><b>Glow Berry Pie</b><br>Even more filling. It makes you glow for a while, and lets you see in the dark for a minute.</td>
   </tr>
   <tr>
-    <td align="center"><img src="branding/features/mixed-berry-pie.png" alt="" width="64"></td>
+    <td align="center"><img src="branding/features/mixed-berry-pie.gif" alt="" width="64"></td>
     <td><b>Mixed Berry Pie</b><br>Both kinds of berry in one pie. It's the most filling of the three, as filling as Pumpkin Pie, and it keeps you going longer.</td>
   </tr>
   <tr>
-    <td align="center"><img src="branding/features/sweet-berry-wine.png" alt="" width="64"></td>
+    <td align="center"><img src="branding/features/sweet-berry-wine.gif" alt="" width="64"></td>
     <td><b>Sweet Berry Wine</b><br>Two extra hearts for a minute, at the price of a dizzy spell. You can drink it even when you're full, right before a fight.</td>
   </tr>
   <tr>
-    <td align="center"><img src="branding/features/glow-berry-wine.png" alt="" width="64"></td>
+    <td align="center"><img src="branding/features/glow-berry-wine.gif" alt="" width="64"></td>
     <td><b>Glow Berry Wine</b><br>Lights you up for 40 seconds and lets you see in the dark for a minute and a half. You can drink it even when you're full.</td>
   </tr>
   <tr>
-    <td align="center"><img src="branding/features/sweet-berry-juice.png" alt="" width="64"></td>
+    <td align="center"><img src="branding/features/sweet-berry-juice.gif" alt="" width="64"></td>
     <td><b>Sweet Berry Juice</b><br>No alcohol, so no dizzy spell: a refreshing drink that also heals a little.</td>
   </tr>
   <tr>
-    <td align="center"><img src="branding/features/glass-bottle.png" alt="" width="64"></td>
+    <td align="center"><img src="branding/features/glass-bottle.gif" alt="" width="64"></td>
     <td><b>Bottles come back</b><br>The wines and the juice stack to 16 and hand back their glass bottle. If your inventory is full, the bottle drops at your feet.</td>
   </tr>
   <tr>
-    <td align="center"><img src="branding/features/village-chest.png" alt="" width="64"></td>
+    <td align="center"><img src="branding/features/village-chest.gif" alt="" width="64"></td>
     <td><b>Found in taiga villages</b><br>Half the house chests in taiga villages, where sweet berry bushes grow, hold a Sweet Berry Pie, a Sweet Berry Juice or, more rarely, a Sweet Berry Wine.</td>
   </tr>
   <tr>
-    <td align="center"><img src="branding/features/mineshaft-minecart.png" alt="" width="64"></td>
+    <td align="center"><img src="branding/features/mineshaft-minecart.gif" alt="" width="64"></td>
     <td><b>Found in mineshafts</b><br>Mineshafts are where the game already hides glow berries. About one in four of their chest minecarts now also holds a Glow Berry Pie or, more rarely, a Glow Berry Wine, just when you could use the Night Vision.</td>
   </tr>
   <tr>
-    <td align="center"><img src="branding/features/wandering-trader.png" alt="" width="64"></td>
+    <td align="center"><img src="branding/features/wandering-trader.gif" alt="" width="64"></td>
     <td><b>Sold by wandering traders</b><br>The wandering trader sometimes brings a Sweet Berry Wine or a Glow Berry Wine along, for 2 emeralds a bottle.</td>
   </tr>
   <tr>
-    <td align="center"><img src="branding/features/tooltip.png" alt="" width="64"></td>
+    <td align="center"><img src="branding/features/tooltip.gif" alt="" width="64"></td>
     <td><b>Effects in the tooltip</b><br>Hover over a pie or wine to see its effects, the way potions show theirs. The lines use the game's own effect names, so they appear in your language.</td>
   </tr>
   <tr>
-    <td align="center"><img src="branding/features/composter.png" alt="" width="64"></td>
+    <td align="center"><img src="branding/features/composter.gif" alt="" width="64"></td>
     <td><b>Compostable pies</b><br>Spare pies can go in a composter. Like Pumpkin Pie, each one always adds a layer.</td>
   </tr>
   <tr>
-    <td align="center"><img src="branding/features/advancement.png" alt="" width="64"></td>
+    <td align="center"><img src="branding/features/advancement.gif" alt="" width="64"></td>
     <td><b>Wine Tasting</b><br>An advancement in the Husbandry tab for drinking both wines.</td>
   </tr>
   <tr>
-    <td align="center"><img src="branding/features/dynamic-lights.png" alt="" width="64"></td>
+    <td align="center"><img src="branding/features/dynamic-lights.gif" alt="" width="64"></td>
     <td><b>Glows in your hand</b><br>With <a href="https://www.curseforge.com/minecraft/mc-mods/lambdynamiclights">LambDynamicLights</a>, holding a Glow Berry Pie or Glow Berry Wine lights up the area around you.</td>
   </tr>
   <tr>
-    <td align="center"><img src="branding/features/thirst.png" alt="" width="64"></td>
+    <td align="center"><img src="branding/features/thirst.gif" alt="" width="64"></td>
     <td><b>Quenches your thirst</b><br>With <a href="https://www.curseforge.com/minecraft/mc-mods/tough-as-nails">Tough As Nails</a>, <a href="https://www.curseforge.com/minecraft/mc-mods/dehydration">Dehydration</a> or <a href="https://www.curseforge.com/minecraft/mc-mods/legendary-survival-overhaul">Legendary Survival Overhaul</a>, the drinks restore thirst as well as hunger. The wines count for as much as a water bottle, and the Sweet Berry Juice for twice that.</td>
   </tr>
   <tr>
-    <td align="center"><img src="branding/features/red-dye.png" alt="" width="64"></td>
+    <td align="center"><img src="branding/features/red-dye.gif" alt="" width="64"></td>
     <td><b>Berry dye</b><br>Turn spare sweet berries into red dye. The recipe sits with vanilla's red dye recipes.</td>
   </tr>
   <tr>
-    <td align="center"><img src="branding/features/recipe-book.png" alt="" width="64"></td>
+    <td align="center"><img src="branding/features/recipe-book.gif" alt="" width="64"></td>
     <td><b>Recipe book support</b><br>Recipes unlock in your recipe book as soon as you pick up sweet berries or glow berries.</td>
   </tr>
   <tr>
-    <td align="center"><img src="branding/features/translations.png" alt="" width="64"></td>
+    <td align="center"><img src="branding/features/translations.gif" alt="" width="64"></td>
     <td><b>In your language</b><br>The items and the advancement come in 15 more languages, named with the game's own words for sweet berries and glow berries.</td>
   </tr>
   <tr>
-    <td align="center"><img src="branding/features/loaders.png" alt="" width="64"></td>
+    <td align="center"><img src="branding/features/loaders.gif" alt="" width="64"></td>
     <td><b>Every major loader</b><br>One mod for Fabric, Forge and NeoForge on Minecraft <!-- versions:summary -->1.20.1, 1.21.1 and 26.1 to 26.4<!-- /versions:summary -->.</td>
   </tr>
 </table>
 
-<img src="branding/headers/recipes.png" alt="Recipes" width="100%">
+<img src="branding/headers/recipes.gif" alt="Recipes" width="100%">
 
 All recipes are shapeless, so the ingredients can go anywhere in the crafting grid. On 26.x, the pies also take
 brown and blue eggs.
 
 <p align="center">
-  <img src="branding/recipes.png" alt="Sweet Berry Pie: sweet berries, egg, sugar. Glow Berry Pie: glow berries, egg, sugar. Mixed Berry Pie: sweet berries, glow berries, egg, sugar. Sweet Berry Wine: glass bottle, sugar, sweet berries. Glow Berry Wine: glass bottle, sugar, two glow berries. Sweet Berry Juice: glass bottle, two sweet berries. Red Dye: sweet berries." width="544">
+  <img src="branding/recipes.gif" alt="Sweet Berry Pie: sweet berries, egg, sugar. Glow Berry Pie: glow berries, egg, sugar. Mixed Berry Pie: sweet berries, glow berries, egg, sugar. Sweet Berry Wine: glass bottle, sugar, sweet berries. Glow Berry Wine: glass bottle, sugar, two glow berries. Sweet Berry Juice: glass bottle, two sweet berries. Red Dye: sweet berries." width="544">
 </p>
 
-<img src="branding/headers/food-and-effects.png" alt="Food and Effects" width="100%">
+<img src="branding/headers/food-and-effects.gif" alt="Food and Effects" width="100%">
 
 | Item | Hunger | Saturation | Effects | Stacks to |
 | --- | :---: | :---: | --- | :---: |
@@ -130,7 +130,7 @@ You'll find all six items in the **Food & Drinks** creative tab: the pies next t
 next to the Honey Bottle. On 1.21.1 and 26.x they're also tagged `c:foods/pie`, `c:drinks`, `c:drinks/juice` and
 `c:drink_containing/bottle`, so other mods can recognise them.
 
-<img src="branding/headers/installation.png" alt="Installation" width="100%">
+<img src="branding/headers/installation.gif" alt="Installation" width="100%">
 
 1. Install the mod loader you want: [Fabric](https://fabricmc.net/use/installer/),
    [Forge](https://files.minecraftforge.net/) or [NeoForge](https://neoforged.net/).
@@ -139,7 +139,7 @@ next to the Honey Bottle. On 1.21.1 and 26.x they're also tagged `c:foods/pie`, 
 
 Install the mod on both the client and the server.
 
-<img src="branding/headers/compatibility.png" alt="Compatibility" width="100%">
+<img src="branding/headers/compatibility.gif" alt="Compatibility" width="100%">
 
 <!-- versions:table -->
 | Minecraft | Fabric | Forge | NeoForge |
@@ -157,7 +157,7 @@ The 26.1 files also cover 26.1.1 and 26.1.2, and the 26.4.1 files also cover 26.
 On Fabric you also need Fabric API. Minecraft 26.x needs Java 25, which the Minecraft launcher installs for you.
 Older Forge-only releases, up to 1.19.2, stay available on CurseForge, but they no longer get updates.
 
-<img src="branding/headers/faq.png" alt="FAQ" width="100%">
+<img src="branding/headers/faq.gif" alt="FAQ" width="100%">
 
 <details>
 <summary><b>Do I need it on the server too?</b></summary>
@@ -217,12 +217,12 @@ drinks, so they restore thirst. You need to be hungry to drink the juice, but no
 Yes, go ahead!
 </details>
 
-<img src="branding/headers/support.png" alt="Support" width="100%">
+<img src="branding/headers/support.gif" alt="Support" width="100%">
 
 Found a bug or have an idea? Open an issue on the [issue tracker](https://github.com/ISenseHostility/ImprovedBerries/issues).
 Please include your Minecraft version, your loader and its version, and the `latest.log` file if the game crashed.
 
-<img src="branding/headers/changelog.png" alt="Changelog" width="100%">
+<img src="branding/headers/changelog.gif" alt="Changelog" width="100%">
 
 See [CHANGELOG.md](CHANGELOG.md) for all changes. Version 1.12.0 lets wandering traders sell the wines, and lets the
 drinks restore thirst with Dehydration and Legendary Survival Overhaul. Version 1.11.0 puts glow berry food in
@@ -273,6 +273,8 @@ run `python3 tools/versions.py`, which updates the version lists in this README 
 [docs/PUBLISHING.md](docs/PUBLISHING.md#adding-a-minecraft-version).
 
 To redraw the artwork, install [Pillow](https://pypi.org/project/pillow/) and run `python3 branding/src/generate.py`.
+Everything but the badges is an animated GIF. Next to each GIF is a PNG of the same name: its first frame, for places
+that don't show GIFs. Don't delete those, because older versions of the CurseForge page load them.
 
 Releases are published to CurseForge by GitHub Actions. See [docs/PUBLISHING.md](docs/PUBLISHING.md).
 
@@ -281,5 +283,5 @@ Releases are published to CurseForge by GitHub Actions. See [docs/PUBLISHING.md]
 Improved Berries is released under the [MIT License](LICENSE).
 
 <p align="center">
-  <img src="branding/footer.png" alt="Happy baking!" width="100%">
+  <img src="branding/footer.gif" alt="Happy baking!" width="100%">
 </p>
