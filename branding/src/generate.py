@@ -4,6 +4,7 @@ Run from anywhere:  python3 branding/src/generate.py [image ...]
 Name images (paths under branding/, for example badges/minecraft.png) to redraw only those.
 Needs Pillow. Everything is drawn at 1x and saved scaled up with nearest-neighbour (crisp pixels).
 """
+import math
 import os
 import random
 import sys
@@ -12,7 +13,7 @@ from PIL import Image
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 
-from pixelkit import BIG, SMALL, Canvas, dilate, fancy_text, hex_rgba as C, mix, plain_text, shift  # noqa: E402
+from pixelkit import BIG, SMALL, Canvas, dilate, fancy_text, hex_rgba as C, mix, plain_text, save_gif, shift  # noqa: E402
 import sprites as S  # noqa: E402
 
 HERE = os.path.dirname(os.path.abspath(__file__))
@@ -238,30 +239,54 @@ def gold_slot(cv, x, y, size=22):
 # Icon / logo
 # ---------------------------------------------------------------------------------------------
 
-def icon():
+ICON_FRAMES = 24
+
+
+def icon(at=0):
+    """Frame 0 is the still icon, the others are only for icon.gif."""
+    turn = at / ICON_FRAMES * math.tau
+    glow = round(3 * (1 - math.cos(turn)) / 2) / 3  # the glow berries light up in three steps
+    sway = [round(1.3 * math.sin(turn - lag) + 1.3 * math.sin(lag)) for lag in (0.0, 0.5)]
+
+    def hop(first):
+        """How far something on the pie is up, if it hops in this frame."""
+        return {0: 1, 1: 1, 2: 2, 3: 1, 4: 1}.get((at - first) % ICON_FRAMES, 0)
     N = 32
     cv = Canvas(N, N)
     sky(cv, 0, 0, N, N, [C(h) for h in ("3a1b45", "5a2459", "7f3262", "a64665", "cc6163", "e7845f")])
+    clear = cv.img.copy()
     stars(cv, 2, 2, 28, 10, 7, seed=9)
-    sparkle(cv, 26, 6)
-    sparkle(cv, 5, 13)
-    # hanging glow berries on the right
+    lit = [(x, y) for y in range(N) for x in range(N) if cv.get(x, y) != clear.getpixel((x, y))]
+    for i, star in enumerate(lit):
+        if at and (at + i * 7) % ICON_FRAMES < 5:
+            cv.put(*star, clear.getpixel(star))
+    # the sparkles go out in turns, by way of a single dot
+    for x, y, out in ((26, 6, 6), (5, 13, 15)):
+        since = (at - out) % ICON_FRAMES
+        if since in (0, 1, 6, 7):
+            cv.put(x, y, C("fff2d6"))
+        elif since > 7:
+            sparkle(cv, x, y)
+    # hanging glow berries on the right, swaying on their vine
     for y in range(0, 9):
-        cv.put(22 + (1 if y > 4 else 0), y, S.LEAF["dark"])
-        cv.put(23 + (1 if y > 4 else 0), y, S.LEAF["base"])
-    cv.put(25, 3, S.LEAF["light"])
-    S.glow_berry(cv, 21, 8, 6, halo=False)
-    S.glow_berry(cv, 25, 12, 4, halo=False)
+        dx = (1 if y > 4 else 0) + round(sway[0] * y / 8)
+        cv.put(22 + dx, y, S.LEAF["dark"])
+        cv.put(23 + dx, y, S.LEAF["base"])
+    cv.put(25 + round(sway[0] * 3 / 8), 3, S.LEAF["light"])
+    if glow:
+        S.glow_halo(cv, 21 + sway[0], 8, 6, strength=glow)
+    S.glow_berry(cv, 21 + sway[0], 8, 6, halo=False)
+    S.glow_berry(cv, 25 + sway[1], 12, 4, halo=False)
     # pie
     cv.paste(S.pie(28, 15), 2, 16)
     # sweet berry sprig on the pie
     for (x, y) in ((11, 9), (12, 10), (13, 11), (10, 11), (14, 12)):
         cv.put(x, y, S.LEAF["dark"])
-    S.leaf(cv, 5, 6)
-    S.leaf(cv, 12, 4, flip=True)
-    S.berry(cv, 7, 12, 6)
-    S.berry(cv, 13, 13, 6)
-    S.berry(cv, 10, 16, 5)
+    S.leaf(cv, 5, 6 - (1 if 6 <= at < 11 else 0))
+    S.leaf(cv, 12, 4 - (1 if 9 <= at < 14 else 0), flip=True)
+    S.berry(cv, 7, 12 - hop(4), 6)
+    S.berry(cv, 13, 13 - hop(7), 6)
+    S.berry(cv, 10, 16 - hop(10), 5)
     frame(cv, 0, 0, N, N, r=3, inner=C("ffd2b0", 110))
     return cv
 
@@ -880,6 +905,9 @@ def main():
     written.append(save(banner(), "banner.png"))
     ic = icon()
     written.append(save(ic, "icon.png", 16))  # 512x512 for CurseForge
+    if not ONLY or "icon.gif" in ONLY:
+        written.append(os.path.join(OUT, "icon.gif"))
+        save_gif([icon(i).img for i in range(ICON_FRAMES)], written[-1], 16, 80)
     # 128x128 in-game logo (Mod Menu / Forge mod list)
     written.append(save(ic, "improved_berries.png", 4, path=os.path.join(SHARED, "improved_berries.png")))
     written.append(save(footer(), "footer.png"))
