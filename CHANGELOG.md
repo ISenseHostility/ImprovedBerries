@@ -3,6 +3,26 @@
 All notable changes to Improved Berries are listed here. The publish workflow copies the section that matches
 `mod_version` into the release notes on CurseForge, so keep the `## [x.y.z]` headings intact.
 
+## [1.13.0] - 2026-12-30
+
+A glow berry drink without the dizzy spell.
+
+### Added
+- **Glow Berry Juice**: a glass bottle and two glow berries. It fills 4 hunger and gives Night Vision for 45 seconds.
+  It has no Nausea, and unlike the Glow Berry Pie and the Glow Berry Wine it doesn't make you glow, so it won't give
+  you away to other players. Those two still give Night Vision for longer, and the wine is the one you can drink when
+  you're full. Like the other drinks, it stacks to 16 and gives the bottle back.
+- Abandoned mineshafts now also stock the Glow Berry Juice, in 1 in 12 of their chest minecarts. The chances for the
+  Glow Berry Pie and the Glow Berry Wine stay the same, so a third of the chest minecarts now hold glow berry food
+  instead of a quarter. Chests that haven't been opened yet get it in existing worlds too.
+- The new juice works with the same mods as the other drinks. It restores as much thirst as the Sweet Berry Juice with
+  Tough As Nails, Dehydration and Legendary Survival Overhaul, and lights up the area around you when you hold it with
+  LambDynamicLights.
+
+### Notes
+- The other items are unchanged.
+- Every Minecraft version gets 1.13.0.
+
 ## [1.12.0] - 2026-12-28
 
 Wandering traders sell wine, and the drinks quench your thirst with two more survival mods.

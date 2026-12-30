@@ -32,7 +32,7 @@ import versions  # noqa: E402
 
 SCALE = 4  # output pixels per art pixel
 FRAMES = 24  # in the GIFs of the icon, the headers and the features
-LONG = 48  # in the wider ones: banner, footer and recipes
+LONG = 48  # in the wider ones: banner, footer and (with two more) recipes
 FRAME_TIME = 80  # milliseconds
 
 # ---------------------------------------------------------------------------------------------
@@ -1092,6 +1092,7 @@ RECIPES = [
     ("Sweet Berry Wine", ["glass_bottle", "sugar", "sweet_berries"], "sweet_berry_wine"),
     ("Glow Berry Wine", ["glass_bottle", "sugar", "glow_berries", "glow_berries"], "glow_berry_wine"),
     ("Sweet Berry Juice", ["glass_bottle", "sweet_berries", "sweet_berries"], "sweet_berry_juice"),
+    ("Glow Berry Juice", ["glass_bottle", "glow_berries", "glow_berries"], "glow_berry_juice"),
     ("Red Dye", ["sweet_berries"], "red_dye"),
 ]
 
@@ -1199,7 +1200,7 @@ def main():
     # 128x128 in-game logo (Mod Menu / Forge mod list)
     written.append(save(icon(), "improved_berries.png", 4, path=os.path.join(SHARED, "improved_berries.png")))
     written += save_moving(footer, "footer", LONG)
-    written += save_moving(recipes_card, "recipes", LONG)
+    written += save_moving(recipes_card, "recipes", LONG + 2)  # so the gleam of the last bottle runs out
 
     headers = {
         "about": ("About", S.icon_sweet_berries),
@@ -1237,6 +1238,7 @@ def main():
         "sweet-berry-wine": lambda at: icon_potion("sweet_berry_wine", at),
         "glow-berry-wine": lambda at: icon_potion("glow_berry_wine", at),
         "sweet-berry-juice": lambda at: icon_potion("sweet_berry_juice", at),
+        "glow-berry-juice": lambda at: icon_potion("glow_berry_juice", at),
         "red-dye": S.icon_red_dye,
         "glass-bottle": S.icon_bottle,
         "tooltip": icon_tooltip,

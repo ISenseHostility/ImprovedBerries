@@ -68,6 +68,16 @@ public final class ModFoods {
             .effect(new MobEffectInstance(MobEffects.REGENERATION, 100, 0), 1.0F)
             .build();
 
+    /**
+     * The same hunger as the Sweet Berry Juice. Its Night Vision is the shortest of the three glow berry items, but it
+     * is the only one without Glowing, so it doesn't give you away to others. Only when hungry, unlike the wine.
+     */
+    public static final FoodProperties GLOW_BERRY_JUICE = new FoodProperties.Builder()
+            .nutrition(4)
+            .saturationMod(0.3F)
+            .effect(new MobEffectInstance(MobEffects.NIGHT_VISION, 900, 0), 1.0F)
+            .build();
+
     private ModFoods() {
     }
 }

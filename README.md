@@ -53,8 +53,12 @@ safe to add to an existing world.
     <td><b>Sweet Berry Juice</b><br>No alcohol, so no dizzy spell: a refreshing drink that also heals a little.</td>
   </tr>
   <tr>
+    <td align="center"><img src="branding/features/glow-berry-juice.gif" alt="" width="64"></td>
+    <td><b>Glow Berry Juice</b><br>Night Vision for 45 seconds with no dizzy spell. Unlike the pie and the wine, it doesn't make you glow, so it won't give you away to other players.</td>
+  </tr>
+  <tr>
     <td align="center"><img src="branding/features/glass-bottle.gif" alt="" width="64"></td>
-    <td><b>Bottles come back</b><br>The wines and the juice stack to 16 and hand back their glass bottle. If your inventory is full, the bottle drops at your feet.</td>
+    <td><b>Bottles come back</b><br>The wines and the juices stack to 16 and hand back their glass bottle. If your inventory is full, the bottle drops at your feet.</td>
   </tr>
   <tr>
     <td align="center"><img src="branding/features/village-chest.gif" alt="" width="64"></td>
@@ -62,7 +66,7 @@ safe to add to an existing world.
   </tr>
   <tr>
     <td align="center"><img src="branding/features/mineshaft-minecart.gif" alt="" width="64"></td>
-    <td><b>Found in mineshafts</b><br>Mineshafts are where the game already hides glow berries. About one in four of their chest minecarts now also holds a Glow Berry Pie or, more rarely, a Glow Berry Wine, just when you could use the Night Vision.</td>
+    <td><b>Found in mineshafts</b><br>Mineshafts are where the game already hides glow berries. About one in three of their chest minecarts now also holds a Glow Berry Pie or, more rarely, a Glow Berry Juice or a Glow Berry Wine, just when you could use the Night Vision.</td>
   </tr>
   <tr>
     <td align="center"><img src="branding/features/wandering-trader.gif" alt="" width="64"></td>
@@ -70,7 +74,7 @@ safe to add to an existing world.
   </tr>
   <tr>
     <td align="center"><img src="branding/features/tooltip.gif" alt="" width="64"></td>
-    <td><b>Effects in the tooltip</b><br>Hover over a pie or wine to see its effects, the way potions show theirs. The lines use the game's own effect names, so they appear in your language.</td>
+    <td><b>Effects in the tooltip</b><br>Hover over a pie, wine or juice to see its effects, the way potions show theirs. The lines use the game's own effect names, so they appear in your language.</td>
   </tr>
   <tr>
     <td align="center"><img src="branding/features/composter.gif" alt="" width="64"></td>
@@ -82,11 +86,11 @@ safe to add to an existing world.
   </tr>
   <tr>
     <td align="center"><img src="branding/features/dynamic-lights.gif" alt="" width="64"></td>
-    <td><b>Glows in your hand</b><br>With <a href="https://www.curseforge.com/minecraft/mc-mods/lambdynamiclights">LambDynamicLights</a>, holding a Glow Berry Pie or Glow Berry Wine lights up the area around you.</td>
+    <td><b>Glows in your hand</b><br>With <a href="https://www.curseforge.com/minecraft/mc-mods/lambdynamiclights">LambDynamicLights</a>, holding a Glow Berry Pie, Glow Berry Wine or Glow Berry Juice lights up the area around you.</td>
   </tr>
   <tr>
     <td align="center"><img src="branding/features/thirst.gif" alt="" width="64"></td>
-    <td><b>Quenches your thirst</b><br>With <a href="https://www.curseforge.com/minecraft/mc-mods/tough-as-nails">Tough As Nails</a>, <a href="https://www.curseforge.com/minecraft/mc-mods/dehydration">Dehydration</a> or <a href="https://www.curseforge.com/minecraft/mc-mods/legendary-survival-overhaul">Legendary Survival Overhaul</a>, the drinks restore thirst as well as hunger. The wines count for as much as a water bottle, and the Sweet Berry Juice for twice that.</td>
+    <td><b>Quenches your thirst</b><br>With <a href="https://www.curseforge.com/minecraft/mc-mods/tough-as-nails">Tough As Nails</a>, <a href="https://www.curseforge.com/minecraft/mc-mods/dehydration">Dehydration</a> or <a href="https://www.curseforge.com/minecraft/mc-mods/legendary-survival-overhaul">Legendary Survival Overhaul</a>, the drinks restore thirst as well as hunger. The wines count for as much as a water bottle, and the juices for twice that.</td>
   </tr>
   <tr>
     <td align="center"><img src="branding/features/red-dye.gif" alt="" width="64"></td>
@@ -112,7 +116,7 @@ All recipes are shapeless, so the ingredients can go anywhere in the crafting gr
 brown and blue eggs.
 
 <p align="center">
-  <img src="branding/recipes.gif" alt="Sweet Berry Pie: sweet berries, egg, sugar. Glow Berry Pie: glow berries, egg, sugar. Mixed Berry Pie: sweet berries, glow berries, egg, sugar. Sweet Berry Wine: glass bottle, sugar, sweet berries. Glow Berry Wine: glass bottle, sugar, two glow berries. Sweet Berry Juice: glass bottle, two sweet berries. Red Dye: sweet berries." width="544">
+  <img src="branding/recipes.gif" alt="Sweet Berry Pie: sweet berries, egg, sugar. Glow Berry Pie: glow berries, egg, sugar. Mixed Berry Pie: sweet berries, glow berries, egg, sugar. Sweet Berry Wine: glass bottle, sugar, sweet berries. Glow Berry Wine: glass bottle, sugar, two glow berries. Sweet Berry Juice: glass bottle, two sweet berries. Glow Berry Juice: glass bottle, two glow berries. Red Dye: sweet berries." width="544">
 </p>
 
 <img src="branding/headers/food-and-effects.gif" alt="Food and Effects" width="100%">
@@ -125,8 +129,9 @@ brown and blue eggs.
 | Sweet Berry Wine | 3 (1.5 shanks) | 2.0 | Nausea (0:10), Absorption (1:00). Drinkable when full. | 16 |
 | Glow Berry Wine | 3 (1.5 shanks) | 2.0 | Nausea (0:10), Glowing (0:40), Night Vision (1:30). Drinkable when full. | 16 |
 | Sweet Berry Juice | 4 (2 shanks) | 2.4 | Regeneration (0:05) | 16 |
+| Glow Berry Juice | 4 (2 shanks) | 2.4 | Night Vision (0:45) | 16 |
 
-You'll find all six items in the **Food & Drinks** creative tab: the pies next to the Pumpkin Pie, and the drinks
+You'll find all seven items in the **Food & Drinks** creative tab: the pies next to the Pumpkin Pie, and the drinks
 next to the Honey Bottle. On 1.21.1 and 26.x they're also tagged `c:foods/pie`, `c:drinks`, `c:drinks/juice` and
 `c:drink_containing/bottle`, so other mods can recognise them.
 
@@ -207,8 +212,8 @@ Yes, and there's nothing to set up. [Diet](https://www.curseforge.com/minecraft/
 the food groups of the pies and drinks from their recipes. [Tough As
 Nails](https://www.curseforge.com/minecraft/mc-mods/tough-as-nails),
 [Dehydration](https://www.curseforge.com/minecraft/mc-mods/dehydration) and [Legendary Survival
-Overhaul](https://www.curseforge.com/minecraft/mc-mods/legendary-survival-overhaul) count the juice and the wines as
-drinks, so they restore thirst. You need to be hungry to drink the juice, but not the wines.
+Overhaul](https://www.curseforge.com/minecraft/mc-mods/legendary-survival-overhaul) count the juices and the wines as
+drinks, so they restore thirst. You need to be hungry to drink the juices, but not the wines.
 </details>
 
 <details>
@@ -224,8 +229,9 @@ Please include your Minecraft version, your loader and its version, and the `lat
 
 <img src="branding/headers/changelog.gif" alt="Changelog" width="100%">
 
-See [CHANGELOG.md](CHANGELOG.md) for all changes. Version 1.12.0 lets wandering traders sell the wines, and lets the
-drinks restore thirst with Dehydration and Legendary Survival Overhaul. Version 1.11.0 puts glow berry food in
+See [CHANGELOG.md](CHANGELOG.md) for all changes. Version 1.13.0 adds the Glow Berry Juice and puts it in mineshaft
+chests. Version 1.12.0 lets wandering traders sell the wines, and lets the drinks restore thirst with Dehydration and
+Legendary Survival Overhaul. Version 1.11.0 puts glow berry food in
 mineshaft chests and lets the drinks restore thirst with Tough As Nails. Version 1.10.0 adds the Mixed Berry Pie,
 berry food in taiga village chests, and translations into 15 languages. Version 1.9.0 rebalances the pies and the
 Sweet Berry Wine, gives the glow berry items Night Vision, and adds Sweet Berry Juice. Version 1.8.0 shows the effects

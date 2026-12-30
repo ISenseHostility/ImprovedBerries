@@ -11,7 +11,7 @@ import java.util.function.BiConsumer;
 import static isensehostility.improved_berries.ImprovedBerries.id;
 
 /**
- * Registers the six berry items. The registry names are the same as in earlier versions,
+ * Registers the seven berry items. The registry names are the same as in earlier versions,
  * so existing worlds keep their items after updating.
  */
 public final class ModItems {
@@ -22,6 +22,7 @@ public final class ModItems {
     public static final ResourceLocation SWEET_BERRY_WINE = id("sweet_berry_wine");
     public static final ResourceLocation GLOW_BERRY_WINE = id("glow_berry_wine");
     public static final ResourceLocation SWEET_BERRY_JUICE = id("sweet_berry_juice");
+    public static final ResourceLocation GLOW_BERRY_JUICE = id("glow_berry_juice");
 
     /**
      * Creates the items and hands each one to {@code registry}, which registers it with the loader's own API.
@@ -34,16 +35,17 @@ public final class ModItems {
         registry.accept(SWEET_BERRY_WINE, new DrinkItem(drinkProperties().food(ModFoods.SWEET_BERRY_WINE)));
         registry.accept(GLOW_BERRY_WINE, new DrinkItem(drinkProperties().food(ModFoods.GLOW_BERRY_WINE)));
         registry.accept(SWEET_BERRY_JUICE, new DrinkItem(drinkProperties().food(ModFoods.SWEET_BERRY_JUICE)));
+        registry.accept(GLOW_BERRY_JUICE, new DrinkItem(drinkProperties().food(ModFoods.GLOW_BERRY_JUICE)));
     }
 
     /**
      * Lists the items in the Food &amp; Drinks tab next to their vanilla counterparts: the pies after Pumpkin Pie, and
-     * the wines and the juice after Honey Bottle. {@code insertAfter} receives an item already in the tab and the item
+     * the wines and the juices after Honey Bottle. {@code insertAfter} receives an item already in the tab and the item
      * to put right after it. Each item goes after the one before it, so the pies and the drinks keep their order.
      */
     public static void addToFoodAndDrinks(BiConsumer<Item, Item> insertAfter) {
         insertAfter(insertAfter, Items.PUMPKIN_PIE, SWEET_BERRY_PIE, GLOW_BERRY_PIE, MIXED_BERRY_PIE);
-        insertAfter(insertAfter, Items.HONEY_BOTTLE, SWEET_BERRY_WINE, GLOW_BERRY_WINE, SWEET_BERRY_JUICE);
+        insertAfter(insertAfter, Items.HONEY_BOTTLE, SWEET_BERRY_WINE, GLOW_BERRY_WINE, SWEET_BERRY_JUICE, GLOW_BERRY_JUICE);
     }
 
     /**

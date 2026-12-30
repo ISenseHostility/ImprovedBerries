@@ -10,7 +10,7 @@ import net.minecraft.world.item.UseAnim;
 import net.minecraft.world.level.Level;
 
 /**
- * A bottled drink (the wines and the juice) that gives back its glass bottle, the same way a honey bottle does.
+ * A bottled drink (the wines and the juices) that gives back its glass bottle, the same way a honey bottle does.
  */
 public class DrinkItem extends BerryItem {
 

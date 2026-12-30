@@ -40,14 +40,15 @@ public final class ModLoot {
     }
 
     /**
-     * One extra roll per chest: nothing three times in four, otherwise a Glow Berry Pie (2 in 12) or a Glow Berry Wine
-     * (1 in 12). Rarer than in villages, because a mineshaft can have many chests.
+     * One extra roll per chest: nothing two times in three, otherwise a Glow Berry Pie (2 in 12), a Glow Berry Juice
+     * (1 in 12) or a Glow Berry Wine (1 in 12). Rarer than in villages, because a mineshaft can have many chests.
      */
     private static LootPool.Builder mineshaft() {
         return LootPool.lootPool()
                 .add(LootItem.lootTableItem(item(ModItems.GLOW_BERRY_PIE)).setWeight(2))
+                .add(LootItem.lootTableItem(item(ModItems.GLOW_BERRY_JUICE)).setWeight(1))
                 .add(LootItem.lootTableItem(item(ModItems.GLOW_BERRY_WINE)).setWeight(1))
-                .add(EmptyLootItem.emptyItem().setWeight(9));
+                .add(EmptyLootItem.emptyItem().setWeight(8));
     }
 
     @SuppressWarnings("deprecation") // Forge deprecates BuiltInRegistries for its own registries, which wrap it.
