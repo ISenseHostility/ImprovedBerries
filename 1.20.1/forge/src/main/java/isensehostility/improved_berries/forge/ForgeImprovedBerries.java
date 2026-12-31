@@ -42,5 +42,6 @@ public class ForgeImprovedBerries {
                 ModLoot.addPools(event.getName(), pool -> event.getTable().addPool(pool.build())));
         MinecraftForge.EVENT_BUS.addListener(EventPriority.NORMAL, false, WandererTradesEvent.class, event ->
                 ModTrades.addWanderingTraderTrades(event.getGenericTrades()::add));
+        ThirstWasTaken.register();
     }
 }

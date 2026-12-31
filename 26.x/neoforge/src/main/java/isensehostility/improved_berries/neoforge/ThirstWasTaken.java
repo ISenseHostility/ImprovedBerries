@@ -1,0 +1,62 @@
+package isensehostility.improved_berries.neoforge;
+
+import isensehostility.improved_berries.item.ModItems;
+import net.minecraft.core.registries.BuiltInRegistries;
+import net.minecraft.resources.ResourceKey;
+import net.minecraft.world.item.Item;
+import net.neoforged.bus.api.Event;
+import net.neoforged.neoforge.common.NeoForge;
+
+import java.lang.reflect.Method;
+
+/**
+ * Lets the drinks restore thirst with Thirst Was Taken and its successor Thirst Was Reclaimed. Both take thirst values
+ * from an event, which this listens to through reflection, so the mod builds and runs without them. On 26.x
+ * only Thirst Was Reclaimed exists, for 26.1.2.
+ * <p>
+ * ThirstWasTaken2 is another mod. It reads data/improved_berries/thirstwastaken2 instead.
+ */
+final class ThirstWasTaken {
+
+    /** Thirst Was Reclaimed's event first: it is the parent of the one it posts under the old name. */
+    private static final String[] EVENTS = {
+            "cn.mlus.thirst.foundation.common.event.RegisterThirstValueEvent",
+            "dev.ghen.thirst.foundation.common.event.RegisterThirstValueEvent"
+    };
+
+    /** Does nothing if neither mod is installed. They post the event once the server has started. */
+    static void register() {
+        for (String name : EVENTS) {
+            try {
+                Class<? extends Event> event = Class.forName(name, false, ThirstWasTaken.class.getClassLoader()).asSubclass(Event.class);
+                Method addDrink = event.getMethod("addDrink", Item.class, int.class, int.class);
+                NeoForge.EVENT_BUS.addListener(event, values -> addDrinks(addDrink, values));
+                return;
+            } catch (ClassNotFoundException | NoSuchMethodException e) {
+                // Not installed, or a version without this event.
+            }
+        }
+    }
+
+    /**
+     * Thirst, then "quenched", that mod's saturation. A wine restores as much as its water bottle, a juice as much as
+     * the Melon Juice of Farmer's Delight. Values that players set in that mod's config win over these.
+     */
+    private static void addDrinks(Method addDrink, Event values) {
+        add(addDrink, values, ModItems.SWEET_BERRY_WINE, 6, 8);
+        add(addDrink, values, ModItems.GLOW_BERRY_WINE, 6, 8);
+        add(addDrink, values, ModItems.SWEET_BERRY_JUICE, 8, 13);
+        add(addDrink, values, ModItems.GLOW_BERRY_JUICE, 8, 13);
+    }
+
+    private static void add(Method addDrink, Event values, ResourceKey<Item> id, int thirst, int quenched) {
+        try {
+            addDrink.invoke(values, BuiltInRegistries.ITEM.getValueOrThrow(id), thirst, quenched);
+        } catch (ReflectiveOperationException e) {
+            throw new IllegalStateException("Could not set the thirst value of " + id, e);
+        }
+    }
+
+    private ThirstWasTaken() {
+    }
+}

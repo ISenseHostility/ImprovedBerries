@@ -90,7 +90,11 @@ safe to add to an existing world.
   </tr>
   <tr>
     <td align="center"><img src="branding/features/thirst.gif" alt="" width="64"></td>
-    <td><b>Quenches your thirst</b><br>With <a href="https://www.curseforge.com/minecraft/mc-mods/tough-as-nails">Tough As Nails</a>, <a href="https://www.curseforge.com/minecraft/mc-mods/dehydration">Dehydration</a> or <a href="https://www.curseforge.com/minecraft/mc-mods/legendary-survival-overhaul">Legendary Survival Overhaul</a>, the drinks restore thirst as well as hunger. The wines count for as much as a water bottle, and the juices for twice that.</td>
+    <td><b>Quenches your thirst</b><br>With <a href="https://www.curseforge.com/minecraft/mc-mods/tough-as-nails">Tough As Nails</a>, <a href="https://www.curseforge.com/minecraft/mc-mods/thirst-was-taken">Thirst Was Taken</a>, <a href="https://www.curseforge.com/minecraft/mc-mods/dehydration">Dehydration</a> or <a href="https://www.curseforge.com/minecraft/mc-mods/legendary-survival-overhaul">Legendary Survival Overhaul</a>, the drinks restore thirst as well as hunger. The wines count for as much as a water bottle, and the juices for more: up to twice that, depending on the mod.</td>
+  </tr>
+  <tr>
+    <td align="center"><img src="branding/features/create-belt.gif" alt="" width="64"></td>
+    <td><b>Upright on belts</b><br>With <a href="https://www.curseforge.com/minecraft/mc-mods/create">Create</a>, the wines and the juices stand up on belts and depots, like potions do, instead of lying flat.</td>
   </tr>
   <tr>
     <td align="center"><img src="branding/features/red-dye.gif" alt="" width="64"></td>
@@ -210,7 +214,9 @@ NeoForge 1.20.1 still loads Forge mods, so use the Forge file. From 1.21.1 on, t
 
 Yes, and there's nothing to set up. [Diet](https://www.curseforge.com/minecraft/mc-mods/diet) (on 1.20.1) works out
 the food groups of the pies and drinks from their recipes. [Tough As
-Nails](https://www.curseforge.com/minecraft/mc-mods/tough-as-nails),
+Nails](https://www.curseforge.com/minecraft/mc-mods/tough-as-nails), [Thirst Was
+Taken](https://www.curseforge.com/minecraft/mc-mods/thirst-was-taken), its follow-ups Thirst Was Reclaimed and
+[ThirstWasTaken2](https://www.curseforge.com/minecraft/mc-mods/thirst-was-taken-2),
 [Dehydration](https://www.curseforge.com/minecraft/mc-mods/dehydration) and [Legendary Survival
 Overhaul](https://www.curseforge.com/minecraft/mc-mods/legendary-survival-overhaul) count the juices and the wines as
 drinks, so they restore thirst. You need to be hungry to drink the juices, but not the wines.
@@ -229,16 +235,17 @@ Please include your Minecraft version, your loader and its version, and the `lat
 
 <img src="branding/headers/changelog.gif" alt="Changelog" width="100%">
 
-See [CHANGELOG.md](CHANGELOG.md) for all changes. Version 1.13.0 adds the Glow Berry Juice and puts it in mineshaft
-chests. Version 1.12.0 lets wandering traders sell the wines, and lets the drinks restore thirst with Dehydration and
-Legendary Survival Overhaul. Version 1.11.0 puts glow berry food in
-mineshaft chests and lets the drinks restore thirst with Tough As Nails. Version 1.10.0 adds the Mixed Berry Pie,
-berry food in taiga village chests, and translations into 15 languages. Version 1.9.0 rebalances the pies and the
-Sweet Berry Wine, gives the glow berry items Night Vision, and adds Sweet Berry Juice. Version 1.8.0 shows the effects
-in the tooltip, makes the pies compostable, and adds the Wine Tasting advancement and LambDynamicLights support.
-Version 1.7.0 no longer needs Balm, adds Forge on 26.1 and 26.2, and moves the items next to their vanilla
-counterparts in the creative menu. Version 1.6.2 adds Minecraft 26.4.1. Version 1.6.1 is a small fix release for every
-Minecraft version. Version 1.6.0 adds Minecraft 26.1 to 26.4. Version 1.5.0 was a full rewrite with several bug fixes.
+See [CHANGELOG.md](CHANGELOG.md) for all changes. Version 1.14.0 lets the drinks restore thirst with Thirst Was Taken
+and its follow-ups, and stands them upright on Create's belts. Version 1.13.0 adds the Glow Berry Juice and puts it
+in mineshaft chests. Version 1.12.0 lets wandering traders sell the wines, and lets the drinks restore thirst with
+Dehydration and Legendary Survival Overhaul. Version 1.11.0 puts glow berry food in mineshaft chests and lets the
+drinks restore thirst with Tough As Nails. Version 1.10.0 adds the Mixed Berry Pie, berry food in taiga village
+chests, and translations into 15 languages. Version 1.9.0 rebalances the pies and the Sweet Berry Wine, gives the
+glow berry items Night Vision, and adds Sweet Berry Juice. Version 1.8.0 shows the effects in the tooltip, makes the
+pies compostable, and adds the Wine Tasting advancement and LambDynamicLights support. Version 1.7.0 no longer needs
+Balm, adds Forge on 26.1 and 26.2, and moves the items next to their vanilla counterparts in the creative menu.
+Version 1.6.2 adds Minecraft 26.4.1. Version 1.6.1 is a small fix release for every Minecraft version. Version 1.6.0
+adds Minecraft 26.1 to 26.4. Version 1.5.0 was a full rewrite with several bug fixes.
 
 ## Building from source
 

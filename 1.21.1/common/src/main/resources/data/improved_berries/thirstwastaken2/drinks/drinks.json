@@ -1,0 +1,8 @@
+{
+  "values": {
+    "improved_berries:sweet_berry_wine": { "thirst": 6, "quenched": 4 },
+    "improved_berries:glow_berry_wine": { "thirst": 6, "quenched": 4 },
+    "improved_berries:sweet_berry_juice": { "thirst": 8, "quenched": 8 },
+    "improved_berries:glow_berry_juice": { "thirst": 8, "quenched": 8 }
+  }
+}

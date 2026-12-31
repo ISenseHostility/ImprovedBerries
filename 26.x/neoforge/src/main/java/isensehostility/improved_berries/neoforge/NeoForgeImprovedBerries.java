@@ -27,6 +27,7 @@ public class NeoForgeImprovedBerries {
         });
         NeoForge.EVENT_BUS.addListener(LootTableLoadEvent.class, event ->
                 ModLoot.addPools(event.getName(), pool -> event.getTable().addPool(pool.build())));
+        ThirstWasTaken.register();
     }
 
     /** NeoForge refuses to insert after an item the tab doesn't list, so such an item goes at the end of the tab. */

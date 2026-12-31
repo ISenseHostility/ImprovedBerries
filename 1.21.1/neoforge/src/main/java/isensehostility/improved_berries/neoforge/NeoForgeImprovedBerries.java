@@ -31,6 +31,7 @@ public class NeoForgeImprovedBerries {
                 ModLoot.addPools(event.getName(), pool -> event.getTable().addPool(pool.build())));
         NeoForge.EVENT_BUS.addListener(WandererTradesEvent.class, event ->
                 ModTrades.addWanderingTraderTrades(event.getGenericTrades()::add));
+        ThirstWasTaken.register();
     }
 
     /** NeoForge refuses to insert after an item the tab doesn't list, so such an item goes at the end of the tab. */

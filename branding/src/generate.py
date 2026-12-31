@@ -966,6 +966,43 @@ def icon_thirst(at=0):
     return cv
 
 
+def icon_belt(at=0):
+    """A wine and a juice standing on a mechanical belt, for the Create row. The belt runs under them and its shafts
+    turn."""
+    cv = Canvas(16, 16)
+    rows = ["................",
+            "...cc.....cc....",
+            "...CC.....CC....",
+            "..kGGk...kGGk...",
+            "..kGgk...kGgk...",
+            ".kGrrRk.kGoyYk..",
+            ".kRrrrk.kYyoyk..",
+            ".krrrdk.kyoydk..",
+            ".kkkkkk.kkkkkk..",
+            "ssssssssssssssss",
+            "sTTTTTTTTTTTTTTs",
+            "sMMMMMMMMMMMMMMs",
+            "sMssMMMMMMMMssMs",
+            "sMssMMMMMMMMssMs",
+            "ssssssssssssssss",
+            "................"]
+    cv.sprite(rows, {"k": C("2a1830"), "c": C("8a5a30"), "C": C("b98148"), "G": C("dff0f4"), "g": C("a9c4cc"),
+                     "R": C("ff6e6e"), "r": C("d83838"), "d": C("8c1c24"), "Y": C("ffe97c"), "y": C("f4c05e"),
+                     "o": C("e59a35"), "s": C("1c1c22"), "T": C("6a6a74"), "M": C("3c3c46")}, 0, 0)
+    cv.sprite(["d"], {"d": C("a8601c")}, 12, 7)
+    for x in range(1, 15):  # the ribs of the belt go to the right on top and come back below
+        if (x - at) % 4 == 0:
+            cv.put(x, 10, C("9a9aa6"))
+        if (x + at) % 4 == 0:
+            cv.put(x, 11, C("2c2c34"))
+    turn = ((0, 0), (1, 0), (1, 1), (0, 1))[at % 4]
+    for x in (2, 12):
+        cv.rect(x, 12, 2, 2, C("8c6a3c"))
+        cv.put(x + turn[0], 12 + turn[1], C("e0b878"))
+    S.glint(cv, at - 8, keep=S.outline(cv), strength=0.35)
+    return cv
+
+
 def icon_trader(at=0):
     """A wandering trader's face under its blue hood, for the trades row. He looks around, blinks and raises his brow."""
     cv = Canvas(16, 16)
@@ -1250,6 +1287,7 @@ def main():
         "mineshaft-minecart": icon_minecart,
         "wandering-trader": icon_trader,
         "thirst": icon_thirst,
+        "create-belt": icon_belt,
         "translations": icon_languages,
         "loaders": icon_loaders,
     }

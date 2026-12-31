@@ -3,6 +3,28 @@
 All notable changes to Improved Berries are listed here. The publish workflow copies the section that matches
 `mod_version` into the release notes on CurseForge, so keep the `## [x.y.z]` headings intact.
 
+## [1.14.0] - 2026-12-31
+
+The drinks quench your thirst with Thirst Was Taken, and stand upright on Create's belts.
+
+### Added
+- With [Thirst Was Taken](https://www.curseforge.com/minecraft/mc-mods/thirst-was-taken) (Forge 1.20.1 and NeoForge
+  1.21.1), the drinks now restore thirst. Before, they restored none unless you added them to that mod's config
+  yourself. The wines restore 6 thirst, as much as a water bottle, and the juices 8, as much as Farmer's Delight's Melon
+  Juice. Values you already set in that mod's config are kept.
+- The same goes for its follow-up Thirst Was Reclaimed (Forge 1.20.1, NeoForge 1.21.1 and NeoForge 26.1.2).
+- With [ThirstWasTaken2](https://www.curseforge.com/minecraft/mc-mods/thirst-was-taken-2) (Fabric, Forge and NeoForge,
+  1.20.1 to 26.3), the wines restore 6 thirst and the juices 8. On 1.20.1 they restored none. On newer versions, that mod
+  already counted all four as plain water, 6 thirst, so there only the juices change.
+- With [Create](https://www.curseforge.com/minecraft/mc-mods/create) (1.20.1 and 1.21.1), the wines and the juices now
+  stand upright on belts and depots, like potions and honey bottles, instead of lying flat. This also works with Create
+  Fly on Fabric 26.1.2 to 26.3.
+
+### Notes
+- Food values, effects and recipes are unchanged.
+- All of these mods are optional. Without them, nothing changes in game.
+- Every Minecraft version gets 1.14.0.
+
 ## [1.13.0] - 2026-12-30
 
 A glow berry drink without the dizzy spell.
