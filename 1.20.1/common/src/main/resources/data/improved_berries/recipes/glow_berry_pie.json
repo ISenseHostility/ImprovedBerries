@@ -6,7 +6,7 @@
       "item": "minecraft:glow_berries"
     },
     {
-      "item": "minecraft:egg"
+      "tag": "improved_berries:eggs"
     },
     {
       "item": "minecraft:sugar"

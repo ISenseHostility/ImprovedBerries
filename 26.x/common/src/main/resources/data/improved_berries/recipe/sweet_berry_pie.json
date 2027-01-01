@@ -2,7 +2,7 @@
   "type": "minecraft:crafting_shapeless",
   "ingredients": [
     "minecraft:sweet_berries",
-    "#minecraft:eggs",
+    "#improved_berries:eggs",
     "minecraft:sugar"
   ],
   "result": {

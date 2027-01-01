@@ -3,6 +3,23 @@
 All notable changes to Improved Berries are listed here. The publish workflow copies the section that matches
 `mod_version` into the release notes on CurseForge, so keep the `## [x.y.z]` headings intact.
 
+## [1.15.0] - 2027-01-01
+
+Glow berry food in ancient cities, and pies made with other mods' eggs.
+
+### Added
+- Ancient cities now stock glow berry food: a third of their chests hold a Glow Berry Pie (1 in 6), a Glow Berry Juice
+  (1 in 12) or a Glow Berry Wine (1 in 12), on top of the usual loot. These are the same chances as in mineshafts. Chests
+  that haven't been opened yet get it in existing worlds too.
+- The three pies can now be made with eggs from other mods, such as the duck eggs of
+  [Naturalist](https://www.curseforge.com/minecraft/mc-mods/naturalist). Before, 1.20.1 and 1.21.1 only took the normal
+  egg, and 26.x only eggs in the game's own egg tag. Now any egg that its mod adds to `c:eggs`, `forge:eggs` or
+  `minecraft:eggs` works, on every Minecraft version.
+
+### Notes
+- Food values and effects are unchanged, and the pies still take the normal egg.
+- Every Minecraft version gets 1.15.0.
+
 ## [1.14.0] - 2026-12-31
 
 The drinks quench your thirst with Thirst Was Taken, and stand upright on Create's belts.

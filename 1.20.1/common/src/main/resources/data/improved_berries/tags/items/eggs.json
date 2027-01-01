@@ -1,0 +1,17 @@
+{
+  "values": [
+    "minecraft:egg",
+    {
+      "id": "#minecraft:eggs",
+      "required": false
+    },
+    {
+      "id": "#c:eggs",
+      "required": false
+    },
+    {
+      "id": "#forge:eggs",
+      "required": false
+    }
+  ]
+}

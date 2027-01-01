@@ -936,6 +936,38 @@ def icon_minecart(at=0):
     return cv
 
 
+def icon_sculk_chest(at=0):
+    """A chest that sculk is growing over, with glow berries on the lid, for the ancient city loot row. A pulse of light
+    runs through the sculk, and the berries light up as it passes."""
+    cv = Canvas(16, 16)
+    rows = ["................",
+            "....oO..........",
+            "..kkkkkkkkkkkk..",
+            ".kLLLLLLLLLLssk.",
+            ".kLPPPPPPPPPPsk.",
+            ".kLPPPPPPPPPPDk.",
+            ".kkkkkkGGkkkkkk.",
+            ".kLPPPPGgPPPPDk.",
+            ".ksPPPPggPPPPDk.",
+            ".kssPPPPPPPPPsk.",
+            ".ksSsPPPPPPPssk.",
+            "ksssssPsPPssSsk.",
+            "kssSsssssssssssk",
+            "ksssssSssssSsssk",
+            ".kkkkkkkkkkkkkk.",
+            "................"]
+    cv.sprite(rows, {"k": C("0a1a22"), "L": C("c08a48"), "P": C("9a6a32"), "D": C("6a4520"), "G": C("e0e0e0"),
+                     "g": C("8a8a8a"), "o": C("d9750f"), "O": C("ffd45c"), "s": C("0f3a47"), "S": C("1f8a94")}, 0, 0)
+    # The specks light up one after another, from left to right.
+    for i, (x, y) in enumerate(((3, 10), (3, 12), (6, 13), (11, 13), (12, 11))):
+        light = {0: 0.5, 1: 1, 2: 1, 3: 0.5}.get(at - 4 - i * 2, 0)
+        cv.put(x, y, mix(C("1f8a94"), C("7ff5ea"), light))
+    if 9 <= at < 19:
+        cv.put(4, 1, S.GLOW["light"])
+        cv.put(5, 1, S.GLOW["spec"])
+    return cv
+
+
 def icon_thirst(at=0):
     """A water drop, for the thirst mods row. It runs dry and fills up again."""
     cv = Canvas(16, 16)
@@ -1285,6 +1317,7 @@ def main():
         "recipe-book": icon_book,
         "village-chest": icon_chest,
         "mineshaft-minecart": icon_minecart,
+        "ancient-city-chest": icon_sculk_chest,
         "wandering-trader": icon_trader,
         "thirst": icon_thirst,
         "create-belt": icon_belt,

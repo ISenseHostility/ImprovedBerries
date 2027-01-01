@@ -69,6 +69,10 @@ safe to add to an existing world.
     <td><b>Found in mineshafts</b><br>Mineshafts are where the game already hides glow berries. About one in three of their chest minecarts now also holds a Glow Berry Pie or, more rarely, a Glow Berry Juice or a Glow Berry Wine, just when you could use the Night Vision.</td>
   </tr>
   <tr>
+    <td align="center"><img src="branding/features/ancient-city-chest.gif" alt="" width="64"></td>
+    <td><b>Found in ancient cities</b><br>Ancient city chests can hold glow berries too, so they get the same: about one chest in three also holds a Glow Berry Pie or, more rarely, a Glow Berry Juice or a Glow Berry Wine. The Night Vision helps in the deep dark.</td>
+  </tr>
+  <tr>
     <td align="center"><img src="branding/features/wandering-trader.gif" alt="" width="64"></td>
     <td><b>Sold by wandering traders</b><br>The wandering trader sometimes brings a Sweet Berry Wine or a Glow Berry Wine along, for 2 emeralds a bottle.</td>
   </tr>
@@ -117,7 +121,8 @@ safe to add to an existing world.
 <img src="branding/headers/recipes.gif" alt="Recipes" width="100%">
 
 All recipes are shapeless, so the ingredients can go anywhere in the crafting grid. On 26.x, the pies also take
-brown and blue eggs.
+brown and blue eggs. Eggs from other mods work too, such as the duck eggs of
+[Naturalist](https://www.curseforge.com/minecraft/mc-mods/naturalist), as long as that mod tags them as eggs.
 
 <p align="center">
   <img src="branding/recipes.gif" alt="Sweet Berry Pie: sweet berries, egg, sugar. Glow Berry Pie: glow berries, egg, sugar. Mixed Berry Pie: sweet berries, glow berries, egg, sugar. Sweet Berry Wine: glass bottle, sugar, sweet berries. Glow Berry Wine: glass bottle, sugar, two glow berries. Sweet Berry Juice: glass bottle, two sweet berries. Glow Berry Juice: glass bottle, two glow berries. Red Dye: sweet berries." width="544">
@@ -190,7 +195,7 @@ old values, version 1.8.0 stays available.
 </details>
 
 <details>
-<summary><b>Do villages and mineshafts in my existing world get the loot?</b></summary>
+<summary><b>Do villages, mineshafts and ancient cities in my existing world get the loot?</b></summary>
 
 Yes, as long as nobody has opened the chest yet: the game picks a chest's loot the first time it's opened. Chests
 that were already opened keep what they had.
@@ -235,7 +240,8 @@ Please include your Minecraft version, your loader and its version, and the `lat
 
 <img src="branding/headers/changelog.gif" alt="Changelog" width="100%">
 
-See [CHANGELOG.md](CHANGELOG.md) for all changes. Version 1.14.0 lets the drinks restore thirst with Thirst Was Taken
+See [CHANGELOG.md](CHANGELOG.md) for all changes. Version 1.15.0 puts glow berry food in ancient city chests and
+lets you bake the pies with eggs from other mods. Version 1.14.0 lets the drinks restore thirst with Thirst Was Taken
 and its follow-ups, and stands them upright on Create's belts. Version 1.13.0 adds the Glow Berry Juice and puts it
 in mineshaft chests. Version 1.12.0 lets wandering traders sell the wines, and lets the drinks restore thirst with
 Dehydration and Legendary Survival Overhaul. Version 1.11.0 puts glow berry food in mineshaft chests and lets the
