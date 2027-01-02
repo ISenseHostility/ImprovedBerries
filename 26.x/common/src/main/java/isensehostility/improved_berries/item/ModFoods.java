@@ -101,6 +101,18 @@ public final class ModFoods {
             .onConsume(new ApplyStatusEffectsConsumeEffect(new MobEffectInstance(MobEffects.NIGHT_VISION, 900, 0)))
             .build();
 
+    /**
+     * As filling as the juices. Fire Resistance is short, so it gets you out of a fire but doesn't replace the potion
+     * (3 minutes). Only when hungry, so a stack of it can't be eaten to stay fireproof.
+     */
+    public static final FoodProperties SWEET_BERRY_SORBET = new FoodProperties.Builder()
+            .nutrition(4)
+            .saturationModifier(0.3F)
+            .build();
+    public static final Consumable SWEET_BERRY_SORBET_CONSUMABLE = Consumables.defaultFood()
+            .onConsume(new ApplyStatusEffectsConsumeEffect(new MobEffectInstance(MobEffects.FIRE_RESISTANCE, 300, 0)))
+            .build();
+
     private ModFoods() {
     }
 }

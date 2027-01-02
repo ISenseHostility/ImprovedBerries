@@ -435,6 +435,16 @@ def icon_potion(name, at=0):
     return cv
 
 
+def icon_sorbet(name, at=0):
+    """A sorbet from the game: a gleam runs over the bowl while ice crystals glitter in it."""
+    cv = as_canvas(tex(name))
+    S.glint(cv, at - 1, keep=S.outline(cv), strength=0.35)
+    for x, y, first in ((5, 7, 3), (10, 8, 6), (7, 6, 9), (4, 9, 12), (11, 7, 14)):
+        light = {0: 0.5, 1: 1, 2: 0.5}.get(at - first, 0)
+        cv.put(x, y, mix(cv.get(x, y), C("ffffff"), light))
+    return cv
+
+
 def steaming_pie(at=0):
     cv = Canvas(16, 16, PANEL)
     cv.paste(icon_pie("glow_berry_pie", at), 0, 0)
@@ -902,6 +912,68 @@ def icon_chest(at=0):
     return cv
 
 
+def icon_snowy_chest(at=0):
+    """A chest with snow on its lid, for the snowy village loot row. Snow glitters on it, and a gleam runs over the
+    wood."""
+    cv = Canvas(16, 16)
+    rows = ["................",
+            "....kkkkkkk.....",
+            "..kkWWWWWWWkkk..",
+            ".kWWWWWWWWWWWWk.",
+            ".kWWsWWWWsWWWsk.",
+            ".ksPsWWsPPsWsDk.",
+            ".kkksskGGkkskkk.",
+            ".kLPPPPGgPPPPDk.",
+            ".kLPPPPggPPPPDk.",
+            ".kLPPPPPPPPPPDk.",
+            ".kLPPPPPPPPPPDk.",
+            ".kLPPPPPPPPPPDk.",
+            "kWsDDDDDDDDDWWsk",
+            "kWWskkkkkkkWWWsk",
+            ".kkk.......kkkk.",
+            "................"]
+    cv.sprite(rows, {"k": C("2a1a0c"), "L": C("c08a48"), "P": C("9a6a32"), "D": C("6a4520"), "G": C("e0e0e0"),
+                     "g": C("8a8a8a"), "W": C("f4faff"), "s": C("b4cbe4")}, 0, 0)
+    S.glint(cv, at - 8, keep={(x, y) for x in range(16) for y in range(7)} | S.outline(cv), color=C("ffe58a"),
+            strength=0.4)
+    for x, y, first in ((5, 3, 2), (10, 3, 5), (7, 4, 8), (12, 4, 11), (1, 13, 14), (12, 13, 17)):
+        light = {0: 0.5, 1: 1, 2: 0.5}.get(at - first, 0)
+        cv.put(x, y, mix(cv.get(x, y), C("6fc4ff"), light))
+    return cv
+
+
+def icon_thermometer(at=0):
+    """A thermometer next to a snowflake, for the cooling row. The red column sinks, then rises again."""
+    cv = Canvas(16, 16)
+    rows = ["..kkk...........",
+            ".kwwwk...b......",
+            ".kweek.b.b.b....",
+            ".kwewk..bbb.....",
+            ".kweek.bbBbb....",
+            ".kwewk..bbb.....",
+            ".kweek.b.b.b....",
+            ".kwewk...b......",
+            ".kweek..........",
+            ".kwewk..........",
+            "kkweekk.........",
+            "krRrrrk.........",
+            "kRhRrrk.........",
+            "krRrrrk.........",
+            ".krrrk..........",
+            "..kkk..........."]
+    cv.sprite(rows, {"k": C("2c2f3a"), "w": C("eaf3fb"), "e": C("9fb0c4"), "r": C("b4203a"), "R": C("e23a4c"),
+                     "h": C("ffb0a8"), "b": C("8fd0ff"), "B": C("ffffff")}, 0, 0)
+    top = 3 + {3: 1, 4: 2, 5: 3, 6: 4, 7: 5, 18: 4, 19: 3, 20: 2, 21: 1}.get(at, 6 if 8 <= at < 18 else 0)
+    for y in range(top, 11):
+        cv.put(3, y, C("e23a4c"))
+    for x, y in ((9, 1), (7, 2), (11, 2), (9, 7), (7, 6), (11, 6)):
+        if 8 <= at < 18 and at % 4 < 2:
+            cv.put(x, y, C("ffffff"))
+    centered = Canvas(16, 16)
+    centered.paste(cv, 2, 0)
+    return centered
+
+
 def icon_minecart(at=0):
     """A chest minecart with glow berries on the lid, for the mineshaft loot row. Its wheels turn, and it rolls past a
     light."""
@@ -1162,6 +1234,7 @@ RECIPES = [
     ("Glow Berry Wine", ["glass_bottle", "sugar", "glow_berries", "glow_berries"], "glow_berry_wine"),
     ("Sweet Berry Juice", ["glass_bottle", "sweet_berries", "sweet_berries"], "sweet_berry_juice"),
     ("Glow Berry Juice", ["glass_bottle", "glow_berries", "glow_berries"], "glow_berry_juice"),
+    ("Sweet Berry Sorbet", ["bowl", "snowball", "sugar", "sweet_berries"], "sweet_berry_sorbet"),
     ("Red Dye", ["sweet_berries"], "red_dye"),
 ]
 
@@ -1195,6 +1268,8 @@ def arrow(cv, x, y, color=CREAM[1], light=0):
 def recipe_icon(name, at=0):
     if name in S.INGREDIENTS:
         return S.INGREDIENTS[name](at)
+    if name.endswith("sorbet"):
+        return icon_sorbet(name, at)
     return icon_pie(name, at) if name.endswith("pie") else icon_potion(name, at)
 
 
@@ -1308,6 +1383,7 @@ def main():
         "glow-berry-wine": lambda at: icon_potion("glow_berry_wine", at),
         "sweet-berry-juice": lambda at: icon_potion("sweet_berry_juice", at),
         "glow-berry-juice": lambda at: icon_potion("glow_berry_juice", at),
+        "sweet-berry-sorbet": lambda at: icon_sorbet("sweet_berry_sorbet", at),
         "red-dye": S.icon_red_dye,
         "glass-bottle": S.icon_bottle,
         "tooltip": icon_tooltip,
@@ -1316,11 +1392,13 @@ def main():
         "dynamic-lights": icon_glow_light,
         "recipe-book": icon_book,
         "village-chest": icon_chest,
+        "snowy-chest": icon_snowy_chest,
         "mineshaft-minecart": icon_minecart,
         "ancient-city-chest": icon_sculk_chest,
         "wandering-trader": icon_trader,
         "thirst": icon_thirst,
         "create-belt": icon_belt,
+        "cooling": icon_thermometer,
         "translations": icon_languages,
         "loaders": icon_loaders,
     }

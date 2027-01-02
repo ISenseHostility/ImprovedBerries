@@ -479,11 +479,53 @@ def icon_red_dye(at=0):
     return cv
 
 
+def icon_bowl(at=0):
+    """The bowl rocks, then a gleam runs over the wood."""
+    cv = Canvas(16, 16)
+    rows = ["................",
+            "................",
+            "................",
+            "................",
+            "................",
+            "...kkkkkkkkkk...",
+            "..kLLddddddLLk..",
+            ".kLddddddddddLk.",
+            ".kLLLddddddLMDk.",
+            ".kLLMLLLLLLMMDk.",
+            "..kLMMMMMMMDDk..",
+            "..kLMMMMMMDDDk..",
+            "...kMMMMMDDDk...",
+            "....kkMDDDkk....",
+            "......kkkk......",
+            "................"]
+    cv.sprite(rows, {"k": C("3a230f"), "L": C("b98a58"), "M": C("8a5f34"), "D": C("6a4522"), "d": C("54351a")}, 0, 0)
+    glint(cv, at - 7, keep=outline(cv), strength=0.35)
+    rocking = Canvas(16, 16)
+    paste_leaning(rocking, cv, 0, 0, {2: 1, 3: 1, 5: -1, 6: -1}.get(at, 0))
+    return rocking
+
+
+def icon_snowball(at=0):
+    """The snowball hops, and snow glitters on it."""
+    cv = Canvas(16, 16)
+    snow = dict(out=C("6f86a8"), dark=C("b4cbe4"), base=C("e2eefa"), light=C("ffffff"), spec=C("ffffff"))
+    up = hop(at, 2)
+    shade_blob(cv, disc_mask(11), snow, 3, 3 - up)
+    for (x, y) in [(9, 6), (6, 9), (10, 10), (8, 12)]:
+        cv.put(x, y - up, C("9db8d6"))
+    for x, y, first in ((7, 6, 8), (10, 8, 11), (7, 10, 14)):
+        if at - first in (0, 1, 2):
+            cv.put(x, y, C("8fd0ff") if at - first == 1 else C("c4e6ff"))
+    return cv
+
+
 INGREDIENTS = {
     "sweet_berries": icon_sweet_berries,
     "glow_berries": icon_glow_berries,
     "egg": icon_egg,
     "sugar": icon_sugar,
     "glass_bottle": icon_bottle,
+    "bowl": icon_bowl,
+    "snowball": icon_snowball,
     "red_dye": icon_red_dye,
 }

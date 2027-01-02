@@ -14,8 +14,8 @@ import java.util.function.Consumer;
 
 /**
  * Puts berry food in chests where the game already puts berries: sweet berry food in the houses of taiga villages, and
- * glow berry food in ancient cities and the chest minecarts of abandoned mineshafts. Each loader calls
- * {@link #addPools} for every loot table it loads.
+ * glow berry food in ancient cities and the chest minecarts of abandoned mineshafts. Snowy villages have snow instead
+ * of berries, so their houses get the sorbet. Each loader calls {@link #addPools} for every loot table it loads.
  */
 public final class ModLoot {
 
@@ -23,6 +23,8 @@ public final class ModLoot {
     public static void addPools(Identifier table, Consumer<LootPool.Builder> addPool) {
         if (table.equals(BuiltInLootTables.VILLAGE_TAIGA_HOUSE.identifier())) {
             addPool.accept(taigaHouse());
+        } else if (table.equals(BuiltInLootTables.VILLAGE_SNOWY_HOUSE.identifier())) {
+            addPool.accept(snowyHouse());
         } else if (table.equals(BuiltInLootTables.ABANDONED_MINESHAFT.identifier())
                 || table.equals(BuiltInLootTables.ANCIENT_CITY.identifier())) {
             addPool.accept(glowBerryFood());
@@ -39,6 +41,13 @@ public final class ModLoot {
                 .add(LootItem.lootTableItem(item(ModItems.SWEET_BERRY_JUICE)).setWeight(2))
                 .add(LootItem.lootTableItem(item(ModItems.SWEET_BERRY_WINE)).setWeight(1))
                 .add(EmptyLootItem.emptyItem().setWeight(6));
+    }
+
+    /** One extra roll per chest: a Sweet Berry Sorbet one time in four, otherwise nothing. */
+    private static LootPool.Builder snowyHouse() {
+        return LootPool.lootPool()
+                .add(LootItem.lootTableItem(item(ModItems.SWEET_BERRY_SORBET)).setWeight(1))
+                .add(EmptyLootItem.emptyItem().setWeight(3));
     }
 
     /**

@@ -19,8 +19,8 @@
 <img src="branding/headers/about.gif" alt="About" width="100%">
 
 Berry bushes deserve better than a snack. **Improved Berries** lets you bake sweet berries and glow berries into
-filling pies, brew them into wines with a kick, or press them into juice. Everything is crafted from things you
-already have early on: berries, eggs, sugar and glass bottles.
+filling pies, brew them into wines with a kick, press them into juice, or chill them into sorbet. Everything is crafted
+from things you already have early on: berries, eggs, sugar, snow, bowls and glass bottles.
 
 It is a small, vanilla-friendly food mod. It adds no new blocks, no new mobs and no world generation, and it is
 safe to add to an existing world.
@@ -57,12 +57,20 @@ safe to add to an existing world.
     <td><b>Glow Berry Juice</b><br>Night Vision for 45 seconds with no dizzy spell. Unlike the pie and the wine, it doesn't make you glow, so it won't give you away to other players.</td>
   </tr>
   <tr>
+    <td align="center"><img src="branding/features/sweet-berry-sorbet.gif" alt="" width="64"></td>
+    <td><b>Sweet Berry Sorbet</b><br>Snow, sugar and sweet berries in a bowl. It gives Fire Resistance for 15 seconds, enough to get you out of a fire. It stacks to 16 and hands back its bowl.</td>
+  </tr>
+  <tr>
     <td align="center"><img src="branding/features/glass-bottle.gif" alt="" width="64"></td>
     <td><b>Bottles come back</b><br>The wines and the juices stack to 16 and hand back their glass bottle. If your inventory is full, the bottle drops at your feet.</td>
   </tr>
   <tr>
     <td align="center"><img src="branding/features/village-chest.gif" alt="" width="64"></td>
     <td><b>Found in taiga villages</b><br>Half the house chests in taiga villages, where sweet berry bushes grow, hold a Sweet Berry Pie, a Sweet Berry Juice or, more rarely, a Sweet Berry Wine.</td>
+  </tr>
+  <tr>
+    <td align="center"><img src="branding/features/snowy-chest.gif" alt="" width="64"></td>
+    <td><b>Found in snowy villages</b><br>No berries grow there, but there's plenty of snow: one in four house chests in snowy villages also holds a Sweet Berry Sorbet.</td>
   </tr>
   <tr>
     <td align="center"><img src="branding/features/mineshaft-minecart.gif" alt="" width="64"></td>
@@ -78,7 +86,7 @@ safe to add to an existing world.
   </tr>
   <tr>
     <td align="center"><img src="branding/features/tooltip.gif" alt="" width="64"></td>
-    <td><b>Effects in the tooltip</b><br>Hover over a pie, wine or juice to see its effects, the way potions show theirs. The lines use the game's own effect names, so they appear in your language.</td>
+    <td><b>Effects in the tooltip</b><br>Hover over a pie, wine, juice or sorbet to see its effects, the way potions show theirs. The lines use the game's own effect names, so they appear in your language.</td>
   </tr>
   <tr>
     <td align="center"><img src="branding/features/composter.gif" alt="" width="64"></td>
@@ -95,6 +103,10 @@ safe to add to an existing world.
   <tr>
     <td align="center"><img src="branding/features/thirst.gif" alt="" width="64"></td>
     <td><b>Quenches your thirst</b><br>With <a href="https://www.curseforge.com/minecraft/mc-mods/tough-as-nails">Tough As Nails</a>, <a href="https://www.curseforge.com/minecraft/mc-mods/thirst-was-taken">Thirst Was Taken</a>, <a href="https://www.curseforge.com/minecraft/mc-mods/dehydration">Dehydration</a> or <a href="https://www.curseforge.com/minecraft/mc-mods/legendary-survival-overhaul">Legendary Survival Overhaul</a>, the drinks restore thirst as well as hunger. The wines count for as much as a water bottle, and the juices for more: up to twice that, depending on the mod.</td>
+  </tr>
+  <tr>
+    <td align="center"><img src="branding/features/cooling.gif" alt="" width="64"></td>
+    <td><b>Cools you down</b><br>With <a href="https://www.curseforge.com/minecraft/mc-mods/tough-as-nails">Tough As Nails</a> or <a href="https://www.curseforge.com/minecraft/mc-mods/legendary-survival-overhaul">Legendary Survival Overhaul</a>, a Sweet Berry Sorbet cools you down in hot places, like the ice creams those mods know.</td>
   </tr>
   <tr>
     <td align="center"><img src="branding/features/create-belt.gif" alt="" width="64"></td>
@@ -125,7 +137,7 @@ brown and blue eggs. Eggs from other mods work too, such as the duck eggs of
 [Naturalist](https://www.curseforge.com/minecraft/mc-mods/naturalist), as long as that mod tags them as eggs.
 
 <p align="center">
-  <img src="branding/recipes.gif" alt="Sweet Berry Pie: sweet berries, egg, sugar. Glow Berry Pie: glow berries, egg, sugar. Mixed Berry Pie: sweet berries, glow berries, egg, sugar. Sweet Berry Wine: glass bottle, sugar, sweet berries. Glow Berry Wine: glass bottle, sugar, two glow berries. Sweet Berry Juice: glass bottle, two sweet berries. Glow Berry Juice: glass bottle, two glow berries. Red Dye: sweet berries." width="544">
+  <img src="branding/recipes.gif" alt="Sweet Berry Pie: sweet berries, egg, sugar. Glow Berry Pie: glow berries, egg, sugar. Mixed Berry Pie: sweet berries, glow berries, egg, sugar. Sweet Berry Wine: glass bottle, sugar, sweet berries. Glow Berry Wine: glass bottle, sugar, two glow berries. Sweet Berry Juice: glass bottle, two sweet berries. Glow Berry Juice: glass bottle, two glow berries. Sweet Berry Sorbet: bowl, snowball, sugar, sweet berries. Red Dye: sweet berries." width="544">
 </p>
 
 <img src="branding/headers/food-and-effects.gif" alt="Food and Effects" width="100%">
@@ -139,10 +151,11 @@ brown and blue eggs. Eggs from other mods work too, such as the duck eggs of
 | Glow Berry Wine | 3 (1.5 shanks) | 2.0 | Nausea (0:10), Glowing (0:40), Night Vision (1:30). Drinkable when full. | 16 |
 | Sweet Berry Juice | 4 (2 shanks) | 2.4 | Regeneration (0:05) | 16 |
 | Glow Berry Juice | 4 (2 shanks) | 2.4 | Night Vision (0:45) | 16 |
+| Sweet Berry Sorbet | 4 (2 shanks) | 2.4 | Fire Resistance (0:15) | 16 |
 
-You'll find all seven items in the **Food & Drinks** creative tab: the pies next to the Pumpkin Pie, and the drinks
-next to the Honey Bottle. On 1.21.1 and 26.x they're also tagged `c:foods/pie`, `c:drinks`, `c:drinks/juice` and
-`c:drink_containing/bottle`, so other mods can recognise them.
+You'll find all eight items in the **Food & Drinks** creative tab: the pies next to the Pumpkin Pie, the sorbet next to
+the Rabbit Stew, and the drinks next to the Honey Bottle. On 1.21.1 and 26.x they're also tagged `c:foods`,
+`c:foods/pie`, `c:drinks`, `c:drinks/juice` and `c:drink_containing/bottle`, so other mods can recognise them.
 
 <img src="branding/headers/installation.gif" alt="Installation" width="100%">
 
@@ -240,7 +253,8 @@ Please include your Minecraft version, your loader and its version, and the `lat
 
 <img src="branding/headers/changelog.gif" alt="Changelog" width="100%">
 
-See [CHANGELOG.md](CHANGELOG.md) for all changes. Version 1.15.0 puts glow berry food in ancient city chests and
+See [CHANGELOG.md](CHANGELOG.md) for all changes. Version 1.16.0 adds the Sweet Berry Sorbet and puts it in snowy
+village chests. Version 1.15.0 puts glow berry food in ancient city chests and
 lets you bake the pies with eggs from other mods. Version 1.14.0 lets the drinks restore thirst with Thirst Was Taken
 and its follow-ups, and stands them upright on Create's belts. Version 1.13.0 adds the Glow Berry Juice and puts it
 in mineshaft chests. Version 1.12.0 lets wandering traders sell the wines, and lets the drinks restore thirst with

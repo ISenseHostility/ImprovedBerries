@@ -3,6 +3,26 @@
 All notable changes to Improved Berries are listed here. The publish workflow copies the section that matches
 `mod_version` into the release notes on CurseForge, so keep the `## [x.y.z]` headings intact.
 
+## [1.16.0] - 2027-01-02
+
+A frozen treat made of snow and sweet berries.
+
+### Added
+- **Sweet Berry Sorbet**: a bowl, a snowball, sugar and sweet berries. It fills 4 hunger, as much as the juices, and gives
+  Fire Resistance for 15 seconds: enough to get you out of a fire, but no replacement for the potion. You need to be
+  hungry to eat it. It stacks to 16 and gives the bowl back.
+- Snowy village houses now stock the sorbet: 1 in 4 of their chests holds one, on top of the usual loot. Chests that
+  haven't been opened yet get it in existing worlds too.
+- The sorbet cools you down with two survival mods. [Tough As Nails](https://www.curseforge.com/minecraft/mc-mods/tough-as-nails)
+  treats it like its own Ice Cream, and on 1.20.1 and 1.21.1 also lets you eat it when you're full. With
+  [Legendary Survival Overhaul](https://www.curseforge.com/minecraft/mc-mods/legendary-survival-overhaul) (Forge 1.20.1
+  and NeoForge 1.21.1), it cools for 1 minute, as much as the ice creams that mod already knows.
+
+### Notes
+- The other items are unchanged.
+- Both survival mods are optional. Without them, the sorbet works the same but doesn't change your temperature.
+- Every Minecraft version gets 1.16.0.
+
 ## [1.15.0] - 2027-01-01
 
 Glow berry food in ancient cities, and pies made with other mods' eggs.

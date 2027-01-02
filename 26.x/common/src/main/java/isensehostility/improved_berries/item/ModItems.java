@@ -13,7 +13,7 @@ import java.util.function.BiConsumer;
 import java.util.function.UnaryOperator;
 
 /**
- * Registers the seven berry items. The registry names are the same as in earlier versions,
+ * Registers the eight berry items. The registry names are the same as in earlier versions,
  * so existing worlds keep their items after updating.
  */
 public final class ModItems {
@@ -25,6 +25,7 @@ public final class ModItems {
     public static final ResourceKey<Item> GLOW_BERRY_WINE = key("glow_berry_wine");
     public static final ResourceKey<Item> SWEET_BERRY_JUICE = key("sweet_berry_juice");
     public static final ResourceKey<Item> GLOW_BERRY_JUICE = key("glow_berry_juice");
+    public static final ResourceKey<Item> SWEET_BERRY_SORBET = key("sweet_berry_sorbet");
 
     /**
      * Creates the items and hands each one to {@code registry}, which registers it with the loader's own API.
@@ -38,15 +39,18 @@ public final class ModItems {
         register(registry, GLOW_BERRY_WINE, properties -> drink(properties, ModFoods.GLOW_BERRY_WINE, ModFoods.GLOW_BERRY_WINE_CONSUMABLE));
         register(registry, SWEET_BERRY_JUICE, properties -> drink(properties, ModFoods.SWEET_BERRY_JUICE, ModFoods.SWEET_BERRY_JUICE_CONSUMABLE));
         register(registry, GLOW_BERRY_JUICE, properties -> drink(properties, ModFoods.GLOW_BERRY_JUICE, ModFoods.GLOW_BERRY_JUICE_CONSUMABLE));
+        register(registry, SWEET_BERRY_SORBET, properties -> served(properties, ModFoods.SWEET_BERRY_SORBET, ModFoods.SWEET_BERRY_SORBET_CONSUMABLE, Items.BOWL));
     }
 
     /**
-     * Lists the items in the Food &amp; Drinks tab next to their vanilla counterparts: the pies after Pumpkin Pie, and
-     * the wines and the juices after Honey Bottle. {@code insertAfter} receives an item already in the tab and the item
-     * to put right after it. Each item goes after the one before it, so the pies and the drinks keep their order.
+     * Lists the items in the Food &amp; Drinks tab next to their vanilla counterparts: the pies after Pumpkin Pie, the
+     * sorbet after Rabbit Stew, and the wines and the juices after Honey Bottle.
+     * {@code insertAfter} receives an item already in the tab and the item to put right after it. Each item goes after
+     * the one before it, so the pies and the drinks keep their order.
      */
     public static void addToFoodAndDrinks(BiConsumer<Item, Item> insertAfter) {
         insertAfter(insertAfter, Items.PUMPKIN_PIE, SWEET_BERRY_PIE, GLOW_BERRY_PIE, MIXED_BERRY_PIE);
+        insertAfter(insertAfter, Items.RABBIT_STEW, SWEET_BERRY_SORBET);
         insertAfter(insertAfter, Items.HONEY_BOTTLE, SWEET_BERRY_WINE, GLOW_BERRY_WINE, SWEET_BERRY_JUICE, GLOW_BERRY_JUICE);
     }
 
@@ -79,17 +83,22 @@ public final class ModItems {
         return Compost.alwaysAddsLayer(properties.food(food, consumable));
     }
 
-    /**
-     * A bottled drink that hands back its glass bottle, the same way a honey bottle does: the last bottle
-     * stays in your hand, extra bottles go to your inventory or drop at your feet if it's full, and nothing
-     * is given back in creative mode. Using a drink in a crafting recipe also leaves the bottle behind.
-     */
+    /** A bottled drink, which hands back its glass bottle. */
     private static Item.Properties drink(Item.Properties properties, FoodProperties food, Consumable consumable) {
+        return served(properties, food, consumable, Items.GLASS_BOTTLE);
+    }
+
+    /**
+     * Food or drink that hands back its container, the same way a honey bottle does: the last one leaves it in your
+     * hand, others put it in your inventory or drop it at your feet if that's full, and nothing is given back in
+     * creative mode. Using the item in a crafting recipe also leaves the container behind.
+     */
+    private static Item.Properties served(Item.Properties properties, FoodProperties food, Consumable consumable, Item container) {
         return properties
                 .food(food, consumable)
                 .stacksTo(16)
-                .craftRemainder(Items.GLASS_BOTTLE)
-                .usingConvertsTo(Items.GLASS_BOTTLE);
+                .craftRemainder(container)
+                .usingConvertsTo(container);
     }
 
     private static ResourceKey<Item> key(String name) {
